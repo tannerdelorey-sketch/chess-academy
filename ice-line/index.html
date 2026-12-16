@@ -1174,11 +1174,160 @@ body>header .header-right button:hover{background:#22415c;border-color:#81d8ec}
 @media(max-width:560px){.venueCrowd{font-size:11px;gap:5px}.venueCrowd>i{width:42px}}
 @media(max-width:390px){.venueCrowd>i{display:none}.venueCrowd>span:before{content:' / '}}
 
+
+/* Broadcast calls, scoring review and film controls */
+#banner[data-call]{border-color:#8cd9f54d;border-left:3px solid #84dfea;line-height:1.3;text-wrap:balance}
+#banner[data-call=light]{color:#91ffdc;border-left-color:#6aefc9}
+#banner[data-call=heavy]{color:#ffaca3;border-left-color:#ff988e}
+#banner[data-call=late]{color:#ffe3a6;border-left-color:#ffca67}
+#banner[data-call] small{font-variant-numeric:tabular-nums;color:#d1e1ef}
+#replayPanel .toolcard{width:min(846px,100%);overflow-x:hidden}
+#replayPanel .toolhead>div{min-width:0}
+#replayPanel .toolhead button{flex-shrink:0}
+#replayTitle{font-size:clamp(15px,2vw,21px);overflow-wrap:anywhere;margin:5px 0}
+.filmRow,.filmRow>div,.filmRow select{display:flex;gap:6px;align-items:center;min-width:0}
+.filmRow{justify-content:space-between;flex-wrap:wrap;margin:8px 0 12px;gap:10px}
+.filmRow select,.filmRow button{font-size:12px;font-weight:700;padding:8px;background:#152e44;color:#d3ebf8;border:1px solid #405c72;border-radius:5px}
+.filmRow select{flex:1 1 230px;background:#0a1b2b;max-width:100%;min-height:38px}
+.filmRow button:hover,#watchEnd:hover{background:#23506b}
+.filmRow button{color:#adecf9;min-height:36px}
+#replayDetails{display:grid;gap:5px;color:#b0ccdd;margin:10px 0 0;font-size:12px;line-height:1.4}
+#replayDetails strong{color:#effaff;font-size:14px}
+#replayPanel .replay-controls input{min-width:0}
+#replayPanel .replay-controls button{min-width:48px}
+#replayTime{font-variant-numeric:tabular-nums}
+#modal{z-index:6}
+#modal .modal-card{width:min(438px,96%);text-align:left;border-radius:12px;border-top:3px solid #79dced;max-height:96%;overflow:auto;padding:clamp(14px,3vh,24px);overscroll-behavior:contain}
+#modalTitle{font-size:clamp(21px,3.7vh,30px);font-style:italic;margin:0 0 5px;color:#f3fbff}
+#modalText{margin:0 0 12px;line-height:1.4;color:#c0d9e7;font-size:14px}
+#endRecap{overflow:hidden;border:1px solid #304c68;border-radius:8px;background:linear-gradient(119deg,#203d59,#102b40);margin-bottom:12px}
+.endPanel{display:flex;align-items:center;gap:13px;padding:12px}
+.endPanel div{display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.endPanel small,.ticketLabel{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:#86e5fa}
+.endPanel strong{font-size:18px;line-height:1.14;letter-spacing:-.02em;color:#fff}
+.endPanel span{font-size:12px;line-height:1.4;color:#b8d3e7}
+.finalHouse{width:72px;flex-shrink:0;display:block}
+#watchEnd{border:0;border-top:1px solid #345572;border-radius:0;display:flex;align-items:center;gap:8px;color:#9ae9f7;font-size:12px;background:#102433;padding:12px;text-align:left}
+#watchEnd svg{flex-shrink:0}
+#watchEnd b{font-size:11px;color:#bcd2e1;white-space:nowrap;margin-left:auto}
+#modalBtn{margin:0}
+#modal .modal-card #storyCue{background:#0a192b;margin:0 0 12px;padding:10px 13px}
+#modal #storyCue span{font-size:14px}
+@media(max-width:580px),(max-height:480px){
+ .filmRow{gap:6px;margin:6px 0}
+ .filmRow select,.filmRow button{font-size:11px;min-height:34px}
+ #filmChapters{gap:4px;flex:1 1 auto}
+ #filmChapters button{flex:1;padding:6px 4px}
+ #replayTime{font-size:10px}
+ #replayDetails{font-size:11px}
+ #replayDetails strong{font-size:12px}
+ .finalHouse{width:52px}
+ .endPanel{padding:8px 10px;gap:8px}
+ .endPanel strong{font-size:16px}
+ .endPanel span{font-size:11px}
+ #watchEnd{padding:8px;font-size:11px}
+ #modal .modal-card{padding:12px}
+ #modalText{font-size:12px;margin-bottom:8px}
+ #modal .modal-card #storyCue{margin:0 0 8px;padding:7px}
+}
+@media(max-height:480px){
+ #replayMap{height:clamp(112px,38dvh,195px)}
+ #replayPanel .toolhead{margin:0}
+ #replayPanel .eyebrow{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #modal.show .modal-card,.toolpanel.show .toolcard{animation:iceShow .24s ease-out both}
+ @keyframes iceShow{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+.rinkArt{display:block;flex-shrink:0}
+#venueCard,.visit{display:flex;align-items:center;gap:12px;border-radius:7px;border:1px solid #34526c;overflow:hidden;background:#10283e}
+#venueCard{margin-top:7px;gap:10px;text-transform:none}
+#venueCard .rinkArt{width:86px;height:43px}
+#venueCard span,.visit div{display:grid;gap:3px;font-weight:600;padding:3px 6px 3px 0}
+#venueCard b,.visit b{font-size:12px;color:#eef8fe;letter-spacing:-.01em}
+#venueCard small,.visit span{color:#b7cdde;font-weight:500;line-height:1.2;letter-spacing:0;font-size:11px}
+.visit{border-color:#2c4a65;gap:17px;padding-right:18px;background:linear-gradient(108deg,#163954,#0d2034)}
+.visit .rinkArt{width:142px;height:65px}
+.visit b{font-size:15px}
+.visit span{font-size:13px}
+.visit small{margin-left:auto;font-size:12px;font-weight:700;color:#98e7dd;text-align:right}
+.tickets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:22px;align-items:center}
+#ticketBook .tour-heading{margin:0 0 4px}
+#ticketBook p{font-size:12px;margin:4px 0 11px}
+.stubs{display:grid;gap:5px;grid-template-columns:repeat(10,minmax(0,1fr))}
+#ticketBook .stubs button{padding:0;font-weight:750;font-size:11px;letter-spacing:0;min-width:0;min-height:32px;border-radius:5px;background:#091b2c;color:#99b3ca;border:1px dashed #385570}
+#ticketBook .stubs .earned{color:#94f2e3;background:#113b46;border:1px solid #37827f}
+#ticketBook .stubs [aria-pressed=true]{background:#abf2fc;color:#0d2435;border:1px solid #e9fbff}
+#ticketBook .stubs button:hover{border:1px solid #e9fbff}
+#ticketBook .stubs button:focus-visible,#watchEnd:focus-visible{outline:2px solid #ffd470;outline-offset:2px}
+.stub{display:grid;grid-template-columns:clamp(145px,13.4vw,225px) minmax(0,1fr) 46px;align-items:stretch;border-radius:9px;overflow:hidden;background:#e6f3f6;color:#082039;box-shadow:0 6px 18px #03101d57;min-height:134px}
+.stub .rinkArt{align-self:stretch;width:100%;height:100%;min-height:135px}
+.stub.sample .rinkArt{filter:saturate(.54)}
+.stubText{border-block:5px solid var(--stamp);display:flex;flex-direction:column;gap:5px;justify-content:center;padding:11px 14px;line-height:1.3}
+.stubText span{font-size:10px;font-weight:900;letter-spacing:.065em;text-transform:uppercase;color:var(--stamp)}
+.stubText strong{font-size:clamp(18px,1.6vw,25px);font-weight:950;letter-spacing:-.046em;text-transform:uppercase;line-height:1.02;font-style:italic}
+.stubText small,.stubText b{font-size:12px;color:#35516a;font-weight:600}
+.stubText b{font-size:11px;color:#132a3c}
+.stubCode{display:flex;align-items:center;justify-content:space-between;border-top:2px dashed #6d889d;writing-mode:vertical-rl;padding:12px 6px 12px 10px;font:700 10px monospace;letter-spacing:.09em;gap:8px;text-transform:uppercase;background:#c8e2ed;color:#122b43}
+.stubCode i{width:24px;height:100%;flex:1;background:repeating-linear-gradient(to bottom,#132638 0 1px,transparent 1px 3px,#132638 3px 6px,transparent 6px 7px,#132638 7px 9px,transparent 9px 12px,#132638 12px 13px,transparent 13px 15px)}
+.records{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;font-variant-numeric:tabular-nums}
+.records div{display:grid;gap:6px;align-content:start}
+.records small{font-size:10px;letter-spacing:.075em;font-weight:750;color:#adc6da;text-transform:uppercase}
+.records b{font-size:19px;color:#eef9ff;font-weight:760}
+.memoryMark{padding:9px 12px;background:#132c45;border-left:2px solid #7ed1e6;margin-top:10px;font-size:12px;line-height:1.65}
+.memoryMark b{color:#aff1fc}
+.endHammer{font-size:8px;vertical-align:super;color:#f8cb60;margin-left:3px}
+@media(max-width:1080px){
+ .tickets{grid-template-columns:minmax(0,1fr);gap:15px}
+ .stub{grid-template-columns:minmax(0,33%) minmax(0,1fr) 46px}
+ #ticketBook .stubs button{min-height:36px}
+}
+@media(max-width:760px){
+ .visit{display:grid;grid-template-columns:100px 1fr;gap:0 12px;padding-right:7px}
+ .visit .rinkArt{grid-row:1/3;width:100%;height:100%;min-height:74px}
+ .visit b{font-size:13px}
+ .visit div{margin-top:6px}
+ .visit small{text-align:left;margin:3px 0 9px}
+ .visit span,.visit small{font-size:11px}
+ .records{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 6px}
+ .records b{font-size:16px}
+ .records small{font-size:9px}
+}
+@media(max-width:580px){
+ .stub{grid-template-columns:minmax(0,1fr) 36px}
+ .stub .rinkArt{grid-column:1/3;height:clamp(124px,36vw,165px);min-height:0;aspect-ratio:auto}
+ .stubText{padding:12px 13px;border-top:none}
+ .stubText span{font-size:9px}
+ .stubCode i{width:18px}
+ .stubs{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #ticketBook .stubs button{min-height:36px}
+}
+@media(max-width:361px){.visit{grid-template-columns:75px 1fr}.stubs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+
+.fineRow{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;gap:6px;align-items:center;margin:1px 0}
+.fineRow input{min-width:0}
+.side .fineRow button,.mobileTuner .fineRow button{display:grid;place-items:center;padding:0;width:100%;height:23px;min-height:0;font:700 16px/1 Arial,sans-serif;color:#bde7f2;background:#19344e;border:1px solid #375570;border-radius:5px;touch-action:manipulation}
+.fineRow button:hover,.mobileTuner .fineRow button:active{background:#2c5873;color:#fff}
+.fineRow button:focus-visible{outline:2px solid #83e4e4;outline-offset:2px}
+.mobileTuner{min-width:0}
+.mobileTuner .fineRow{grid-template-columns:29px minmax(0,1fr) 29px;gap:4px;margin:0}
+.mobileTuner .fineRow button{height:29px;font-size:18px}
+.mobileTuner label span{font-variant-numeric:tabular-nums}
+#aimVal,#powerVal{font-variant-numeric:tabular-nums}
+#reuseShot{color:#062237;background:#a4eff5;margin-top:10px;font-weight:800;border-color:transparent;font-size:13px}
+@media(max-height:650px){.side .fineRow button{height:20px}}
+@media(max-width:360px){.mobileTuner label span{font-size:10px}.mobileTuner .fineRow{grid-template-columns:27px minmax(0,1fr) 27px;gap:3px}}
+
+
 </style></head><body>
 <section id="startupNotice" role="status"><article><h1>ICE <span style="color:#80dff1">LINE</span></h1><p id="startupMessage"><strong>Open in a real browser to play.</strong><br>This game requires JavaScript. If this screen stays visible, your file preview cannot run the game. Open the game in a browser from a normal website, rather than in an attachment preview.</p><p>Career • Quick Match • Championship</p></article></section>
 <script>window.addEventListener('error',function(e){var box=document.getElementById('startupNotice');if(box&&!box.hidden){document.getElementById('startupMessage').textContent='The game could not start in this viewer. Use a full browser with JavaScript enabled.';}});</script>
 <header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e8f7fc"/><circle cx="20" cy="20" r="13" fill="#3877bd"/><circle cx="20" cy="20" r="8" fill="#e8f7fc"/><circle cx="20" cy="20" r="4" fill="#ed6571"/><path d="M5 31L35 9" stroke="#142936" stroke-width="3"/></svg><div>ICE LINE<small>CAREER TOUR · 2026</small></div></div><div class="header-right"><span id="renderMode" title="Graphics renderer" style="font-size:10px;color:#a9bfca;letter-spacing:.07em;font-weight:800;white-space:nowrap">3D</span><select id="camBtn" aria-label="Camera angle"><option value="0">Broadcast</option><option value="1">House overhead</option><option value="2">Grand arena</option><option value="3">Stone follow</option><option value="4">Skip / broom</option><option value="5">Hack / delivery</option><option value="6">Full sheet</option></select><button id="wideBtn" title="Toggle full-width rink (F)">Wide view</button><button id="eventBtn">Standings</button><button id="careerHubBtn" style="display:none">Career hub</button><label class="pace">Pace <select id="pace"><option value="1">Real time</option><option value="1.35" selected>Normal</option><option value="1.8">Fast</option></select></label><button id="soundBtn">Sound: Off</button><button id="resetBtn">Main menu</button></div><button id="touchMore" aria-label="Match options" aria-expanded="false">Options</button></header>
-<main class="game"><section class="stage"><canvas id="ice" aria-label="3D curling rink"></canvas><div id="careerLower"><small id="careerLowerEvent"></small><b id="careerLowerName"></b><span id="careerLowerTeam"></span></div><div class="hud"><div class="scoreboard"><div class="scoreteam"><i class="dot red"></i> <span id="nameR">AB Koe</span> <strong id="scoreR">0</strong></div><div class="end">END<b id="endNum">1 / 3</b></div><div class="scoreteam"><strong id="scoreY">0</strong> <span id="nameY">CAN Jacobs</span> <i class="dot yellow"></i></div></div><div class="live"><b id="liveState">READY</b> · <span id="shotNum">1 / 8</span></div></div><div class="toolsbar"><button id="planBtn" title="Tactical shot planner (T)">Shot planner</button><button id="replayBtn" title="Replay last completed delivery (R)" disabled>Last shot replay</button><button id="pauseBtn" title="Pause / resume (P)">Pause</button></div><div id="pauseNotice" class="pauseNotice"><div>PAUSED<small>Press P or Resume to continue</small></div></div><div class="shotstatstrip" id="shotStrip"></div><div class="broadcast-tag" id="broadcastTag">LIVE · SHEET C</div><div id="sweepHUD"><div class="mini"><span>SPAM SPACE · SWEEP</span><strong id="hudSweepValue">0%</strong></div><div class="meter"><i id="hudSweepBar" style="width:0%"></i></div><div class="mini"><span id="hudSweepCurl">Curl 1.00×</span><strong id="hudSweepStamina">100% stamina</strong></div></div><div id="cameraHelp">F · Wide &nbsp; C · Camera &nbsp; T · Planner &nbsp; R · Replay &nbsp; P · Pause &nbsp; Space · Throw / tap to sweep</div><div class="banner" id="banner">Your throw<small>Set your line and weight, then deliver.</small></div><div class="modal" id="modal"><div class="modal-card"><h1 id="modalTitle"></h1><p id="modalText"></p><div id="storyCue" hidden></div><button class="primary" id="modalBtn">Next end</button></div></div><div id="tacticalPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">SHOT ROOM / LIVE ICE</div><h2>Plan your next delivery</h2></div><button id="closePlan">Close · T</button></div><div class="tactical-layout"><div><div class="mapwrap"><canvas id="tacticalMap" aria-label="Interactive overhead shot target"></canvas></div><div class="legendrow"><span><i style="background:#ed4d5d"></i>Red stones</span><span><i style="background:#f5c545"></i>Yellow stones</span><span><i style="background:#0b7c98"></i>Projected finish</span><span><i style="background:#f0ffff;border:1px solid #06718d"></i>Target</span></div></div><div class="tactical-info"><p class="note wide-item">Click anywhere on the ice map to select a finishing target or a stone to hit. The planner sets the weight and broom line.</p><div class="seg wide-item"><button data-plan="draw" class="sel">Draw / guard</button><button data-plan="hit">Takeout</button><button data-plan="freeze">Freeze</button></div><div class="seg wide-item"><button data-plan-curl="-1">Left ↶</button><button data-plan-curl="0">Straight</button><button data-plan-curl="1">Right ↷</button></div><div class="mini"><span>Target</span><strong id="planTarget">Button</strong></div><div class="mini"><span>Weight</span><strong id="planWeight">—</strong></div><div class="mini"><span>Broom line</span><strong id="planAim">—</strong></div><div class="mini"><span>Hog time</span><strong id="planHog">—</strong></div><p id="planRisk" class="note wide-item"></p><button class="primary wide-item" id="applyPlan">USE THIS SHOT</button></div></div></div></div><div id="replayPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">INSTANT REPLAY / HOUSE CAM</div><h2 id="replayTitle">Last delivery</h2></div><button id="closeReplay">Close · R</button></div><div class="mapwrap"><canvas id="replayMap" aria-label="Recorded stone movement replay"></canvas></div><div class="replay-controls"><button id="replayPlay">Pause</button><button id="replaySpeed">1×</button><input id="replaySeek" type="range" min="0" max="1000" value="0" aria-label="Replay timeline"><span id="replayTime" class="note">0.0 s</span></div><p class="note" id="replayDetails"></p></div></div></section>
+<main class="game"><section class="stage"><canvas id="ice" aria-label="3D curling rink"></canvas><div id="careerLower"><small id="careerLowerEvent"></small><b id="careerLowerName"></b><span id="careerLowerTeam"></span></div><div class="hud"><div class="scoreboard"><div class="scoreteam"><i class="dot red"></i> <span id="nameR">AB Koe</span> <strong id="scoreR">0</strong></div><div class="end">END<b id="endNum">1 / 3</b></div><div class="scoreteam"><strong id="scoreY">0</strong> <span id="nameY">CAN Jacobs</span> <i class="dot yellow"></i></div></div><div class="live"><b id="liveState">READY</b> · <span id="shotNum">1 / 8</span></div></div><div class="toolsbar"><button id="planBtn" title="Tactical shot planner (T)">Shot planner</button><button id="replayBtn" title="Replay last completed delivery (R)" disabled>Shot replays</button><button id="pauseBtn" title="Pause / resume (P)">Pause</button></div><div id="pauseNotice" class="pauseNotice"><div>PAUSED<small>Press P or Resume to continue</small></div></div><div class="shotstatstrip" id="shotStrip"></div><div class="broadcast-tag" id="broadcastTag">LIVE · SHEET C</div><div id="sweepHUD"><div class="mini"><span>SPAM SPACE · SWEEP</span><strong id="hudSweepValue">0%</strong></div><div class="meter"><i id="hudSweepBar" style="width:0%"></i></div><div class="mini"><span id="hudSweepCurl">Curl 1.00×</span><strong id="hudSweepStamina">100% stamina</strong></div></div><div id="cameraHelp">F · Wide &nbsp; C · Camera &nbsp; T · Planner &nbsp; R · Replay &nbsp; P · Pause &nbsp; Space · Throw / tap to sweep</div><div class="banner" id="banner">Your throw<small>Set your line and weight, then deliver.</small></div><div class="modal" id="modal"><div class="modal-card"><h1 id="modalTitle"></h1><p id="modalText"></p><div id="endRecap" hidden></div>
+<div id="storyCue" hidden></div><button class="primary" id="modalBtn">Next end</button></div></div><div id="tacticalPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">SHOT ROOM / LIVE ICE</div><h2>Plan your next delivery</h2></div><button id="closePlan">Close · T</button></div><div class="tactical-layout"><div><div class="mapwrap"><canvas id="tacticalMap" aria-label="Interactive overhead shot target"></canvas></div><div class="legendrow"><span><i style="background:#ed4d5d"></i>Red stones</span><span><i style="background:#f5c545"></i>Yellow stones</span><span><i style="background:#0b7c98"></i>Projected finish</span><span><i style="background:#f0ffff;border:1px solid #06718d"></i>Target</span></div></div><div class="tactical-info"><p class="note wide-item">Click anywhere on the ice map to select a finishing target or a stone to hit. The planner sets the weight and broom line.</p><div class="seg wide-item"><button data-plan="draw" class="sel">Draw / guard</button><button data-plan="hit">Takeout</button><button data-plan="freeze">Freeze</button></div><div class="seg wide-item"><button data-plan-curl="-1">Left ↶</button><button data-plan-curl="0">Straight</button><button data-plan-curl="1">Right ↷</button></div><div class="mini"><span>Target</span><strong id="planTarget">Button</strong></div><div class="mini"><span>Weight</span><strong id="planWeight">—</strong></div><div class="mini"><span>Broom line</span><strong id="planAim">—</strong></div><div class="mini"><span>Hog time</span><strong id="planHog">—</strong></div><p id="planRisk" class="note wide-item"></p><button class="primary wide-item" id="applyPlan">USE THIS SHOT</button></div></div></div></div><div id="replayPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">INSTANT REPLAY / HOUSE CAM</div><h2 id="replayTitle">Last delivery</h2></div><button id="closeReplay">Close · R</button></div><div class="filmRow"><select id="filmList" aria-label="Choose a recorded shot"></select><div id="filmChapters"></div></div>
+<div class="mapwrap"><canvas id="replayMap" aria-label="Recorded stone movement replay"></canvas></div><div class="replay-controls"><button id="replayPlay">Pause</button><button id="replaySpeed">1×</button><input id="replaySeek" type="range" min="0" max="1000" value="0" aria-label="Replay timeline"><span id="replayTime" class="note">0.0 s</span></div><p class="note" id="replayDetails"></p><button id="reuseShot" hidden>Use this setup</button></div></div></section>
 <aside class="side"><div><div class="section-title">Match</div><div class="team-turn" id="turnLabel">Your delivery <span class="turntag">RED TEAM</span></div><div class="stones" id="remaining"></div><div class="playerline" id="playerName"></div><div class="note" id="hammerLabel"></div><div id="eventLabel"></div><div class="clock-grid"><div id="clockBoxR">RED THINKING<b id="clockR">38:00</b></div><div id="clockBoxY">YELLOW THINKING<b id="clockY">38:00</b></div></div><div id="shotReadout"></div><div id="ruleStatus" class="note" style="margin-top:5px;color:#b4dce8"></div><div id="lastRuling" class="note" role="status" style="display:none;margin-top:8px;padding:8px 9px;border:1px solid #bca05b;border-radius:6px;color:#ffe1a1;background:#4a371b66"></div><div id="endCard" class="end-card"></div></div><div class="rule"></div><div class="shot-group"><div class="section-title">Shot setup</div><div class="seg presets"><button data-preset="guard">Guard</button><button data-preset="draw">Draw</button><button data-preset="hit">Takeout</button><button data-preset="freeze">Freeze</button></div><div class="control"><label for="aim">Aim <strong id="aimVal">-4.4°</strong></label><input id="aim" type="range" min="-3.5" max="3.5" step="0.1" value="-4.4"><div class="scale"><span>Left</span><span>Right</span></div><div class="mini" style="margin-top:5px"><span title="Click the house inset to place the broom">Skip’s broom</span><strong id="broomVal">—</strong></div><button id="skipCam" type="button" style="font-size:11px;margin-top:7px;width:100%;padding:6px">View skip / broom</button></div><div class="control"><label for="power">Throw weight <strong id="powerVal">45%</strong></label><input id="power" type="range" min="15" max="100" step="1" value="45"><div class="scale"><span>Guard</span><span>Draw</span><span>Takeout</span></div><div class="shot-time" id="hogTime">Estimated hog-to-hog —</div></div><div class="control"><label>Handle / curl</label><div class="seg"><button id="curlL" data-curl="-1">↶ Left</button><button id="curlN" data-curl="0">Straight</button><button id="curlR" data-curl="1" class="sel">Right ↷</button></div></div></div><div class="rule"></div><div><button id="throwBtn" class="primary">THROW STONE</button><div class="note" style="text-align:center;margin-top:5px">Press Space to deliver</div></div><div><div class="section-title">Sweeping</div><button id="sweepBtn" class="sweep" disabled>TAP TO SWEEP</button><div class="meter"><i id="sweepPowerBar" style="width:0%;background:linear-gradient(90deg,#54b8e7,#70f1cb)"></i></div><div class="mini"><span>Sweep power</span><strong id="sweepPowerVal">0%</strong></div><div class="meter" style="margin-top:8px"><i id="staminaBar"></i></div><div class="mini"><span>Stamina</span><strong id="staminaVal">100%</strong></div><div class="mini" style="margin-top:5px"><span>Curl multiplier</span><strong id="brushCurl">1.00×</strong></div><div class="note desktop-extra">Spam Space or tap the button quickly. Faster taps increase curl and carry; stop tapping to ease off. Holding does not count.</div></div><div class="rule"></div><div class="desktop-extra"><div class="section-title">Stone telemetry</div><div class="mini"><span>Speed</span><strong id="speedVal">0.00 m/s</strong></div><div class="mini" style="margin-top:6px"><span>Distance to button</span><strong id="distanceVal">—</strong></div><div class="mini" style="margin-top:6px"><span>Currently scoring</span><strong id="lyingVal">—</strong></div></div><div class="rule"></div><div id="hint"><div class="section-title">Keyboard</div><div class="keys"><kbd>A / D</kbd><span>Aim left / right</span><kbd>W / S</kbd><span>More / less weight</span><kbd>Q / E</kbd><span>Left / right curl</span><kbd>Space</kbd><span>Throw / spam to sweep</span><kbd>C</kbd><span>Change camera</span></div><div class="note" style="margin-top:12px">8 stones per team · closest stones score. Dashed guide predicts the unswept path.</div></div></aside><div id="touchDeck" aria-label="Touch curling controls">
   <div class="touch-top"><b id="touchStatus">YOUR DELIVERY</b><span id="touchPlayer"></span></div>
   <div id="touchReady">
@@ -1196,9 +1345,9 @@ body>header .header-right button:hover{background:#22415c;border-color:#81d8ec}
   <div id="touchWait" hidden><strong id="touchWaitTitle">Opponent delivery</strong><span id="touchWaitHelp">Watch the shot. Your controls return automatically.</span></div>
 </div>
 </main>
-<div id="touchSheet" hidden role="dialog" aria-modal="true" aria-label="Match options"><div class="touch-sheet-card"><div class="touch-sheet-heading"><strong>Match centre</strong><button id="touchClose">Close</button></div><div id="touchMatchInfo" class="touch-detail"></div><div class="touch-sheet-grid"><button id="touchPlan">Shot planner</button><button id="touchReplay">Last shot replay</button><button id="touchPause">Pause</button><button id="touchSkip">Skip camera</button><button id="touchEvent">Standings</button><button id="touchCareer" hidden>Career hub</button><button id="touchSound">Sound: Off</button><button id="touchMain">Main menu</button></div><label for="touchPace">Game speed</label><select id="touchPace"><option value="1">Real time</option><option value="1.35">Normal</option><option value="1.8">Fast</option></select><p class="touch-detail">Aim and set weight with the sliders, then throw. After release, tap the large sweep button repeatedly. Rotate your phone for a wider rink view.</p></div></div>
+<div id="touchSheet" hidden role="dialog" aria-modal="true" aria-label="Match options"><div class="touch-sheet-card"><div class="touch-sheet-heading"><strong>Match centre</strong><button id="touchClose">Close</button></div><div id="touchMatchInfo" class="touch-detail"></div><div class="touch-sheet-grid"><button id="touchPlan">Shot planner</button><button id="touchReplay">Shot replays</button><button id="touchPause">Pause</button><button id="touchSkip">Skip camera</button><button id="touchEvent">Standings</button><button id="touchCareer" hidden>Career hub</button><button id="touchSound">Sound: Off</button><button id="touchMain">Main menu</button></div><label for="touchPace">Game speed</label><select id="touchPace"><option value="1">Real time</option><option value="1.35">Normal</option><option value="1.8">Fast</option></select><p class="touch-detail">Aim and set weight with the sliders, then throw. After release, tap the large sweep button repeatedly. Rotate your phone for a wider rink view.</p></div></div>
 
-<section id="mainMenu" aria-label="Ice Line main menu"><div class="menu-shell"><div class="menu-top"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8f7fc"/><circle cx="20" cy="20" r="13" fill="#3877bd"/><circle cx="20" cy="20" r="8" fill="#e8f7fc"/><circle cx="20" cy="20" r="4" fill="#ed6571"/></svg>ICE LINE <span> / 26</span></div><div class="menu-profile"><span id="menuProfile">LOCAL PLAYER</span><span class="menu-avatar" id="menuAvatar">P</span></div></div><div class="menu-content"><div><div class="menu-season">Canadian curling tour</div><h1 class="menu-logo">ICE<span>LINE</span></h1><div class="menu-edition">Championship edition <span> / </span> 2026</div><nav class="menu-nav" aria-label="Game modes"><button type="button" id="menuCareer" class="menu-entry featured"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5m3-2v7"/></svg><span><strong>Career mode</strong><small>Start in high school. Finish on the national stage.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuQuick" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l13 8L8 20z"/></svg><span><strong>Quick match</strong><small>Choose any Brier or Scotties rink.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuNational" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/></svg><span><strong>National championship</strong><small>Play pool rounds, playoffs and the final.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuSettings" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#a9c9dd"/><circle cx="15" cy="12" r="2" fill="#a9c9dd"/><circle cx="10" cy="17" r="2" fill="#a9c9dd"/></svg><span><strong>Settings</strong><small>Game pace, difficulty, sound and rules.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuControls" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10v4m-2-2h4m7-1h.01m2 3h.01"/></svg><span><strong>How to play</strong><small>Delivery, sweeping and broadcast cameras.</small></span><span class="chev" aria-hidden="true">›</span></button></nav></div><aside class="menu-feature"><div class="kicker">Featured mode / Road to the title</div><h2 id="menuFeatureTitle">From local ice to national glory.</h2><p id="menuFeatureText">Compete in eight high school events, attract Canadian college scouts, transfer between schools and earn your place at the Brier or Scotties.</p><div class="menu-track"><span>HIGH SCHOOL</span><i>›</i><span>COLLEGE</span><i>›</i><span>BRIER / SCOTTIES</span></div></aside></div><footer class="menu-foot"><span><span class="menu-key">↑ ↓</span> Navigate <span class="menu-key">Enter</span> Select</span><span class="menu-status">Offline play <b>·</b> Career autosave</span><span>Season 2026 / Unofficial game</span></footer></div><div id="menuDialog" class="menu-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="menuDialogTitle"><div class="menu-dialog-box"><div class="eyebrow">ICE LINE / OPTIONS</div><h2 id="menuDialogTitle">Settings</h2><div id="menuDialogContent"></div><button class="primary" id="menuDialogClose" type="button">RETURN TO MENU</button></div></div></section><div id="setup" class="setup"><div class="setup-card"><button type="button" class="menu-back" id="setupBack">‹ Main menu</button><div class="eyebrow">ICE LINE / NATIONAL CHAMPIONSHIP</div><h1>Choose your rink.</h1><p class="setup-lede">2026 Canadian championships · round robin to gold medal</p><div class="event-tabs"><button id="brierTab" class="selected">Brier <small>18 men's teams</small></button><button id="scottiesTab">Scotties <small>18 women's teams</small></button></div><div class="teams-grid"><div><label>YOUR TEAM · RED STONES</label><select id="yourTeam"></select><div id="yourRoster" class="roster"></div></div><div><label id="opponentLabel">OPPONENT · YELLOW STONES</label><select id="opponentTeam"></select><div id="oppRoster" class="roster"></div></div></div><div class="match-options"><label class="mode-label">Game mode<select id="gameMode"><option value="tournament">National championship · full tournament</option><option value="single">Exhibition · one match</option></select><span class="note" style="display:block;margin-top:5px">Official 2026 pools and Page playoff path. Other matches are simulated for the tournament; adjacent sheets remain animated.</span></label><label>Ends<select id="endsSelect"><option value="3">3 · Quick match</option><option value="6">6 · Club match</option><option value="8">8 · Extended</option><option value="10" selected>10 · Championship</option></select></label><label>Difficulty<select id="difficulty"><option value="club">Club · assisted</option><option value="pro">Pro · no shot preview</option><option value="rookie">Rookie · assisted</option></select></label><label class="rink-picker">Venue<select id="venueSelect"></select></label>
+<section id="mainMenu" aria-label="Ice Line main menu"><div class="menu-shell"><div class="menu-top"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8f7fc"/><circle cx="20" cy="20" r="13" fill="#3877bd"/><circle cx="20" cy="20" r="8" fill="#e8f7fc"/><circle cx="20" cy="20" r="4" fill="#ed6571"/></svg>ICE LINE <span> / 26</span></div><div class="menu-profile"><span id="menuProfile">LOCAL PLAYER</span><span class="menu-avatar" id="menuAvatar">P</span></div></div><div class="menu-content"><div><div class="menu-season">Canadian curling tour</div><h1 class="menu-logo">ICE<span>LINE</span></h1><div class="menu-edition">Championship edition <span> / </span> 2026</div><nav class="menu-nav" aria-label="Game modes"><button type="button" id="menuCareer" class="menu-entry featured"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5m3-2v7"/></svg><span><strong>Career mode</strong><small>Start in high school. Finish on the national stage.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuQuick" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l13 8L8 20z"/></svg><span><strong>Quick match</strong><small>Choose any Brier or Scotties rink.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuNational" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/></svg><span><strong>National championship</strong><small>Play pool rounds, playoffs and the final.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuSettings" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#a9c9dd"/><circle cx="15" cy="12" r="2" fill="#a9c9dd"/><circle cx="10" cy="17" r="2" fill="#a9c9dd"/></svg><span><strong>Settings</strong><small>Game pace, difficulty, sound and rules.</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" id="menuControls" class="menu-entry"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10v4m-2-2h4m7-1h.01m2 3h.01"/></svg><span><strong>How to play</strong><small>Delivery, sweeping and broadcast cameras.</small></span><span class="chev" aria-hidden="true">›</span></button></nav></div><aside class="menu-feature"><div class="kicker">Featured mode / Road to the title</div><h2 id="menuFeatureTitle">From local ice to national glory.</h2><p id="menuFeatureText">Compete in eight high school events, attract Canadian college scouts, transfer between schools and earn your place at the Brier or Scotties.</p><div class="menu-track"><span>HIGH SCHOOL</span><i>›</i><span>COLLEGE</span><i>›</i><span>BRIER / SCOTTIES</span></div></aside></div><footer class="menu-foot"><span><span class="menu-key">↑ ↓</span> Navigate <span class="menu-key">Enter</span> Select</span><span class="menu-status">Offline play <b>·</b> Career autosave</span><span>Season 2026 / Unofficial game</span></footer></div><div id="menuDialog" class="menu-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="menuDialogTitle"><div class="menu-dialog-box"><div class="eyebrow">ICE LINE / OPTIONS</div><h2 id="menuDialogTitle">Settings</h2><div id="menuDialogContent"></div><button class="primary" id="menuDialogClose" type="button">RETURN TO MENU</button></div></div></section><div id="setup" class="setup"><div class="setup-card"><button type="button" class="menu-back" id="setupBack">‹ Main menu</button><div class="eyebrow">ICE LINE / NATIONAL CHAMPIONSHIP</div><h1>Choose your rink.</h1><p class="setup-lede">2026 Canadian championships · round robin to gold medal</p><div class="event-tabs"><button id="brierTab" class="selected">Brier <small>18 men's teams</small></button><button id="scottiesTab">Scotties <small>18 women's teams</small></button></div><div class="teams-grid"><div><label>YOUR TEAM · RED STONES</label><select id="yourTeam"></select><div id="yourRoster" class="roster"></div></div><div><label id="opponentLabel">OPPONENT · YELLOW STONES</label><select id="opponentTeam"></select><div id="oppRoster" class="roster"></div></div></div><div class="match-options"><label class="mode-label">Game mode<select id="gameMode"><option value="tournament">National championship · full tournament</option><option value="single">Exhibition · one match</option></select><span class="note" style="display:block;margin-top:5px">Official 2026 pools and Page playoff path. Other matches are simulated for the tournament; adjacent sheets remain animated.</span></label><label>Ends<select id="endsSelect"><option value="3">3 · Quick match</option><option value="6">6 · Club match</option><option value="8">8 · Extended</option><option value="10" selected>10 · Championship</option></select></label><label>Difficulty<select id="difficulty"><option value="club">Club · assisted</option><option value="pro">Pro · no shot preview</option><option value="rookie">Rookie · assisted</option></select></label><label class="rink-picker">Venue<select id="venueSelect"></select><span id="venueCard" aria-live="polite"></span></label>
 <label style="grid-column:1/-1">Guard protection<select id="rulesSelect"><option value="championship">Championship · five-rock and no-tick</option><option value="five-rock">Club · five-rock only</option><option value="open">Open takeouts · no guard protection</option></select><span class="note" style="display:block;margin-top:5px">Open takeouts: remove any opponent stone from the first shot. Boundary and hog-line rules still apply.</span></label></div><button id="careerOpen" class="career-menu-button">ROAD TO THE BRIER / SCOTTIES<small>High school · recruiting · college transfers · national championship</small></button><button id="startMatch" class="primary">TAKE THE ICE</button><p class="source-note">Actual 2026 event rosters and pools; unofficial game simulation. Curl-increasing sweeping is retained as a gameplay mechanic. Generic player models, simplified draw order and simulated other results. <a href="https://www.curling.ca/2026brier/teams/" target="_blank" rel="noopener">Brier rosters</a> · <a href="https://www.curling.ca/2026scotties/teams/" target="_blank" rel="noopener">Scotties rosters</a></p></div></div><div id="eventPanel"><div class="event-card"><header><div><div class="eyebrow">NATIONAL CHAMPIONSHIP / EVENT CENTRE</div><h2 id="eventTitle">Tournament standings</h2></div><button id="closeEvent">Close</button></header><div id="eventContent"></div><p class="note">Game simulation · actual 2026 pool memberships, not the historical results. Head-to-head and simulated draw-shot distance break ties. Match lengths follow your settings; full championships use 10 ends. Thinking clocks are advisory.</p><button id="continueEvent" class="primary" style="display:none">NEXT MATCH</button></div></div><div id="careerPanel"><div class="career-wrap"><div class="career-top"><div><div class="eyebrow">ICE LINE / CAREER MODE</div><h1>Road to the Brier</h1><p>High school to the national stage</p></div><button id="careerClose" aria-label="Go back">‹ Back</button></div><div id="careerBody"></div><div class="note">Simulated career, recruiting ratings and transfer eligibility. Real post-secondary institutions and selected 2026 rosters; fictional high-school teams and supplemental rosters. Jerseys are original team-colour designs, not official replicas. <a href="https://www.curling.ca/2026university/teams/" target="_blank" style="color:#9de6f2">University rosters</a> · <a href="https://www.curling.ca/2026college/teams/" target="_blank" style="color:#9de6f2">College rosters</a></div></div></div><script>
 (()=>{'use strict';
 const mobileMode=matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1366px), (max-height:600px) and (max-width:1100px)');
@@ -1659,6 +1808,7 @@ function iceSheet(){const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0
 const v=venue();softwareHall(v);
 // A wide floodlit ice deck with realistic sheet spacing.
 const iceGrad=ctx.createLinearGradient(0,0,0,H);iceGrad.addColorStop(0,'#cbd6dc');iceGrad.addColorStop(.35,'#e4eaed');iceGrad.addColorStop(.62,'#f1f4f4');iceGrad.addColorStop(1,'#c9d5da');groundRect(-v.deck,-1.3,v.deck,47.15,'#547181',-.07);for(let j=0;j<offsets.length;j++){let x=offsets[j];groundRect(x-HALF,0,x+HALF,45.72,iceGrad,0);for(let z=2;z<45;z+=7){for(let i=6;i>=1;i--)groundRect(x-1.05-i*.09,z-.14*i,x+1.05+i*.09,z+.14*i,'#ffffff0e',.001);groundRect(x-1.05,z-.11,x+1.05,z+.11,'#ffffff42',.002)}groundRect(x-.007,0,x+.007,45.72,'#8da4b4',.004);for(const edge of [-HALF,HALF])groundRect(x+edge-.023,0,x+edge+.023,45.72,'#314e60',.018);for(const z of [B-6.4,45.72-(B-6.4)])groundRect(x-HALF,z-.05,x+HALF,z+.05,'#bc3548',.021);for(const z of [B,45.72-B])house(z,x);for(const z of [BACK,45.72-BACK])groundRect(x-HALF,z-.012,x+HALF,z+.012,'#7896a8',.023);box3(x-.18,.01,3.64,.12,.035,.30,'#21323f');box3(x+.18,.01,3.64,.12,.035,.30,'#21323f');}
+printIce2D();
 // Subtle pebble detail in nearby ice and long light reflections.
 ctx.fillStyle='#7e9faf45';for(const [x,z,a] of flecks){if(Math.min(...offsets.map(o=>Math.abs(x-o)))>HALF||z<cam[2]-.5||z>cam[2]+17)continue;let p=project([x,.026,z]);if(p&&p[0]>=0&&p[0]<W&&p[1]>=0&&p[1]<H){let r=clamp(.006*focal/p[2],.35,1.2);ctx.globalAlpha=.3+a*.6;ctx.fillRect(p[0],p[1],r,r)}}ctx.globalAlpha=1;
 // Short, irregular skate marks and scratches follow the length of the ice.
@@ -1685,10 +1835,10 @@ function broomTarget(a=aim){return {x:Math.tan(a*PI/180)*(B-START),z:B}}
 function skipName(t){const r=roster(t),thrower=phase==='moving'?active?.player:currentPlayer(t);let caller=(eventName==='Brier'&&matchTeams[t][2]==='Ménard')||(eventName==='Scotties'&&matchTeams[t][2]==='Lawes')?r[1]:r[0];return caller===thrower?r.find(n=>n!==caller&&n!==thrower)||r[0]:caller}
 function calledAim(){return (phase==='moving'||phase==='settled')&&active?active.releaseAim:team==='R'?aim:0}
 function skipPose(){let b=broomTarget(calledAim()),dir=b.x>=0?-1:1;return {x:b.x+dir*.43,z:B+.57,broom:b,dir,name:skipName(team)}}
-function recalc(){markIntent();aim=clamp(aim,-MAX_AIM,MAX_AIM);guide=predict(aim,power,curl).path;$('aimVal').textContent=(aim>0?'+':'')+aim.toFixed(1)+'°';$('broomVal').textContent=(Math.abs(aim)<.05?'On the button':Math.abs(broomTarget().x).toFixed(2)+' m '+(aim<0?'left':'right'));$('powerVal').textContent=power+'%';$('aim').value=aim;$('power').value=power;$('hogTime').textContent='Estimated hog-to-hog '+hogEstimate(aim,power,curl);for(const el of document.querySelectorAll('[data-curl]'))el.classList.toggle('sel',Number(el.dataset.curl)===curl)}
+function recalc(){markIntent();aim=clamp(aim,-MAX_AIM,MAX_AIM);guide=predict(aim,power,curl).path;$('aimVal').textContent=aimText(aim);$('broomVal').textContent=(Math.abs(aim)<.05?'On the button':Math.abs(broomTarget().x).toFixed(2)+' m '+(aim<0?'left':'right'));$('powerVal').textContent=power+'%';$('aim').value=aim;$('power').value=power;$('hogTime').textContent='Estimated hog-to-hog '+hogEstimate(aim,power,curl);for(const el of document.querySelectorAll('[data-curl]'))el.classList.toggle('sel',Number(el.dataset.curl)===curl)}
 function scrapeNoise(volume=.018,duration=.12){if(!sound)return;try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume();let n=Math.floor(audio.sampleRate*duration),buf=audio.createBuffer(1,n,audio.sampleRate),a=buf.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.sin(PI*i/n);let src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=1350;f.Q.value=.65;g.gain.value=volume;src.connect(f);f.connect(g);g.connect(audio.destination);src.start()}catch(e){}}
 function playTone(freq,duration=.08,volume=.04){if(!sound)return;try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*.55,audio.currentTime+duration);g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
-function launch(t,a,p,c){if(phase==='moving'||phase==='end'||phase==='gameover')return;if(t==='Y'&&careerActive)rivalCalls[aiIntent]=(rivalCalls[aiIntent]||0)+1;if(t==='R')lastRuling='';shotStats={near:null,far:null,time:0,contact:false,weight:p,intent:t==='R'?shotIntent:'CPU'};prior=stones.map(s=>({...s}));active=makeStone(t,a,p,c);active.player=deliveryPlayer(t,usedBy(t));active.delivery=0;active.z=3.95;active.x=-.12;active.releaseAim=a;if(t==='R'&&cameraMode===4)setCamera(0);stones.push(active);phase='moving';team=t;stamina=100;tracked=active;trackPath=[];beginRecording();clearSweep();settle=0;shot++;playTone(270,.12,.055);setBanner(t==='R'?'Sliding out of the hack':active.player+' delivering',t==='R'?'Tap Space repeatedly after release to sweep.':'AI: '+aiProfile().name+' · '+aiIntent);refresh()}
+function launch(t,a,p,c){if(phase==='moving'||phase==='end'||phase==='gameover')return;if(t==='Y'&&careerActive)rivalCalls[aiIntent]=(rivalCalls[aiIntent]||0)+1;lastRuling='';shotStats={near:null,far:null,time:0,contact:false,weight:p,intent:t==='R'?shotIntent:'CPU'};prior=stones.map(s=>({...s}));active=makeStone(t,a,p,c);active.player=deliveryPlayer(t,usedBy(t));active.delivery=0;active.z=3.95;active.x=-.12;active.releaseAim=a;if(t==='R'&&cameraMode===4)setCamera(0);stones.push(active);phase='moving';team=t;stamina=100;tracked=active;trackPath=[];beginRecording();clearSweep();settle=0;shot++;playTone(270,.12,.055);setBanner(t==='R'?'Sliding out of the hack':active.player+' delivering',t==='R'?'Tap Space repeatedly after release to sweep.':'AI: '+aiProfile().name+' · '+aiIntent);refresh()}
 function planTo(tx,tz,c){let best={err:Infinity,a:0,p:46,c};for(let p=15;p<=100;p++){let v=velocity(p),dist=v*v/(2*ACC);if(Math.abs(dist-(tz-START))>3.5)continue;let q=predict(0,p,c,false);let a=clamp(Math.atan2(tx-q.x,tz-START)*180/PI,-MAX_AIM,MAX_AIM);q=predict(a,p,c,false);let err=mag(q.x-tx,q.z-tz);if(err<best.err)best={err,a,p,c}}return best}
 // Predict the actual outcomes, including contact, guard restoration and scoring.
 function simShot(t,a,p,c){let before=stones.map(q=>({...q})),test=before.map(q=>({...q})),rock=makeStone(t,a,p,c);test.push(rock);for(let k=0;k<2550;k++){for(let q of test){if(q.removed)continue;integrate(q,1/60,0);removeOut(q)}for(let i=0;i<test.length;i++)for(let j=i+1;j<test.length;j++)if(!test[i].removed&&!test[j].removed)collision(test[i],test[j],true);if(test.every(q=>q.removed||mag(q.vx,q.vz)<.033))break}let violation=guardViolation(before,test,t,shot+1,guardRules);if(!rock.removed&&rock.z-R<HOG&&!rock.contacted)rock.removed=true;if(violation)return {bad:true,test:before,rock};return {test,rock,bad:false}}
@@ -1696,25 +1846,26 @@ function aiProfile(preview=false){let stage=(careerActive||preview)?career?.stag
 let aiIntent='Draw';
 function chooseAI(){let profile=aiProfile(),L=profile.level,hammer=first!=='Y',early=shot<5,late=shot>=12,lead=scores.Y-scores.R,left=Math.max(1,ENDS-end+1),defend=lead>0&&lead>=left,attack=lead<0&&-lead>=left;let houseR=stones.filter(s=>!s.removed&&s.team==='R'&&mag(s.x,s.z-B)<1.83+R).sort((a,b)=>mag(a.x,a.z-B)-mag(b.x,b.z-B));let guards=stones.filter(s=>!s.removed&&freeGuard(s));let own=stones.filter(s=>!s.removed&&s.team==='Y'&&mag(s.x,s.z-B)<1.83+R);let candidates=[];let add=(x,z,goal)=>{for(let c of L===0?[Math.random()<.5?-1:1]:[-1,1])candidates.push({...planTo(x,z,c),goal})};let hit=(r,goal,p,delta=[0])=>{let a=Math.atan2(r.x,r.z-START)*180/PI;for(let d of delta)candidates.push({a:clamp(a+d,-MAX_AIM,MAX_AIM),p,c:0,goal})};add(0,B,'draw');if(L>=1){add(.75,B,'draw');add(-.75,B,'draw')}if(early||L>=2){add(hammer?.9:0,B-3.0,'guard');if(L>=2)add(hammer?-.9:0,B-3.8,'guard')}for(let r of houseR.slice(0,L<2?1:L<4?2:3)){hit(r,'takeout',76,L>=3?[-.20,0,.20]:[0]);if(L>=2)add(r.x,r.z-2*R-.04,'freeze');if(L>=4){hit(r,'hit and roll',66,[-.25,.25]);add(r.x+.3,r.z+.28,'draw')}}if(L>=3&&shot>=5)for(let r of guards.filter(r=>r.team==='R').slice(0,2))hit(r,'peel',92,L>=4?[-.16,0,.16]:[0]);if(L>=3&&!hammer&&own.length&&!defend){let r=own[0];add(r.x,B-3.1,'guard')}if(L>=4){add(.45,B-.45,'draw');add(-.45,B-.45,'draw');if(hammer&&late&&lead>=0&&houseR.length===0) candidates.push({a:0,p:100,c:0,goal:'blank'});}
 let best=null,high=-Infinity;for(let o of candidates){let q=simShot('Y',o.a,o.p,o.c);if(q.bad)continue;let house=q.test.filter(s=>!s.removed&&mag(s.x,s.z-B)<=1.83+R).sort((a,b)=>mag(a.x,a.z-B)-mag(b.x,b.z-B));let points=0;if(house.length){let t=house[0].team;for(let r of house){if(r.team!==t)break;points+=t==='Y'?1:-1}}let closest=t=>Math.min(2.4,...house.filter(s=>s.team===t).map(s=>mag(s.x,s.z-B)));let num=t=>house.filter(r=>r.team===t).length;let ownGuard=q.test.filter(s=>s.team==='Y'&&!s.removed&&freeGuard(s)).length,oppGuard=q.test.filter(s=>s.team==='R'&&!s.removed&&freeGuard(s)).length;let value=points*(late?5:2.3)+(closest('R')-closest('Y'))*1.6+num('Y')*.23-(q.rock.removed?.65:0);if(early&&o.goal==='guard'&&!q.rock.removed&&freeGuard(q.rock))value+=hammer?1.9:3.6;if(L>=2){value+=attack?num('Y')*.9+ownGuard*.65:defend?-num('R')*1.2-oppGuard*.8-ownGuard*.18:ownGuard*.22;if(!hammer&&points<0)value-=Math.max(0,-points-1)*2;if(hammer&&late&&points===1&&lead<0)value-=1.3;if(o.goal==='freeze'&&!q.rock.removed&&num('Y')>own.length)value+=.65;if(o.goal==='peel'&&defend)value+=(guards.filter(r=>r.team==='R').length-oppGuard)*1.3;if(o.goal==='blank'&&house.length===0&&hammer&&late&&lead>=0)value+=4.8;}if(profile.style==='Draw specialist'&&o.goal==='draw'&&!q.rock.removed)value+=1.25;if(profile.style==='Guard-first'&&o.goal==='guard'&&early&&!q.rock.removed&&freeGuard(q.rock))value+=2.0;if(profile.style==='Aggressive takeouts'&&o.goal==='takeout'&&num('R')<houseR.length)value+=1.75;value+=(Math.random()-.5)*[3.2,1.5,.8,.45,.22,.08][L];if(value>high){high=value;best=o}}best=best||{...planTo(0,B,1),goal:'draw'};aiIntent=best.goal;return {a:clamp(best.a+(Math.random()-.5)*profile.aim*2,-MAX_AIM,MAX_AIM),p:clamp(best.p+(Math.random()-.5)*profile.weight,15,100),c:best.c};}
-function collision(a,b,quiet=false){let dx=b.x-a.x,dz=b.z-a.z,d=mag(dx,dz);if(d>=2*R)return;if(d<.000001){let rel=mag(a.vx-b.vx,a.vz-b.vz);dx=rel?(a.vx-b.vx)/rel:1;dz=rel?(a.vz-b.vz)/rel:0;d=.000001;dx*=d;dz*=d}let nx=dx/d,nz=dz/d,over=(2*R-d)/2+.0001;let aGuard=freeGuard(a),bGuard=freeGuard(b);a.x-=nx*over;a.z-=nz*over;b.x+=nx*over;b.z+=nz*over;let approach=(a.vx-b.vx)*nx+(a.vz-b.vz)*nz;if(approach<=0)return;a.contacted=b.contacted=true;if(aGuard)b.guardContact=true;if(bGuard)a.guardContact=true;let j=.94*approach,tx=-nz,tz=nx;let tangent=(a.vx-b.vx)*tx+(a.vz-b.vz)*tz,drag=clamp(tangent*.075,-j*.10,j*.10);a.vx-=j*nx+drag*tx;a.vz-=j*nz+drag*tz;b.vx+=j*nx+drag*tx;b.vz+=j*nz+drag*tz;let transferred=clamp(drag*2.8,-.45,.45);b.spin=clamp(b.spin*.35+a.spin*.12+transferred,-1,1);a.spin=clamp(a.spin*.56-transferred,-1,1);if(!quiet&&clock-lastHit>.13&&approach>.15){playTone(180+Math.min(500,approach*90),.065,.07);scrapeNoise(.07,.045);lastHit=clock}}
+function collision(a,b,quiet=false){let dx=b.x-a.x,dz=b.z-a.z,d=mag(dx,dz);if(d>=2*R)return;if(d<.000001){let rel=mag(a.vx-b.vx,a.vz-b.vz);dx=rel?(a.vx-b.vx)/rel:1;dz=rel?(a.vz-b.vz)/rel:0;d=.000001;dx*=d;dz*=d}let nx=dx/d,nz=dz/d,over=(2*R-d)/2+.0001;let aGuard=freeGuard(a),bGuard=freeGuard(b);a.x-=nx*over;a.z-=nz*over;b.x+=nx*over;b.z+=nz*over;let approach=(a.vx-b.vx)*nx+(a.vz-b.vz)*nz;if(approach<=0)return;a.contacted=b.contacted=true;if(aGuard)b.guardContact=true;if(bGuard)a.guardContact=true;let j=.94*approach,tx=-nz,tz=nx;let tangent=(a.vx-b.vx)*tx+(a.vz-b.vz)*tz,drag=clamp(tangent*.075,-j*.10,j*.10);a.vx-=j*nx+drag*tx;a.vz-=j*nz+drag*tz;b.vx+=j*nx+drag*tx;b.vz+=j*nz+drag*tz;let transferred=clamp(drag*2.8,-.45,.45);b.spin=clamp(b.spin*.35+a.spin*.12+transferred,-1,1);a.spin=clamp(a.spin*.56-transferred,-1,1);if(!quiet){if(recording&&recording.hitAt==null&&(a===active||b===active))recording.hitAt=recording.time;
+if(clock-lastHit>.07&&approach>.09){stoneKnock(approach);lastHit=clock}}}
 function removeOut(s){if(Math.abs(s.x)+R>=HALF||s.z-R>BACK||s.z<0){s.removed=true;s.vx=s.vz=0}}
 function standing(){const a=stones.filter(s=>!s.removed&&mag(s.x,s.z-B)<=1.83+R).sort((a,b)=>mag(a.x,a.z-B)-mag(b.x,b.z-B));if(!a.length)return {team:null,n:0};let t=a[0].team,n=0;for(const s of a){if(s.team!==t)break;n++}return {team:t,n}}
 function freeGuard(s){return !s.removed&&s.z+R<B&&mag(s.x,s.z-B)>1.83+R&&(s.z-R>=HOG||s.guardContact)}
 function guardViolation(before,after,delivering,number,mode){if(mode==='open'||number>5)return null;let protectedStones=before.map((s,i)=>({s,i})).filter(({s})=>s.team!==delivering&&freeGuard(s));if(protectedStones.some(({i})=>after[i].removed))return 'five-rock';if(mode==='championship'&&protectedStones.some(({s,i})=>Math.abs(s.x)<=R&&(Math.abs(after[i].x)>R||!freeGuard(after[i]))))return 'no-tick';return null}
-function endShot(){finishRecording();const violation=guardViolation(prior,stones,team,shot,guardRules);let wait=1.0;if(violation){for(let i=0;i<prior.length;i++)Object.assign(stones[i],prior[i]);active.removed=true;active.vx=active.vz=0;let title=violation==='five-rock'?'Five-rock rule — protected guard restored':'No-tick rule — centre guard restored';let reason=violation==='five-rock'?`Delivery ${shot}/5: opponents’ guards cannot be removed until delivery 6. The thrown stone is removed.`:`Delivery ${shot}/5: a centre-line guard was moved off the line or out of the guard zone. The thrown stone is removed.`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+title+'. '+reason;setBanner(title,reason);wait=3.5}else{if(active&&!active.removed&&active.z-R<HOG&&!active.contacted){active.removed=true;active.vx=active.vz=0;setBanner('Hog line violation','Stone did not fully cross the far hog line.')}else{let removed=prior.filter((s,i)=>!s.removed&&s.team!==team&&stones[i].removed).length;if(removed){reactFans(removed>1?.95:.54);let msg=removed===1?'Takeout — 1 opponent stone removed':`Takeout — ${removed} opponent stones removed`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+msg+'. Removed stones stay out.';setBanner(msg,'Legal takeout. Removed stones stay out.');wait=1.6}else if(active?.removed){setBanner('Stone out of play','It crossed the side or back boundary.')}else{let s=standing();if(s.team===team&&mag(active.x,active.z-B)<.31)reactFans(.60);setBanner(s.team?`${s.team==='R'?'Red':'Yellow'} lying ${s.n}`:'Stone at rest','Next delivery coming up.')}}}phase='settled';aiDelay=wait;clearSweep();refresh();if(replay){replay.ruling=lastRuling||$('banner').innerText.replace(/\n+/g,' · ');replay.final=stones.map(replayStone);lastShotSummary=replay.ruling;}}
+function endShot(){finishRecording();const violation=guardViolation(prior,stones,team,shot,guardRules);let wait=1.0;if(replay){replay.taps=sweepTaps;replay.violation=violation;}if(violation){for(let i=0;i<prior.length;i++)Object.assign(stones[i],prior[i]);active.removed=true;active.vx=active.vz=0;let title=violation==='five-rock'?'Five-rock rule — protected guard restored':'No-tick rule — centre guard restored';let reason=violation==='five-rock'?`Delivery ${shot}/5: opponents’ guards cannot be removed until delivery 6. The thrown stone is removed.`:`Delivery ${shot}/5: a centre-line guard was moved off the line or out of the guard zone. The thrown stone is removed.`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+title+'. '+reason;setBanner(title,reason);wait=3.5}else{if(active&&!active.removed&&active.z-R<HOG&&!active.contacted){if(replay)replay.violation='hog';active.removed=true;active.vx=active.vz=0;setBanner('Hog line violation','Stone did not fully cross the far hog line.')}else{let removed=prior.filter((s,i)=>!s.removed&&s.team!==team&&stones[i].removed).length;if(removed){reactFans(removed>1?.95:.54);let msg=removed===1?'Takeout — 1 opponent stone removed':`Takeout — ${removed} opponent stones removed`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+msg+'. Removed stones stay out.';setBanner(msg,'Legal takeout. Removed stones stay out.');wait=1.6}else if(active?.removed){setBanner('Stone out of play','It crossed the side or back boundary.')}else{let s=standing();if(s.team===team&&mag(active.x,active.z-B)<.31)reactFans(.60);setBanner(s.team?`${s.team==='R'?'Red':'Yellow'} lying ${s.n}`:'Stone at rest','Next delivery coming up.')}}}phase='settled';aiDelay=wait;clearSweep();refresh();if(replay){replay.ruling=lastRuling||$('banner').innerText.replace(/\n+/g,' · ');replay.final=stones.map(replayStone);lastShotSummary=replay.ruling;}}
 let aiConceded=false;function shouldConcede(lead,completed,total){let left=total-completed;return left>0&&lead>0&&(lead>8*left||(completed>=Math.ceil(total/2)&&lead>=3*left+2))}
-function endRound(){let r=standing();if(r.team)scores[r.team]+=r.n;endHistory.push({end,R:r.team==='R'?r.n:0,Y:r.team==='Y'?r.n:0});let tied=scores.R===scores.Y,isLast=end>=ENDS&&!tied;aiConceded=shouldConcede(scores.R-scores.Y,end,ENDS);isLast=isLast||aiConceded; if(end>=ENDS&&tied)extraEnd=true;phase=isLast?'gameover':'end';let title=isLast?(scores.R>scores.Y?'You win!':'Computer wins'):(extraEnd&&tied?'Extra end required':`End ${end} complete`);let details=r.team?`${r.team==='R'?'Red (you)':'Yellow (CPU)'} scored ${r.n} point${r.n===1?'':'s'}.`:'Blank end — no points scored.';$('modalTitle').textContent=title;$('modalText').textContent=`${details}  Score: ${scores.R} – ${scores.Y}. ${isLast?'Play again to start a new match.':'The scoring team delivers first in the next end.'}`;if(isLast&&careerActive&&!tournament)recordCareer();if(isLast&&tournament){recordTournamentMatch();if(careerActive){matchRecorded=false;recordCareer();matchRecorded=true;}title=scores.R>scores.Y?'Match won':'Match lost';$('modalTitle').textContent=title;$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. View your tournament standings and next matchup.`;}if(isLast&&careerActive){$('modalTitle').textContent=scores.R>scores.Y?'Career match won':'Career match lost';$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. `;}if(aiConceded){$('modalTitle').textContent='Opponent concedes';$('modalText').textContent=`${teamShort('Y')} concedes after end ${end}. Final score: ${scores.R} – ${scores.Y}. ${ENDS-end} end(s) remaining. Your win is recorded.`;} $('modalBtn').textContent=isLast?(careerActive?'CAREER HUB':tournament?'EVENT CENTRE':'PLAY AGAIN'):'NEXT END';rinkStory.resultCue();$('modal').classList.add('show');if(r.team)first=r.team;refresh();if(isLast||r.n>=2)reactFans(isLast?1:.66);playTone(isLast?520:360,.25,.07)}
-function startEnd(){tracked=null;trackPath=[];if(end>ENDS){thinking={R:270,Y:270}}lastRuling='';stones=[];active=null;shot=0;team=first;phase=team==='R'?'ready':'aiwait';aiDelay=.9;stamina=100;clearSweep();cam=[0,3.4,-1.6];look=[0,.1,24];setBanner(team==='R'?'Your throw':'Computer is preparing',team==='R'?'Set your line and weight, then deliver.':'Yellow has first stone this end.');$('modal').classList.remove('show');refresh();playOpening()}
+function endRound(){let r=standing();if(r.team)scores[r.team]+=r.n;endHistory.push({end,hammer:first==='R'?'Y':'R',R:r.team==='R'?r.n:0,Y:r.team==='Y'?r.n:0});let tied=scores.R===scores.Y,isLast=end>=ENDS&&!tied;aiConceded=shouldConcede(scores.R-scores.Y,end,ENDS);isLast=isLast||aiConceded; if(end>=ENDS&&tied)extraEnd=true;phase=isLast?'gameover':'end';let title=isLast?(scores.R>scores.Y?'You win!':'Computer wins'):(extraEnd&&tied?'Extra end required':`End ${end} complete`);let details=r.team?`${r.team==='R'?'Red (you)':'Yellow (CPU)'} scored ${r.n} point${r.n===1?'':'s'}.`:'Blank end — no points scored.';$('modalTitle').textContent=title;$('modalText').textContent=`${details}  Score: ${scores.R} – ${scores.Y}. ${isLast?'Play again to start a new match.':'The scoring team delivers first in the next end.'}`;if(isLast&&careerActive&&!tournament)recordCareer();if(isLast&&tournament){recordTournamentMatch();if(careerActive){matchRecorded=false;recordCareer();matchRecorded=true;}title=scores.R>scores.Y?'Match won':'Match lost';$('modalTitle').textContent=title;$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. View your tournament standings and next matchup.`;}if(isLast&&careerActive){$('modalTitle').textContent=scores.R>scores.Y?'Career match won':'Career match lost';$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. `;}if(aiConceded){$('modalTitle').textContent='Opponent concedes';$('modalText').textContent=`${teamShort('Y')} concedes after end ${end}. Final score: ${scores.R} – ${scores.Y}. ${ENDS-end} end(s) remaining. Your win is recorded.`;} $('modalBtn').textContent=isLast?(careerActive?'CAREER HUB':tournament?'EVENT CENTRE':'PLAY AGAIN'):'NEXT END';rinkStory.resultCue();endSummary(r,isLast);$('modal').classList.add('show');if(r.team)first=r.team;refresh();if(isLast||r.n>=2)reactFans(isLast?1:.66);playTone(isLast?520:360,.25,.07)}
+function startEnd(){resetBooth();tracked=null;trackPath=[];if(end>ENDS){thinking={R:270,Y:270}}lastRuling='';stones=[];active=null;shot=0;team=first;phase=team==='R'?'ready':'aiwait';aiDelay=.9;stamina=100;clearSweep();cam=[0,3.4,-1.6];look=[0,.1,24];setBanner(team==='R'?'Your throw':'Computer is preparing',team==='R'?'Set your line and weight, then deliver.':'Yellow has first stone this end.');$('modal').classList.remove('show');refresh();readyDetail();playOpening()}
 function reset(){beginFixture();syncVenue();aiConceded=false;replay=null;recording=null;lastShotSummary='';$('replayBtn').disabled=true;paused=false;syncPause();end=1;scores={R:0,Y:0};endHistory=[];extraEnd=false;matchRecorded=false;thinking={R:228*ENDS,Y:228*ENDS};shotStats=null;$('shotReadout').textContent='';let lsd=lastStoneDraw();first=lsd.first;lsdInfo=lsd.text;curl=1;let p=planTo(0,B,curl);aim=Math.round(p.a*10)/10;power=p.p;recalc();startEnd();initBackgrounds()}
-function nextTurn(){tracked=null;trackPath=[];if(shot>=2*N){endRound();return}team=team==='R'?'Y':'R';active=null;if(team==='R'){phase='ready';setBanner('Your throw','Set line, weight and curl. Press Space to deliver.')}else{phase='aiwait';aiDelay=.75;setBanner('Computer is preparing','Yellow team is selecting a shot.')}refresh();playOpening()}
+function nextTurn(){tracked=null;trackPath=[];if(shot>=2*N){endRound();return}team=team==='R'?'Y':'R';active=null;if(team==='R'){phase='ready';setBanner('Your throw','Set line, weight and curl. Press Space to deliver.')}else{phase='aiwait';aiDelay=.75;setBanner('Computer is preparing','Yellow team is selecting a shot.')}refresh();readyDetail();playOpening()}
 function clearSweep(){sweep=false;sweepPower=0;sweepTaps=0;$('sweepHUD').classList.remove('show');}function tapSweep(){if(paused||toolMode||setupOpen||phase!=='moving'||team!=='R'||!active||active.removed||active.delivery<1||stamina<=0)return;sweepPower=clamp(sweepPower+.28,0,1);sweepTaps++;}function update(dt){clock+=dt;
 const glide=active&&!active.removed?clamp(mag(active.vx,active.vz)/2.5,.32,1):.65;
 brushMix+=((sweep?1:0)-brushMix)*(1-Math.exp(-dt*18));
 brushPhase+=dt*(19+10*brushMix);
 stepPhase+=dt*glide*(6+3.5*brushMix);
-if(phase==='ready'||phase==='aiwait')thinking[team]=Math.max(0,thinking[team]-dt);if(clock>=hudAt)updateClockUI();if(phase==='aiwait'){aiDelay-=dt;if(aiDelay<=0){let a=chooseAI();launch('Y',a.a,a.p,a.c)}}if(phase==='settled'){aiDelay-=dt;if(aiDelay<=0)nextTurn()}if(phase==='moving'&&active&&active.delivery<1){active.delivery=Math.min(1,active.delivery+dt*SIM/1.15);let u=active.delivery;active.z=lerp(3.95,START,u*u);active.x=lerp(-.12,0,u);active.rot=-(active.spin||0)*.42*(1-u);if(u===1)setBanner('Stone released',team==='R'?'Spam Space to build sweeping power and increase curl.':'AI · '+aiIntent+' · '+aiProfile().name)}else if(phase==='moving'){if(shotStats)shotStats.time+=dt*SIM;sweepPower=Math.max(0,sweepPower-dt*1.15);let isSweep=team==='R'&&stamina>0&&active&&!active.removed&&active.z>START+1.1?sweepPower:0;stamina=clamp(stamina+(isSweep>0?-6*isSweep:8)*dt,0,100);if(stamina<.1){clearSweep();isSweep=0}if(!active||active.removed||mag(active.vx,active.vz)<.033){sweepPower=0;isSweep=0}sweep=isSweep>0.035;const steps=Math.ceil(dt*SIM/.012),step=dt*SIM/Math.max(steps,1);for(let k=0;k<steps;k++){for(const s of stones){if(s.removed)continue;integrate(s,step,s===active?isSweep:0);removeOut(s)}for(let i=0;i<stones.length;i++)for(let j=i+1;j<stones.length;j++)if(!stones[i].removed&&!stones[j].removed)collision(stones[i],stones[j])}if(shotStats&&active){if(shotStats.near===null&&active.z>=45.72-HOG)shotStats.near=shotStats.time;if(shotStats.far===null&&active.z>=HOG)shotStats.far=shotStats.time;if(active.contacted)shotStats.contact=true;if(clock>=hudAt){let actual=shotStats.far!==null&&shotStats.near!==null?(shotStats.far-shotStats.near).toFixed(2)+' s hog-to-hog':'—';$('shotReadout').textContent='Live stone · '+actual+(shotStats.contact?' · contact':'')}}if(stones.every(s=>s.removed||mag(s.vx,s.vz)<.033))settle+=dt;else settle=0;if(settle>.32)endShot();if(isSweep&&frame%5===0)scrapeNoise(.055,.11);else if(frame%10===0&&active&&mag(active.vx,active.vz)>.10)scrapeNoise(.014,.16)}
+if(phase==='ready'||phase==='aiwait')thinking[team]=Math.max(0,thinking[team]-dt);if(clock>=hudAt)updateClockUI();if(phase==='aiwait'){aiDelay-=dt;if(aiDelay<=0){let a=chooseAI();launch('Y',a.a,a.p,a.c)}}if(phase==='settled'){aiDelay-=dt;if(aiDelay<=0)nextTurn()}if(phase==='moving'&&active&&active.delivery<1){active.delivery=Math.min(1,active.delivery+dt*SIM/1.15);let u=active.delivery;active.z=lerp(3.95,START,u*u);active.x=lerp(-.12,0,u);active.rot=-(active.spin||0)*.42*(1-u);sampleRecording(dt*SIM);if(u===1)setBanner('Stone released',team==='R'?'Spam Space to build sweeping power and increase curl.':'AI · '+aiIntent+' · '+aiProfile().name)}else if(phase==='moving'){if(shotStats)shotStats.time+=dt*SIM;sweepPower=Math.max(0,sweepPower-dt*1.15);let isSweep=team==='R'&&stamina>0&&active&&!active.removed&&active.z>START+1.1?sweepPower:0;stamina=clamp(stamina+(isSweep>0?-6*isSweep:8)*dt,0,100);if(stamina<.1){clearSweep();isSweep=0}if(!active||active.removed||mag(active.vx,active.vz)<.033){sweepPower=0;isSweep=0}sweep=isSweep>0.035;const steps=Math.ceil(dt*SIM/.012),step=dt*SIM/Math.max(steps,1);for(let k=0;k<steps;k++){for(const s of stones){if(s.removed)continue;integrate(s,step,s===active?isSweep:0);removeOut(s)}for(let i=0;i<stones.length;i++)for(let j=i+1;j<stones.length;j++)if(!stones[i].removed&&!stones[j].removed)collision(stones[i],stones[j])}sampleRecording(dt*SIM);if(shotStats&&active){if(shotStats.near===null&&active.z>=45.72-HOG)shotStats.near=shotStats.time;if(shotStats.far===null&&active.z>=HOG)shotStats.far=shotStats.time;if(active.contacted)shotStats.contact=true;readWeight();if(clock>=hudAt){let actual=shotStats.far!==null&&shotStats.near!==null?(shotStats.far-shotStats.near).toFixed(2)+' s hog-to-hog':'—';$('shotReadout').textContent='Live stone · '+actual+(shotStats.contact?' · contact':'')}}if(stones.every(s=>s.removed||mag(s.vx,s.vz)<.033))settle+=dt;else settle=0;if(settle>.32)endShot();if(isSweep&&frame%5===0)scrapeNoise(.055,.11);else if(frame%10===0&&active&&mag(active.vx,active.vz)>.10)scrapeNoise(.014,.16)}
 updateBackgrounds(dt);if(clock<hudAt)return;hudAt=clock+.045;const s=active;let speed=s&&!s.removed?mag(s.vx,s.vz):0;$('speedVal').textContent=speed.toFixed(2)+' m/s';$('distanceVal').textContent=s&&!s.removed?mag(s.x,s.z-B).toFixed(2)+' m':'—';$('staminaBar').style.width=stamina+'%';$('staminaVal').textContent=Math.round(stamina)+'%';$('sweepPowerBar').style.width=(sweepPower*100)+'%';$('sweepPowerVal').textContent=Math.round(sweepPower*100)+'%';$('brushCurl').textContent=(1+(sweep?.95*sweepPower:0)).toFixed(2)+'×';$('sweepHUD').classList.toggle('show',phase==='moving'&&team==='R'&&active?.delivery===1&&!active.removed);$('hudSweepValue').textContent=Math.round(sweepPower*100)+'%';$('hudSweepBar').style.width=sweepPower*100+'%';$('hudSweepCurl').textContent='Curl '+(1+(sweep?.95*sweepPower:0)).toFixed(2)+'×';$('hudSweepStamina').textContent=Math.round(stamina)+'% stamina';$('sweepBtn').classList.toggle('active',sweep&&phase==='moving'&&team==='R'&&stamina>0);let r=standing();$('lyingVal').textContent=r.team?`${r.team==='R'?'Red':'Yellow'} ${r.n}`:'—';}
-function setBanner(title,sub){$('banner').innerHTML=`${title}<small>${sub}</small>`}
+function setBanner(title,sub){const box=$('banner');box.removeAttribute('data-call');const note=document.createElement('small');note.textContent=sub;box.replaceChildren(String(title),note)}
 function refresh(){setRail();$('scoreR').textContent=scores.R;$('scoreY').textContent=scores.Y;$('endNum').textContent=end>ENDS?'EXTRA':`${end} / ${ENDS}`;$('endCard').innerHTML=['E','R','Y'].map(t=>'<div><b>'+t+'</b>'+Array.from({length:Math.max(ENDS,end)},(_,i)=>'<span class="'+(end===i+1?'now':'')+'">'+(t==='E'?i+1:endHistory[i]?.[t]??'–')+'</span>').join('')+(t==='E'?'<span class="total">Σ</span>':'<span class="total">'+scores[t]+'</span>')+'</div>').join('');$('nameR').textContent=teamShort('R');$('nameY').textContent=teamShort('Y');$('playerName').textContent=(active?.player||currentPlayer(team));$('hammerLabel').textContent='Hammer: '+teamShort(first==='R'?'Y':'R')+(end===1?' · '+lsdInfo:'');$('eventLabel').textContent=tournament?tournament.current?.label||tournament.status:'Exhibition · '+eventName;updateClockUI();let liveNumber=shot+((phase==='ready'||phase==='aiwait')?1:0);$('ruleStatus').textContent=guardRules==='open'?'OPEN TAKEOUTS · guards unprotected':liveNumber<=5?`GUARD PROTECTION · delivery ${Math.max(1,liveNumber)}/5`:'GUARD PROTECTION OFF · takeouts allowed';$('lastRuling').textContent=lastRuling;$('lastRuling').style.display=lastRuling?'block':'none';$('nameR').parentElement.classList.toggle('hammer',first==='Y');$('nameY').parentElement.classList.toggle('hammer',first==='R');$('shotNum').textContent=`${Math.min(shot+((phase==='ready'||phase==='aiwait')?1:0),2*N)} / ${2*N}`;$('liveState').textContent=phase==='moving'?'IN PLAY':phase==='ready'?'READY':phase==='aiwait'?'CPU':phase==='settled'?'SETTLED':'END';$('turnLabel').innerHTML=`${team==='R'?'Your delivery':'CPU delivery'} <span class="turntag" style="color:${team==='R'?'#ff9aa4':'#ffe093'}">${team==='R'?'RED':'YELLOW'} TEAM</span>`;let nr=first==='R'?Math.ceil(shot/2):Math.floor(shot/2),ny=shot-nr;$('remaining').innerHTML=Array.from({length:N},(_,i)=>`<span class="red ${i<nr?'used':''}"></span>`).join('')+'<span class="space"></span>'+Array.from({length:N},(_,i)=>`<span class="yellow ${i<ny?'used':''}"></span>`).join('');const ready=phase==='ready'&&team==='R';$('planBtn').disabled=!ready||!guideOn;$('throwBtn').disabled=!ready;$('sweepBtn').disabled=!(phase==='moving'&&team==='R');$('aim').disabled=!ready;$('power').disabled=!ready;document.querySelectorAll('[data-curl],[data-preset]').forEach(el=>el.disabled=!ready);refreshCareerPresentation()}
 
 // Keep the same broadcast path at different display refresh rates.
@@ -1776,7 +1927,7 @@ function frameScene(spec,dt){
 }
 
 
-function render(dt){if(W<2||H<2)return;const moving=active&&!active.removed&&(phase==='moving'||phase==='settled');let spec=cameraSpec();frameScene(spec,dt);cutaway=!!spec.cutaway||cameraMode===1||spec.label==='HOUSE OVERHEAD'&&cam[1]>7.2||cam[1]>ARENA.roof-1.5||cam[2]<ARENA.near+1||Math.abs(cam[0])>ARENA.half-1;lastCameraLabel=spec.label;
+function render(dt){if(W<2||H<2)return;const moving=active&&!active.removed&&(phase==='moving'||phase==='settled');let spec=cameraSpec();frameScene(spec,dt);cutaway=!!spec.cutaway||cameraMode===1||spec.label==='HOUSE OVERHEAD'&&cam[1]>7.2||cam[1]>ARENA.roof-.85||Math.abs(cam[0])>ARENA.half-1;lastCameraLabel=spec.label;
 const hall=venue();
 const shortLabel=spec.label===hall.name?'ARENA VIEW':spec.label;
 const venueTag=hall.name.toUpperCase()+' · '+numberInStands(hall.attendance)+' FANS'+(W<690?'':(W<1100||spec.label===hall.name?'':' · SHEET '+(hall.sheets===3?'B':'C'))+' / '+shortLabel);
@@ -1789,7 +1940,7 @@ if(!gpu){let drawables=stones.filter(s=>!s.removed).map(s=>({depth:dot(sub([s.x,
 // Neighboring games live strip
 if(W>600&&cameraMode!==2&&cameraMode!==6&&cameraMode!==1&&(!careerActive||W>875&&H>540)){ctx.save();ctx.font='700 10px system-ui';ctx.textAlign='left';let y=H-(careerActive?229:102);ctx.fillStyle='#102431df';ctx.beginPath();ctx.roundRect(14,y,168,86,7);ctx.fill();ctx.fillStyle='#9ed4e4';ctx.fillText('OTHER SHEETS · LIVE',24,y+15);backgrounds.forEach((b,i)=>{ctx.fillStyle='#e4edf4';ctx.fillText(String.fromCharCode(65+offsets.indexOf(b.x))+'   '+b.teams[0][0]+' '+b.scores[0]+' – '+b.scores[1]+' '+b.teams[1][0]+'   E'+b.ends,24,y+30+i*15)});ctx.restore()}
 // House inset always shows the entire scoring area, even with the follow camera.
-if(houseInset()){let size=clamp(Math.min(W,H)*.23,84,134),cx=W-size/2-16,cy=H-size/2-55,scale=(size-13)/4.5;ctx.save();ctx.fillStyle='#102431e9';ctx.strokeStyle='#b0c7d285';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(cx-size/2-4,cy-size/2-17,size+8,size+22,9);ctx.fill();ctx.stroke();ctx.font='700 10px system-ui';ctx.fillStyle='#cce5ee';ctx.textAlign='center';ctx.fillText(phase==='ready'?'HOUSE · BROOM TARGET':'HOUSE VIEW',cx,cy-size/2-4);ctx.beginPath();ctx.rect(cx-size/2,cy-size/2,size,size);ctx.clip();ctx.fillStyle='#deedf2';ctx.fillRect(cx-size/2,cy-size/2,size,size);for(const [r,c] of [[1.83,'#3878b9'],[1.22,'#f5f8fb'],[.61,'#dc5363'],[.15,'#fff']]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(cx,cy,r*scale,0,TAU);ctx.fill()}ctx.strokeStyle='#7e9ba9';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(cx-size/2,cy);ctx.lineTo(cx+size/2,cy);ctx.moveTo(cx,cy-size/2);ctx.lineTo(cx,cy+size/2);ctx.stroke();if(phase==='ready'){let b=broomTarget(),x=cx+b.x*scale;ctx.fillStyle='#b17c24';ctx.strokeStyle='#59431b';ctx.lineWidth=1;ctx.fillRect(x-6,cy-2,12,4);ctx.strokeRect(x-6,cy-2,12,4);ctx.beginPath();ctx.moveTo(x,cy-10);ctx.lineTo(x,cy-3);ctx.stroke()}if(phase==='ready'&&guideOn&&guide.length){let q=guide[guide.length-1],x=cx+q[0]*scale,z=cy-(q[2]-B)*scale;ctx.strokeStyle='#167891';ctx.lineWidth=1.4;ctx.setLineDash([3,2]);ctx.beginPath();ctx.arc(x,z,5,0,TAU);ctx.stroke();ctx.setLineDash([])}for(const s of stones.filter(s=>!s.removed&&Math.abs(s.z-B)<2.5)){let x=cx+s.x*scale,z=cy-(s.z-B)*scale;ctx.fillStyle=colors[s.team].top;ctx.strokeStyle='#253d47';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,z,Math.max(3,R*scale),0,TAU);ctx.fill();ctx.stroke();if(s===active){ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,z,R*scale+2,0,TAU);ctx.stroke()}}ctx.restore()}}
+drawMeasure();if(houseInset()){let size=clamp(Math.min(W,H)*.23,84,134),cx=W-size/2-16,cy=H-size/2-55,scale=(size-13)/4.5;ctx.save();ctx.fillStyle='#102431e9';ctx.strokeStyle='#b0c7d285';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(cx-size/2-4,cy-size/2-17,size+8,size+22,9);ctx.fill();ctx.stroke();ctx.font='700 10px system-ui';ctx.fillStyle='#cce5ee';ctx.textAlign='center';ctx.fillText(phase==='ready'?'HOUSE · BROOM TARGET':'HOUSE VIEW',cx,cy-size/2-4);ctx.beginPath();ctx.rect(cx-size/2,cy-size/2,size,size);ctx.clip();ctx.fillStyle='#deedf2';ctx.fillRect(cx-size/2,cy-size/2,size,size);for(const [r,c] of [[1.83,'#3878b9'],[1.22,'#f5f8fb'],[.61,'#dc5363'],[.15,'#fff']]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(cx,cy,r*scale,0,TAU);ctx.fill()}ctx.strokeStyle='#7e9ba9';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(cx-size/2,cy);ctx.lineTo(cx+size/2,cy);ctx.moveTo(cx,cy-size/2);ctx.lineTo(cx,cy+size/2);ctx.stroke();if(phase==='ready'){let b=broomTarget(),x=cx+b.x*scale;ctx.fillStyle='#b17c24';ctx.strokeStyle='#59431b';ctx.lineWidth=1;ctx.fillRect(x-6,cy-2,12,4);ctx.strokeRect(x-6,cy-2,12,4);ctx.beginPath();ctx.moveTo(x,cy-10);ctx.lineTo(x,cy-3);ctx.stroke()}if(phase==='ready'&&guideOn&&guide.length){let q=guide[guide.length-1],x=cx+q[0]*scale,z=cy-(q[2]-B)*scale;ctx.strokeStyle='#167891';ctx.lineWidth=1.4;ctx.setLineDash([3,2]);ctx.beginPath();ctx.arc(x,z,5,0,TAU);ctx.stroke();ctx.setLineDash([])}for(const s of stones.filter(s=>!s.removed&&Math.abs(s.z-B)<2.5)){let x=cx+s.x*scale,z=cy-(s.z-B)*scale;ctx.fillStyle=colors[s.team].top;ctx.strokeStyle='#253d47';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,z,Math.max(3,R*scale),0,TAU);ctx.fill();ctx.stroke();if(s===active){ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,z,R*scale+2,0,TAU);ctx.stroke()}}ctx.restore()}}
 function initBackgrounds(){let list=careerActive&&career.stage==='high'?HS.map((_,i)=>hsTeam(i)):careerActive&&career.stage==='college'?SCHOOLS.filter(s=>s.id!==career.college).map(s=>collegeTeam(s)):rosterData[eventName].filter((_,i)=>i!==selected.R&&i!==selected.Y);backgrounds=offsets.filter(x=>x!==0).map((x,i)=>{let a=list[(2*i)%list.length],b=list[(2*i+1)%list.length];let stones=[];for(let j=0;j<3+i%2;j++){let s=makeStone(j%2?'Y':'R',0,45,1);s.x=(Math.random()-.5)*2.3;s.z=B+(Math.random()-.5)*3;s.vx=s.vz=0;stones.push(s)}return {x,teams:[a,b],label:a[2]+' / '+b[2],stones,active:null,delay:.2+i*1.2,shot:stones.length,ends:1,scores:[0,0]}})}
 function updateBackgrounds(dt){for(const b of backgrounds){if(!b.active){b.delay-=dt;if(b.delay<=0){if(b.shot>=16){let scored=b.stones.filter(s=>!s.removed&&mag(s.x,s.z-B)<=1.83+R).sort((a,c)=>mag(a.x,a.z-B)-mag(c.x,c.z-B));if(scored.length){let color=scored[0].team,points=0;for(let s of scored){if(s.team!==color)break;points++}b.scores[color==='R'?0:1]+=points}b.stones=[];b.shot=0;b.ends++}let t=b.shot%2?'Y':'R',c=Math.random()<.5?-1:1,p=planTo((Math.random()-.5)*1.9,b.shot<4?B-2.7:B,c);b.active=makeStone(t,p.a+(Math.random()-.5)*.45,p.p+(Math.random()-.5)*2,c);b.stones.push(b.active);b.shot++}}else{let steps=Math.ceil(dt*SIM/.016);for(let k=0;k<steps;k++){for(let s of b.stones){if(s.removed)continue;integrate(s,dt*SIM/steps,false);removeOut(s)}for(let i=0;i<b.stones.length;i++)for(let j=i+1;j<b.stones.length;j++){let a=b.stones[i],c=b.stones[j];if(a.removed||c.removed)continue;let dx=c.x-a.x,dz=c.z-a.z,d=mag(dx,dz);if(d<2*R&&d>.00001){let nx=dx/d,nz=dz/d,o=(2*R-d)/2+.0001;a.x-=nx*o;a.z-=nz*o;c.x+=nx*o;c.z+=nz*o;let v=(a.vx-c.vx)*nx+(a.vz-c.vz)*nz;if(v>0){let j=v*.94;a.vx-=j*nx;a.vz-=j*nz;c.vx+=j*nx;c.vz+=j*nz}}}}if(b.stones.every(s=>s.removed||mag(s.vx,s.vz)<.033)){if(b.active.z-R<HOG)b.active.removed=true;b.active=null;b.delay=1.4+Math.random()*2}}}}
 function addBackgroundDrawables(b,arr){function add(x,z,draw){let p=project([x,.5,z]);if(p&&p[0]>-180&&p[0]<W+180&&p[1]>-200&&p[1]<H+200)arr.push({depth:dot(sub([x,.7,z],cam),viewF),draw})}for(let s of b.stones){if(s.removed)continue;let q={...s,x:s.x+b.x};add(q.x,q.z,()=>stoneMesh(q))}let a=b.active;if(a&&!a.removed){let shirt=provinceColors[b.teams[a.team==='R'?0:1][0]];for(let i of [-1,1]){let x=b.x+a.x+i*.53,z=a.z+.5+i*.12;add(x,z,()=>person(x,z,a.team,'sweep',clock+i,Math.sin(clock*.8+i)>.0,shirt,-i,b.teams[a.team==='R'?0:1][3].split('|')[i===-1?1:2]||''))}}for(let i of [-1,1]){let x=b.x+i*1.5,z=B+1.1+i*.25,t=i===-1?'R':'Y';add(x,z,()=>person(x,z,t,'ready',clock,false,provinceColors[b.teams[i===-1?0:1][0]]))}}
@@ -1797,7 +1948,7 @@ function tick(now){let dt=clamp((now-last)/1000,.001,toolMode?.05:.12);last=now;
 // Keep menus responsive; mobile menu navigation must not compete with arena rendering.
 if(document.hidden||$('mainMenu').classList.contains('show')||careerPanelOpen||$('setup').classList.contains('show')||(mobileMode.matches&&(setupOpen||eventPanelOpen))){requestAnimationFrame(tick);return}
 if(toolMode==='replay'){updateReplay(dt);requestAnimationFrame(tick);return}if(toolMode==='plan'){requestAnimationFrame(tick);return}
-if(!paused){if(!setupOpen&&!eventPanelOpen){update(dt);if(phase==='moving'&&active){tracked=trackSubject();sampleRecording(dt*SIM)}}else if(!eventPanelOpen)updateBackgrounds(dt)}
+if(!paused){if(!setupOpen&&!eventPanelOpen){update(dt);if(phase==='moving'&&active){tracked=trackSubject()}}else if(!eventPanelOpen)updateBackgrounds(dt)}
 // Defer graphics initialization until a match actually opens; throttle costly software rendering.
 if(!rendererStarted)initRenderer();paceRenderer(dt);
 const interval=gpu?.software||!gpu?32:0;
@@ -1811,7 +1962,7 @@ syncTouch(now);requestAnimationFrame(tick)}
 $('aim').addEventListener('input',e=>{aim=Number(e.target.value);recalc()});$('power').addEventListener('input',e=>{power=Number(e.target.value);recalc()});document.querySelectorAll('[data-curl]').forEach(el=>el.onclick=()=>{curl=Number(el.dataset.curl);recalc()});function deliver(){if(!paused&&!toolMode&&!setupOpen&&!eventPanelOpen&&phase==='ready')launch('R',aim,power,curl)}$('throwBtn').onclick=deliver;
 const btn=$('sweepBtn');btn.addEventListener('pointerdown',e=>{e.preventDefault();tapSweep()});btn.addEventListener('click',e=>{if(e.detail===0)tapSweep()});window.addEventListener('blur',clearSweep);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearSweep()});
 function setCamera(n){camSmooth=null;cameraMode=n;$('camBtn').value=String(cameraMode);$('skipCam').textContent=cameraMode===4?'Return to broadcast camera':'View skip / broom'}function camera(){setCamera((cameraMode+1)%7)}canvas.addEventListener('pointerdown',e=>{if(paused||toolMode||setupOpen||phase!=='ready')return;let rect=canvas.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top,x=null;if(houseInset()){let size=clamp(Math.min(W,H)*.23,84,134),cx=W-size/2-16,cy=H-size/2-55,scale=(size-13)/4.5;if(Math.abs(px-cx)<=size/2&&Math.abs(py-cy)<=size/2)x=(px-cx)/scale}if(x===null&&cameraMode===4){let u=(px-W/2)/focal,v=(H/2-py)/focal,r=viewF.map((n,i)=>n+u*viewR[i]+v*viewU[i]);if(r[1]<-.001){let t=(.025-cam[1])/r[1],z=cam[2]+r[2]*t;if(Math.abs(z-B)<2.1)x=cam[0]+r[0]*t}}if(x!==null){aim=clamp(Math.round(Math.atan2(x,B-START)*180/PI*10)/10,-MAX_AIM,MAX_AIM);recalc()}});$('skipCam').onclick=()=>setCamera(cameraMode===4?0:4);$('camBtn').onchange=e=>setCamera(Number(e.target.value));function toggleWide(){let wide=document.querySelector('.game').classList.toggle('wide');$('wideBtn').textContent=wide?'Show controls':'Wide view';$('wideBtn').setAttribute('aria-pressed',String(wide));requestAnimationFrame(resize)}$('wideBtn').onclick=toggleWide;$('pace').onchange=e=>SIM=Number(e.target.value);$('soundBtn').onclick=()=>{sound=!sound;if(!sound)hushStands();$('soundBtn').textContent='Sound: '+(sound?'On':'Off');if(sound)playTone(350,.06,.03)};$('resetBtn').onclick=openSetup;$('modalBtn').onclick=()=>{if(phase==='gameover'){if(careerActive)openCareer();else if(tournament)showEvent();else reset()}else{end++;startEnd()}};
-window.addEventListener('keydown',e=>{if(setupOpen||eventPanelOpen)return;let k=e.key.toLowerCase();if(k==='escape'&&toolMode){closeTool();return}if(k==='t'&&!e.repeat){e.preventDefault();toolMode==='plan'?closeTool():openPlan();return}if(k==='r'&&!e.repeat){e.preventDefault();toolMode==='replay'?closeTool():openReplay();return}if(toolMode)return;if(k==='p'&&!e.repeat){e.preventDefault();togglePause();return}if(paused&&k!=='c'&&k!=='f')return;if(e.target.tagName==='SELECT'&&['arrowup','arrowdown',' ','enter'].includes(k))return;if(k==='f'){e.preventDefault();toggleWide();return}if(k===' '){if(e.target.tagName==='BUTTON'&&phase!=='ready'&&phase!=='moving')return;e.preventDefault();if(e.repeat)return;if(phase==='ready'){deliver();}else if(phase==='moving'&&team==='R')tapSweep();return}if(k==='c'&&!e.repeat){camera();return}if(phase!=='ready')return;if(['a','d','w','s','q','e','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){e.preventDefault();if(k==='a'||k==='arrowleft')aim=clamp(Math.round((aim-.2)*10)/10,-MAX_AIM,MAX_AIM);if(k==='d'||k==='arrowright')aim=clamp(Math.round((aim+.2)*10)/10,-MAX_AIM,MAX_AIM);if(k==='w'||k==='arrowup')power=clamp(power+1,15,100);if(k==='s'||k==='arrowdown')power=clamp(power-1,15,100);if(k==='q')curl=-1;if(k==='e')curl=1;recalc()}});
+window.addEventListener('keydown',e=>{if(setupOpen||eventPanelOpen)return;let k=e.key.toLowerCase();if(k==='escape'&&toolMode){closeTool();return}if(k==='t'&&!e.repeat){e.preventDefault();toolMode==='plan'?closeTool():openPlan();return}if(k==='r'&&!e.repeat){e.preventDefault();toolMode==='replay'?closeTool():openReplay();return}if(toolMode)return;if(k==='p'&&!e.repeat){e.preventDefault();togglePause();return}if(paused&&k!=='c'&&k!=='f')return;if(e.target.tagName==='SELECT'&&['arrowup','arrowdown',' ','enter'].includes(k))return;if(k==='f'){e.preventDefault();toggleWide();return}if(k===' '){if(e.target.tagName==='BUTTON'&&phase!=='ready'&&phase!=='moving')return;e.preventDefault();if(e.repeat)return;if(phase==='ready'){deliver();}else if(phase==='moving'&&team==='R')tapSweep();return}if(k==='c'&&!e.repeat){camera();return}if(phase!=='ready')return;if(['a','d','w','s','q','e','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){e.preventDefault();if(k==='a'||k==='arrowleft')nudge('aim',-1,e.shiftKey);if(k==='d'||k==='arrowright')nudge('aim',1,e.shiftKey);if(k==='w'||k==='arrowup')nudge('weight',1,e.shiftKey);if(k==='s'||k==='arrowdown')nudge('weight',-1,e.shiftKey);if(k==='q')curl=-1;if(k==='e')curl=1;recalc()}});
 // Debug read-only snapshot used for automated browser smoke testing.
 function fillSetup(){let list=rosterData[eventName];for(const [id,t] of [['yourTeam','R'],['opponentTeam','Y']]){$(id).innerHTML=list.map((r,i)=>`<option value="${i}">${r[1]} — ${r[2]}</option>`).join('');$(id).value=selected[t]}renderRoster();$('brierTab').classList.toggle('selected',eventName==='Brier');$('scottiesTab').classList.toggle('selected',eventName==='Scotties')}
 function renderRoster(){paintSetup();if($('gameMode').value==='tournament'){let pool=POOLS[eventName].find(p=>p.includes(selected.R));let g=circleSchedule(pool).flat().find(g=>g.includes(selected.R));selected.Y=g.find(i=>i!==selected.R);$('opponentTeam').value=selected.Y}for(const [id,t] of [['yourRoster','R'],['oppRoster','Y']]){let r=rosterData[eventName][selected[t]],players=r[3].split('|'),roles=players.length===3?['Skip','Third','Lead']:['Fourth','Third','Second','Lead'];$(id).style.setProperty('--teamcolor',provinceColors[r[0]]);$(id).innerHTML=`<b>${r[0]} · ${r[2]}</b>`+players.map((n,i)=>`<div class="roster-row"><span>${roles[i]}</span>${n}</div>`).join('')+(r[4]?`<small>Alternate / rotation: ${r[4]}</small>`:'')+(r[5]?`<small>Coach: ${r[5]}</small>`:'')} let campaign=$('gameMode').value==='tournament';$('opponentTeam').disabled=campaign;$('opponentLabel').textContent=campaign?'FIRST OPPONENT · FROM YOUR POOL':'OPPONENT · YELLOW STONES';$('startMatch').disabled=!campaign&&selected.R===selected.Y;$('startMatch').textContent=campaign?'START CHAMPIONSHIP':selected.R===selected.Y?'CHOOSE TWO DIFFERENT TEAMS':'TAKE THE ICE'}
@@ -1874,17 +2025,27 @@ function createGPU(){
 `;
  const fs=`#version 300 es
  precision highp float;
- in vec3 world,normal,local;in vec4 tint;uniform vec3 eye;uniform vec2 crowdMotion;uniform sampler2D scorePanel;out vec4 frag;
+ in vec3 world,normal,local;in vec4 tint;uniform vec3 eye;uniform vec2 crowdMotion;uniform sampler2D scorePanel,underIce;out vec4 frag;
  float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
  void main(){float m=tint.a;vec3 base=tint.rgb;vec3 N=normalize(normal),V=normalize(eye-world);float rough=.56;float spec=.12;float emiss=0.;
  if(m>8.5&&m<9.5){float r=length(local.xz)*2.;float a=exp(-r*r*3.6)*.50*(1.-smoothstep(.72,1.,r));frag=vec4(.08,.13,.19,a);return;}
  if(m>.5&&m<1.5){ // pebbled, skated ice, light reflections
   vec2 p=world.xz;float grain=noise(vec3(p*110.,0.));float pebble=noise(vec3(p*65.,2.));float lines=noise(vec3(p.x*40.,p.y*.52,1.));float sc=pow(max(0.,lines-.39),4.)*1.3;
-  base*=.94+grain*.075+pebble*.045-sc;N=normalize(N+vec3((grain-.5)*.045,0.,(pebble-.5)*.045));rough=.23;spec=.54;
-  vec3 R=reflect(-V,N);vec2 hit=world.xz+R.xz*(8.1-world.y)/max(.16,R.y);float lx=abs(mod(hit.x+2.575,5.15)-2.575),lz=abs(mod(hit.y+3.5,7.)-3.5);float lamp=exp(-pow(lx/1.18,4.)-pow(lz/.46,2.));float fres=pow(1.-max(0.,dot(N,V)),3.);base=mix(base,vec3(.47,.61,.72),.13*fres);base+=vec3(.28,.32,.35)*lamp*(.3+.7*fres);}
+  base*=.905+grain*.062+pebble*.052-sc*.57;
+  if(world.y<.003&&N.y>.5){
+    float sx=abs(mod(p.x+2.575,5.15)-2.575),e=min(p.y,45.72-p.y);
+    if(sx>2.28&&e>0.)base*=.72;
+    if(abs(e-11.885)<.15&&abs(e-11.885)>.12)base*=vec3(.83,.52,.55);
+    if(abs(e-5.485)<.006||abs(sx-1.218)<.011&&abs(e-10.23)<.22)base*=.67;
+  }
+  if(world.y>.002&&world.y<.014&&length(local.xz)>.493)base*=.85;
+  N=normalize(N+vec3((grain-.5)*.045,0.,(pebble-.5)*.045));rough=.23;spec=.33;
+  vec3 R=reflect(-V,N);vec2 hit=world.xz+R.xz*(8.1-world.y)/max(.16,R.y);float lx=abs(mod(hit.x+2.575,5.15)-2.575),lz=abs(mod(hit.y+3.5,7.)-3.5);float lamp=exp(-pow(lx/1.18,4.)-pow(lz/.46,2.));float fres=pow(1.-max(0.,dot(N,V)),3.);base=mix(base,vec3(.47,.61,.72),.13*fres);base+=vec3(.18,.21,.23)*lamp*(.3+.7*fres);}
  else if(m>1.5&&m<2.5){ // mottled polished granite; texture in model coordinates
-  float small=noise(local*vec3(205.,130.,205.));float big=noise(local*vec3(39.,30.,39.));float speck=step(.66,small)*.34-step(small,.34)*.30;float veins=noise(local*18.);base*=.62+.45*big+.25*veins+speck;rough=.31;spec=.47;}
+  float small=noise(local*vec3(205.,130.,205.));float big=noise(local*vec3(39.,30.,39.));float speck=step(.66,small)*.34-step(small,.34)*.30;float veins=noise(local*18.);base*=.56+.42*big+.28*veins+speck;
+  if(local.y>.153&&local.y<.198)base=mix(base,vec3(.78,.805,.82),.68);
+  rough=.255;spec=.53;}
  else if(m>2.5&&m<3.5){rough=.20;spec=.57;}
  else if(m>3.5&&m<4.5){rough=.83;spec=.08;base*=.93+.09*noise(local*vec3(160.,100.,160.));}
  else if(m>4.5&&m<5.5){rough=.56;spec=.24;}
@@ -1942,6 +2103,15 @@ function createGPU(){
    if((fanFlag?a.x<.94:abs(a.y)<.685)&&!leaf)base=vec3(.965,.962,.944);
    base*=.93+.075*sin(t*31.);emiss=fanFlag?.82:.35;rough=.95;
  }
+ else if(m>24.5&&m<32.5){
+   float tile=round(m)-25.;
+   vec2 uv=(vec2(local.x,-local.z)+.5+vec2(mod(tile,2.),floor(tile*.5)))*vec2(.5,.25);
+   vec4 ink=texture(underIce,uv,-1.1);
+   if(ink.a<.07)discard;
+   float grain=hash(floor(world*200.));
+   vec3 printed=mix(vec3(.912,.952,.963),ink.rgb,(.78+.07*grain)*ink.a);
+   frag=vec4(printed+vec3(.034)*pow(1.-abs(V.y),2.),1.);return;
+ }
  else if(m>21.95){
    vec2 a=vec2(abs(abs(N.z)>.5?local.x:local.z)*2.,local.y*2.);
    bool cup=(a.x<.18+(a.y+.12)*.40&&a.y<.49&&a.y>-.12)
@@ -1993,7 +2163,7 @@ function createGPU(){
 
  vec3 L1=normalize(vec3(-.48,.92,-.31)),L2=normalize(vec3(.75,.58,.49));float d1=max(0.,dot(N,L1)),d2=max(0.,dot(N,L2));vec3 H1=normalize(L1+V),H2=normalize(L2+V);float shin=mix(90.,6.,rough);float gloss=pow(max(0.,dot(N,H1)),shin)*.8+pow(max(0.,dot(N,H2)),shin)*.35;
  float hemi=.32+.20*N.y;vec3 rgb=base*(hemi+d1*.49+d2*.28)+spec*gloss*vec3(.95,.97,1.);rgb=mix(rgb,base*1.14,emiss);float fog=smoothstep(27.,95.,length(eye-world))*.17;rgb=mix(rgb,vec3(.42,.49,.55),fog);frag=vec4(clamp(rgb,0.,1.),1.);}`;
- let prog=null,uniforms={};if(!software){prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);uniforms=Object.fromEntries(['eye','right','up','forward','zoom','crowdMotion','scorePanel'].map(k=>[k,gl.getUniformLocation(prog,k)]))}
+ let prog=null,uniforms={};if(!software){prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);uniforms=Object.fromEntries(['eye','right','up','forward','zoom','crowdMotion','scorePanel','underIce'].map(k=>[k,gl.getUniformLocation(prog,k)]))}
 
  // Position/normal pairs are immutable. Reuse their index buffer across scenery and live instances.
  const meshes={}, stands=new Map(),fixedBatches=new Map();
@@ -2143,6 +2313,44 @@ function createGPU(){
  function limb(a,b,w,d,c,m=4,name='cylinder'){let y=sub(b,a),uy=unit(y),x=unit(cross(uy,Math.abs(uy[1])>.95?[0,0,1]:[0,1,0])),z=cross(x,uy);add(name,a.map((v,i)=>(v+b[i])*.5),x.map(v=>v*w),y,z.map(v=>v*d),c,m)}
  function shadow(x,z,w,d){let prev=batch;batch=shadowBatch;obj('disc',x,.031,z,w,.001,d,'#263c50',9);batch=prev}
 
+
+ const painted=software?null:gl.createTexture();
+ let printed='';
+ function applyStencils(){
+   gl.uniform1i(uniforms.underIce,1);
+   const sheet=iceStencils();
+   if(printed===stencilID)return;
+   printed=stencilID;
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,painted);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);
+   gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);
+ }
+ lathe('reserve',[[0,0],[.38,0],[.496,.12],[.496,.226],[.435,.354],[.31,.418],[0,.418]],software?10:20);
+ function parkedStones(){
+   if(cam[2]>5&&!cutaway)return;
+   for(const side of [-1,1]){
+     const t=side<0?'R':'Y',color=colors[t],playing=team===t&&(phase==='ready'||phase==='aiwait');
+     const left=N-usedBy(t)-(playing?1:0);
+     for(let i=0;i<left;i++){
+       const x=side*(2.097-.337*(i%4)),z=3.40-.347*Math.floor(i/4);
+       const pt=project([x,.12,z]);
+       if(!pt||pt[1]>H+46||pt[0]<-48||pt[0]>W+48||pt[1]<-46)continue;
+       const a=.21*side+.12*Math.sin(i*7.3);
+       shadow(x,z,.413,.402);
+       obj('reserve',x,.006,z,.29,.29,.29,'#9c9c98',2,a);
+       obj('reserve',x,.124,z,.211,.044,.211,color.top,3,a);
+       if(focal/pt[2]<38)continue;
+       box(x,.187,z,.177,.039,.041,color.top,3,a);
+       for(const dir of [-1,1])box(x+dir*.071*Math.cos(a),.16,z+dir*.071*Math.sin(a),.033,.061,.043,color.dark,3,a);
+     }
+   }
+ }
+
+
  // Draw a scoreboard into a small texture only when the score, teams, or end changes.
  const sign=document.createElement('canvas');
  sign.width=1024;sign.height=330;
@@ -2249,7 +2457,7 @@ function createGPU(){
    }
    batch=shellBatch;
    for(let sign of [-1,1])box(sign*x,h/2,22.86,.26,h,z-back,v.wall,wallMaterial);
-   for(let zz of [back,z])box(0,h/2,zz,2*x,h,.25,v.wall,wallMaterial);
+   box(0,h/2,z,2*x,h,.25,v.wall,wallMaterial);
    batch=roofBatch;
    box(0,h+.1,22.86,2*x,.24,z-back,timber?'#9f734f':s,8);
    dressHall(v,box,(a,b,w,c,m)=>limb(a,b,w,w,c,m,'cube'));
@@ -2274,6 +2482,11 @@ function createGPU(){
    }
    batch=staticBatch;
 
+  stampLocations((tile,x,z,w,h)=>box(x,.007,z,w,.0014,h,'#f8fbff',25+tile));
+  for(const x of offsets)for(const side of [-1,1])for(const z of [11.884,33.835]){
+    box(x+side*2.426,.046,z,.128,.06,.445,'#c4293f',7);
+    for(const k of [-1,1])box(x+side*2.426,.069,z+k*.179,.126,.037,.046,'#edf4f4',3);
+  }
   for(let x of offsets){box(x,-.027,22.86,HALF*2,.052,45.72,'#e6f0f2',1);for(let z of [B,45.72-B]){disc(x,.004,z,1.83,v.ring,1);disc(x,.007,z,1.22,'#e8f0f2',1);disc(x,.010,z,.61,'#ae2937',1);disc(x,.013,z,.152,'#f4f6f5',1);box(x,.016,z,HALF*2,.002,.017,'#647d8c',1)}box(x,.018,22.86,.016,.002,45.72,'#7892a4',1);for(let z of [HOG,45.72-HOG])box(x,.021,z,HALF*2,.003,.10,'#b12737',1);for(let z of [BACK,45.72-BACK])box(x,.022,z,HALF*2,.003,.026,'#6a8395',1);for(let e of [-HALF,HALF]){box(x+e,.025,22.86,.045,.003,45.72,v.primary,1)}for(let z of [3.64,45.72-3.64])for(let s of [-1,1]){box(x+s*.17,.026,z,.12,.047,.32,'#19242b',7);box(x+s*.17,.052,z-.035,.10,.026,.17,'#34444d',8)}box(x,.42,45.95,4.78,.84,.18,'#f2f4f3',3);box(x,.86,45.95,4.81,.07,.22,v.primary,7);
    if(matchSupport&&Math.abs(x)===5.15){box(x,.44,45.82,4.64,.68,.06,'#14283c',8);box(x,.14,45.78,4.65,.043,.03,matchSupport.ink,6)}
    for(const dir of [-1,1])for(let zz=2;zz<46;zz+=5.15){
@@ -2295,7 +2508,8 @@ shadow(x,z,.39,.39);obj('stone',x,.007,z,2*R,2*R,2*R,'#bfc2c0',2,a);obj('disc',x
  function shoe(p,c='#252b32',slider=false){let x=p[0],z=p[2];ell([x,.067,z+.050],.135,.103,.253,c,4);ell([x,.075,z-.033],.128,.128,.132,c,4);ell([x,.028,z+.05],.145,.04,.268,slider?'#d6e3e9':'#171d24',3);ell([x,.042,z+.05],.144,.024,.266,'#c5c9cb',3);for(let i=0;i<3;i++)limb([x-.041,.112,z+.024+i*.018],[x+.041,.112,z+.018+i*.018],.009,.009,'#a9aeb1',4)}
  function body(x,z,t,style,working,shirt,side=1,name='',stone=null,approach=1){
  let center=project([x,.85,z]);if(!center||center[0]<-190||center[0]>W+190||center[1]<-210||center[1]>H+210)return;let isSkip=style==='skip',sweepStyle=style==='sweep',delivery=style==='deliver',hash=[...name].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)>>>0,7),fem=eventName==='Scotties',skin=['#c69c80','#e2b69b','#d4a88c','#af8168'][hash%4],hair=['#302825','#654a34','#41413c','#987f59','#483127'][hash%5],dark='#262d35';let custom=careerActive&&t==='R'&&name===career?.name?customProfile():null,schoolKit=careerActive&&career?.stage==='high'&&t==='R'&&!shirt?customProfile():null;if(custom){skin=custom.skin;hair=custom.hair;}if(!shirt){shirt=provinceColors[matchTeams[t][0]]||'#2c5887';if(t==='Y'&&matchTeams.R[0]===matchTeams.Y[0])shirt=shade(shirt,1.68)}let trim=Object.entries(provinceColors).find(([k,v])=>v===shirt&&uniformTrim[k])?.[0];let jerseyTrim=schoolKit?schoolKit.trim:trim?uniformTrim[trim]:teamAccent(matchTeams[t]);const effort=sweepStyle&&t==='R'&&Math.abs(x)<HALF?brushMix:working?1:0;
- let j=(fem?.87:1)*(.94+(hash%9)*.015),lean=isSkip?.18:sweepStyle?lerp(.025,.24+.16*effort,approach):delivery?.34:.025,hipY=delivery?.49:sweepStyle?lerp(.95,.82,approach):isSkip?.86:.95,chY=delivery?.69:sweepStyle?lerp(1.43,1.27-.15*effort,approach):isSkip?1.31:1.43,head=[x,chY+.255,z+lean+.075],chest=[x,chY,z+lean],hip=[x,hipY,z];
+ const idle=(style==='ready'||isSkip)&&!reduceMotion.matches?Math.sin(clock*2.58+(hash%21))*.012:0;
+ let j=(fem?.87:1)*(.94+(hash%9)*.015),lean=isSkip?.18:sweepStyle?lerp(.025,.24+.16*effort,approach):delivery?.34:.035+idle*.64,hipY=delivery?.49:sweepStyle?lerp(.95,.82,approach):isSkip?.86:.95,chY=delivery?.69:sweepStyle?lerp(1.43,1.27-.15*effort,approach):isSkip?1.31+idle:1.43+idle,head=[x,chY+.255,z+lean+.075],chest=[x,chY,z+lean],hip=[x,hipY,z];
  if(custom)j*=custom.build==='Slim'?.91:custom.build==='Stocky'?1.12:1;
  if(focal/center[2]<42&&!delivery&&!isSkip){
    const low=(a,b,w,c)=>limb(a,b,w,w,c,4,'crowd');
@@ -2321,15 +2535,33 @@ shadow(x,z,.39,.39);obj('stone',x,.007,z,2*R,2*R,2*R,'#bfc2c0',2,a);obj('disc',x
  for(let i of [-1,1]){ell([hx+i*hw*.49,hy-.011,hz-.002],.032,.057,.036,skin,5);ell([hx+i*.039,hy+.006,hz+.085],.030,.019,.016,shade(skin,.76),5);ell([hx+i*.039,hy+.007,hz+.092],.024,.012,.009,'#dfd9d2',5);ell([hx+i*.039,hy+.007,hz+.098],.010,.011,.005,'#343a3d',5);limb([hx+i*.024,hy+.025,hz+.087],[hx+i*.057,hy+.024,hz+.082],.008,.008,hair,4);ell([hx+i*.049,hy-.025,hz+.071],.056,.047,.054,skin,5)}
  ell([hx,hy-.016,hz+.099],.028,.049,.039,skin,5);ell([hx,hy-.037,hz+.108],.036,.023,.031,skin,5);ell([hx,hy-.058,hz+.082],.058,.012,.013,shade(skin,.65),5);ell([hx,hy-.066,hz+.083],.049,.009,.009,shade(skin,.91),5);if(custom?custom.hairStyle==='Long':fem){let len=hash%3===0?.23:.31;ell([hx,hy-.082,hz-.104],.075,.115,.08,hair,4);limb([hx,hy-.09,hz-.113],[hx+.025,hy-len,hz-.13],.081,.069,hair,4,'calf')}else if(hash%3===1){ell([hx,hy-.081,hz+.040],.135,.067,.098,shade(hair,1.16),4)}
  // Athletic pants with shaped thighs/calves and fabric across knees.
- for(let i of [-1,1]){let stride=sweepStyle?walk*i*.245*approach:0;let foot=delivery?[x+i*.12,.06,z+(i<0?.47:-1.10)]:[x+i*(isSkip?.167:.121),.06,z+stride+(isSkip?i*.10:0)];let knee=delivery?[x+i*.105,i<0?.26:.115,z+(i<0?.31:-.63)]:[x+i*(isSkip?.139:.108),hipY*.51,z+stride*.54+(isSkip?.13:sweepStyle?.15:.045)];let h=[x+i*.095*j,hipY+.035,z];let low=knee.map((v,k)=>lerp(v,foot[k],.13)),high=knee.map((v,k)=>lerp(v,h[k],.12));limb(low,h,.174*j,.181,dark,4,'thigh');limb(foot,high,.141*j,.146,shade(dark,1.035),4,'calf');ell(knee,.141*j,.164,.146,dark,4);shoe(foot,custom?.shoes||'#252c34',i===-1)}
+ for(let i of [-1,1]){let stride=sweepStyle?walk*i*.245*approach:0;let foot=delivery?[x+i*.12,.06,z+(i<0?.47:-1.10)]:[x+i*(isSkip?.167:.121),.06,z+stride+(isSkip?i*.10:0)];let knee=delivery?[x+i*.105,i<0?.26:.115,z+(i<0?.31:-.63)]:[x+i*(isSkip?.139:.108),hipY*.51,z+stride*.54+(isSkip?.13:sweepStyle?.15:.045)];let h=[x+i*.095*j,hipY+.035,z];let low=knee.map((v,k)=>lerp(v,foot[k],.13)),high=knee.map((v,k)=>lerp(v,h[k],.12));limb(low,h,.174*j,.181,dark,4,'thigh');limb(foot,high,.141*j,.146,shade(dark,1.035),4,'calf');ell(knee,.141*j,.164,.146,dark,4);if(focal/center[2]>62){
+   limb([h[0]+i*.071*j,h[1]-.04,h[2]-.023],[knee[0]+i*.068*j,knee[1]+.025,knee[2]-.018],.013,.012,jerseyTrim,4);
+   shadow(foot[0],foot[2]+.036,.22,.38);
+ }
+ shoe(foot,custom?.shoes||'#252c34',i===-1)}
  let shoulders=[-1,1].map(i=>[x+i*.194*j,chY+.025,z+lean]);
  let bx=x+side*(.38+effort*.22*Math.sin(brushPhase)),bz=z+.60+effort*.05*Math.cos(brushPhase),broomBase=null,broomTop=null;
  if(isSkip){broomBase=[2*x-stone.x,.050,2*z-stone.z];broomTop=[x+side*.17,1.24,z+.24]}
  else if(delivery){broomBase=[x-.58,.046,z+.44];broomTop=[x-.31,.65,z+.15]}
+ else if(style==='ready'){
+   side=x<0?1:-1;
+   broomBase=[x+side*.51,.046,z+.37];broomTop=[x+side*.16,1.42+idle,z+.075];
+ }
  else if(sweepStyle){broomBase=[bx,.047,bz];broomTop=[x+side*.19,chY+.035,z+.20]}
  let grip=u=>broomTop.map((v,k)=>lerp(v,broomBase[k],u));let hands=delivery?[grip(.29),[stone.x,.205,stone.z-.08]]:sweepStyle?[grip(.28),grip(.53)]:isSkip?(side<0?[grip(.15),[x+.21,.76,z+.14]]:[[x-.21,.76,z+.14],grip(.15)]):[[x-.236,hipY-.055,z+.12],[x+.236,hipY-.055,z+.13]];
- for(let i=0;i<2;i++){let a=shoulders[i],b=hands[i],e=a.map((v,k)=>(v+b[k])*.5);e[0]+=(i===0?-1:1)*.053;e[2]+=.036;let joint=e.map((v,k)=>lerp(v,b[k],.065));let upper=a.map((v,k)=>lerp(v,e[k],.095));ell(upper,.132*j,.15,.142,shirt,4);limb(joint,a,.142*j,.142,shirt,4,'sleeve');limb(b,e,.103*j,.106,shirt,4,'forearm');ell(e,.112*j,.133,.112,shirt,4);let wrist=b.map((v,k)=>lerp(v,e[k],.14));limb(b,wrist,.081,.078,shade(shirt,.57),4);ell(b,.078,.112,.070,sweepStyle?'#303944':skin,5);if(!sweepStyle)ell([b[0]+(i===0?.023:-.023),b[1]+.012,b[2]+.021],.035,.063,.033,skin,5)}
- if(broomBase){let b=broomBase,top=broomTop;limb(b,top,.034,.034,custom?.broom||'#273d50',7);limb(b.map((v,i)=>lerp(v,top[i],.12)),b.map((v,i)=>lerp(v,top[i],.82)),.022,.022,custom?shade(custom.broom,1.55):'#a7b8c2',7);ell([b[0],.039,b[2]],.292,.045,.104,'#25282c',3);box(b[0],.056,b[2],.285,.025,.11,custom?.pad||'#d7a232',3);ell([b[0],.079,b[2]],.048,.049,.048,'#3f4b53',3);if(working){for(let i=0;i<5;i++){let f=(Math.sin(clock*35+i*8.3)+1)*.5;ell([b[0]+(f-.5)*.24,.067+i*.009,b[2]+Math.cos(clock*34+i)*.075],.012,.009,.012,'#ffffff',6)}}}
+ if(style==='ready')hands[side>0?1:0]=grip(.37);
+ for(let i=0;i<2;i++){let a=shoulders[i],b=hands[i],e=a.map((v,k)=>(v+b[k])*.5);e[0]+=(i===0?-1:1)*.053;e[2]+=.036;let joint=e.map((v,k)=>lerp(v,b[k],.065));let upper=a.map((v,k)=>lerp(v,e[k],.095));ell(upper,.132*j,.15,.142,shirt,4);limb(joint,a,.142*j,.142,shirt,4,'sleeve');limb(b,e,.103*j,.106,shirt,4,'forearm');ell(e,.112*j,.133,.112,shirt,4);if(focal/center[2]>53){
+   const band=t=>a.map((v,k)=>lerp(v,e[k],t));
+   limb(band(.44),band(.51),.145*j,.148,jerseyTrim,4);
+   limb(band(.545),band(.586),.144*j,.146,'#dce9ee',4);
+ }
+ let wrist=b.map((v,k)=>lerp(v,e[k],.14));limb(b,wrist,.081,.078,shade(shirt,.57),4);ell(b,.078,.112,.070,sweepStyle?'#303944':skin,5);if(!sweepStyle)ell([b[0]+(i===0?.023:-.023),b[1]+.012,b[2]+.021],.035,.063,.033,skin,5)}
+ if(broomBase){let b=broomBase,top=broomTop;
+ if(focal/center[2]>58){
+   for(const t of [.05,.57,.81])limb(grip(t),grip(t+.053),.04,.04,t===.57?jerseyTrim:'#d1dfe5',3);
+ }
+ limb(b,top,.034,.034,custom?.broom||'#273d50',7);limb(b.map((v,i)=>lerp(v,top[i],.12)),b.map((v,i)=>lerp(v,top[i],.82)),.022,.022,custom?shade(custom.broom,1.55):'#a7b8c2',7);ell([b[0],.039,b[2]],.292,.045,.104,'#25282c',3);box(b[0],.056,b[2],.285,.025,.11,custom?.pad||'#d7a232',3);ell([b[0],.079,b[2]],.048,.049,.048,'#3f4b53',3);if(working){for(let i=0;i<5;i++){let f=(Math.sin(clock*35+i*8.3)+1)*.5;ell([b[0]+(f-.5)*.24,.067+i*.009,b[2]+Math.cos(clock*34+i)*.075],.012,.009,.012,'#ffffff',6)}}}
  // Jacket zipper, piping, chest patches, and fitted collar. Small details only, not armor-like rings.
  if(schoolKit){let k=schoolKit;if(k.pattern==='Shoulder panels'){for(let i of [-1,1])ell([x+i*.16*j,chY+.055,z+lean],.145,.09,.235,k.trim,4)}else if(k.pattern==='Diagonal stripe'){limb([x-.14*j,chY+.055,z+lean-.145],[x+.14*j,chY-.20,z+lean-.145],.042,.028,k.trim,4)}}let fz=z+lean+.135;limb([x,chY-.235,z+lean*.52+.126],[x,chY+.045,fz],.009,.009,shade(shirt,.46),4);for(let i of [-1,1]){let ax=x+i*.115*j;limb([ax,chY+.053,z+lean+.105],[x+i*.175*j,chY+.022,z+lean+.073],.012,.012,'#d5dfe3',4);limb([x+i*.073,hipY+.10,z+.134],[x+i*.139,hipY+.145,z+.123],.009,.009,shade(shirt,.54),4)}box(x-.093,chY-.075,fz+.003,.060,.036,.008,'#e5e6e2',4);box(x-.093,chY-.075,fz+.008,.022,.024,.005,'#b73645',4);box(x+.091,chY-.075,fz+.003,.055,.027,.009,custom&&matchSupport?matchSupport.ink:'#c4ced6',4);
  if(custom&&matchSupport){
@@ -2337,7 +2569,7 @@ shadow(x,z,.39,.39);obj('stone',x,.007,z,2*R,2*R,2*R,'#bfc2c0',2,a);obj('disc',x
    box(x-.11,chY+.019,z+lean-.146,.084,.031,.007,matchSupport.ink,4);
  }
 
- if(name){let p=isSkip?[x,chY-.09,z+lean+.15]:[x,chY-.09,z+lean-.155];if(isSkip)p=[2*x-p[0],p[1],2*z-p[2]];labels.push({text:name.split(' ').at(-1).toUpperCase()+(custom?' '+custom.number:''),p,size:.057,color:'#f5f9fc'})}poseTransform=null;
+ if(name&&(isSkip||cam[2]<z-.35)&&cam[1]<8){let p=isSkip?[x,chY-.09,z+lean+.15]:[x,chY-.09,z+lean-.155];if(isSkip)p=[2*x-p[0],p[1],2*z-p[2]];labels.push({text:name.split(' ').at(-1).toUpperCase()+(custom?' '+custom.number:''),p,size:.062,color:'#f5f9fc',jersey:true})}poseTransform=null;
  }
  let labels=[];
  let cpuLayer=document.createElement('canvas'), cpuCtx=cpuLayer.getContext('2d',{alpha:true}),cpuImage=null,cpuDepth=null,cpuW=0,cpuH=0;
@@ -2355,8 +2587,9 @@ shadow(x,z,.39,.39);obj('stone',x,.007,z,2*R,2*R,2*R,'#bfc2c0',2,a);obj('disc',x
  }
  function render(){if(software){iceSheet()}else{if(builtVenue!==rinkCacheKey()){builtVenue=rinkCacheKey();buildArena();}let dpr3=Math.min(window.devicePixelRatio||1,mobileMode.matches?1.5:1.75)*frameScale,w=Math.round(W*dpr3),h=Math.round(H*dpr3);if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}gl.viewport(0,0,w,h);gl.clearColor(.035,.082,.137,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);gl.useProgram(prog);gl.uniform3fv(uniforms.eye,cam);gl.uniform3fv(uniforms.right,viewR);gl.uniform3fv(uniforms.up,viewU);gl.uniform3fv(uniforms.forward,viewF);gl.uniform2f(uniforms.zoom,2*focal/W,2*focal/H);
  gl.uniform2f(uniforms.crowdMotion,reduceMotion.matches?0:clock,crowdLift());
- gl.uniform1i(uniforms.scorePanel,0);streamScore();
+ gl.uniform1i(uniforms.scorePanel,0);streamScore();applyStencils();
  }labels=[];batch=dynamicBatch={};shadowBatch={};
+ parkedStones();
  for(let s of stones)if(!s.removed)rock(s);let moving=active&&!active.removed&&phase==='moving';if(phase==='ready'||phase==='aiwait'){rock({team,x:-.12,z:3.95,rot:0});body(-.23,3.30,team,'deliver',false,null,-1,currentPlayer(team),{x:-.12,z:3.95});let others=roster(team).filter(n=>n!==currentPlayer(team)&&n!==skipName(team));if(others[0])body(-1.45,START+1.3,team,'ready',false,null,1,others[0]);if(others[1])body(1.35,START+1.75,team,'ready',false,null,1,others[1])} if(moving){
    const z=active.z;
    if(z<START+5.2){
@@ -2382,28 +2615,37 @@ let sk=skipPose();body(sk.x,sk.z,team,'skip',false,null,sk.dir,sk.name,sk.broom)
    labels.push({text:'SHEET '+String.fromCharCode(65+i),p:[x,.59,45.85],size:.20,color:'#294b68'},
      {text:x===0?teamShort('R')+'  vs  '+teamShort('Y'):b?.label||'',p:[x,.28,45.85],size:.127,color:'#294b68'});
  }
- if(software){for(let a of Object.values(shadowBatch))for(let i=0;i<a.length;i+=16){let x=a[i+9],z=a[i+11],w=Math.hypot(a[i],a[i+1],a[i+2]),d=Math.hypot(a[i+6],a[i+7],a[i+8]);for(let k=5;k>=1;k--){let ps=Array.from({length:22},(_,j)=>[x+Math.cos(j*TAU/22)*w*k/10,.031,z+Math.sin(j*TAU/22)*d*k/10]);polygon(ps,'#182f4210')}}softwareDraw(dynamicBatch)}else{drawBatch(staticBatch);drawFans();if(cutaway||cam[2]>-.8)drawBatch(nearStandBatch);if(!cutaway){drawBatch(shellBatch);drawBatch(roofBatch)}drawBatch(dynamicBatch);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawBatch(shadowBatch);gl.depthMask(true);gl.disable(gl.BLEND);ctx.clearRect(0,0,W,H)}for(let l of labels){if(cutaway&&(l.p[2]>60||l.p[1]>1.0))continue;let v=project(l.p);if(v&&v[0]>0&&v[0]<W&&v[1]>0&&v[1]<H&&focal*l.size/v[2]>4.5)label3(l.text,l.p,l.size,l.color)}
+ if(software){for(let a of Object.values(shadowBatch))for(let i=0;i<a.length;i+=16){let x=a[i+9],z=a[i+11],w=Math.hypot(a[i],a[i+1],a[i+2]),d=Math.hypot(a[i+6],a[i+7],a[i+8]);for(let k=5;k>=1;k--){let ps=Array.from({length:22},(_,j)=>[x+Math.cos(j*TAU/22)*w*k/10,.031,z+Math.sin(j*TAU/22)*d*k/10]);polygon(ps,'#182f4210')}}softwareDraw(dynamicBatch)}else{drawBatch(staticBatch);drawFans();if(cutaway||cam[2]>-.8)drawBatch(nearStandBatch);if(!cutaway){drawBatch(shellBatch);drawBatch(roofBatch)}drawBatch(dynamicBatch);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawBatch(shadowBatch);gl.depthMask(true);gl.disable(gl.BLEND);ctx.clearRect(0,0,W,H)}for(let l of labels){if(cutaway&&(l.p[2]>60||l.p[1]>1.0))continue;let v=project(l.p);if(v&&v[0]>0&&v[0]<W&&v[1]>0&&v[1]<H&&focal*l.size/v[2]>(l.jersey?3.55:4.5)){
+    if(!l.jersey)label3(l.text,l.p,l.size,l.color);
+    else{
+      const px=clamp(focal*l.size/v[2],6.6,13),wide=clamp(.36*focal/v[2],30,104);
+      ctx.save();ctx.font='900 '+px+'px Arial';ctx.textAlign='center';
+      const w=Math.min(wide,ctx.measureText(l.text).width)+5;
+      ctx.fillStyle='#081520ba';ctx.fillRect(v[0]-w/2,v[1]-px*.92,w,px*1.25);
+      ctx.fillStyle=l.color;ctx.fillText(l.text,v[0],v[1],wide);ctx.restore();
+    }
+   }}
  }
  return {render,software,renderer:software?'CPU mesh renderer':gl.getParameter(gl.RENDERER)};
 }
 
 function syncPause(){$('pauseBtn').textContent=paused?'Resume':'Pause';$('pauseBtn').classList.toggle('active',paused);$('pauseNotice').classList.toggle('show',paused)}
 function togglePause(){if(setupOpen||eventPanelOpen||toolMode)return;paused=!paused;if(paused)clearSweep();syncPause()}
-function closeTool(){if(toolMode==='plan')$('tacticalPanel').classList.remove('show');if(toolMode==='replay')$('replayPanel').classList.remove('show');toolMode=null;last=performance.now()}
+function closeTool(){if(toolMode==='plan')$('tacticalPanel').classList.remove('show');if(toolMode==='replay'){$('replayPanel').classList.remove('show');replay=matchFilm.latest||replay;matchFilm.focus?.focus({preventScroll:true})}toolMode=null;last=performance.now()}
 function replayStone(s){return {x:s.x,z:s.z,team:s.team,removed:!!s.removed,rot:s.rot||0}}
-function beginRecording(){recording={frames:[],time:0,lastSample:-1,player:active.player,team,shot:shot+1,end,weight:shotStats.weight};recording.frames.push({t:0,stones:stones.map(replayStone)});}
-function sampleRecording(dt){if(!recording)return;recording.time+=dt;if(recording.time-recording.lastSample>=.11){recording.frames.push({t:recording.time,stones:stones.map(replayStone)});recording.lastSample=recording.time;if(active&&!active.removed){trackPath.push([active.x,.028,active.z]);if(trackPath.length>500)trackPath.shift()}}}
+function beginRecording(){recording={frames:[],intent:team==='R'?shotIntent:aiIntent,handle:active.spin,angle:active.releaseAim,goal:weightGoal(),time:0,lastSample:-1,player:active.player,team,shot:shot+1,end,weight:shotStats.weight};recording.frames.push({t:0,stones:stones.map(replayStone)});}
+function sampleRecording(dt){if(!recording)return;recording.time+=dt;if(recording.releaseAt==null&&active?.delivery===1)recording.releaseAt=recording.time;if(recording.hogAt==null&&active?.z>=HOG)recording.hogAt=recording.time;if(recording.time-recording.lastSample>=.085){recording.frames.push({t:recording.time,stones:stones.map(replayStone)});recording.lastSample=recording.time;if(active&&!active.removed){trackPath.push([active.x,.028,active.z]);if(trackPath.length>500)trackPath.shift()}}}
 function finishRecording(){if(!recording)return;sampleRecording(.12);recording.duration=recording.time;recording.hog=shotStats?.far!=null&&shotStats?.near!=null?(shotStats.far-shotStats.near).toFixed(2)+' s':'—';replay=recording;recording=null;$('replayBtn').disabled=false}
 function mapLayout(canvas,zmin,zmax){let r=canvas.getBoundingClientRect(),w=r.width,h=r.height,d=Math.min(devicePixelRatio||1,2);let Wn=Math.max(1,Math.round(w*d)),Hn=Math.max(1,Math.round(h*d));if(canvas.width!==Wn||canvas.height!==Hn){canvas.width=Wn;canvas.height=Hn}let c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);let horizontal=w/h>1.1,scale=Math.min((horizontal?w-26:h-26)/(zmax-zmin),(horizontal?h-20:w-20)/(2*HALF)),cx=w/2,cy=h/2,mid=(zmin+zmax)/2;let P=(x,z)=>horizontal?[cx+(z-mid)*scale,cy+x*scale]:[cx+x*scale,cy-(z-mid)*scale],un=(px,py)=>horizontal?{x:(py-cy)/scale,z:mid+(px-cx)/scale}:{x:(px-cx)/scale,z:mid-(py-cy)/scale};return {c,w,h,scale,P,un,horizontal,zmin,zmax}}
 function drawMap(canvas,rockList,opts={}){let m=mapLayout(canvas,opts.zmin??HOG-.4,opts.zmax??BACK+.5),{c,w,h,scale,P,zmin,zmax}=m;c.clearRect(0,0,w,h);c.fillStyle='#142a3a';c.fillRect(0,0,w,h);let a=P(-HALF,zmin),b=P(HALF,zmax);let left=Math.min(a[0],b[0]),top=Math.min(a[1],b[1]),ww=Math.abs(a[0]-b[0]),hh=Math.abs(a[1]-b[1]);c.fillStyle='#e5eff3';c.fillRect(left,top,ww,hh);c.strokeStyle='#7293a7';c.lineWidth=1;c.strokeRect(left,top,ww,hh);c.save();c.beginPath();c.rect(left,top,ww,hh);c.clip();let center=P(0,B);for(let [r,col] of [[1.83,'#397abb'],[1.22,'#f3f8fc'],[.61,'#dc5364'],[.15,'#ffffff']]){c.beginPath();c.fillStyle=col;c.arc(...center,r*scale,0,TAU);c.fill()}function line(x1,z1,x2,z2,col,width=1,dash=[]){c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(...P(x1,z1));c.lineTo(...P(x2,z2));c.stroke();c.setLineDash([])}line(0,zmin,0,zmax,'#7997a8',1);for(let [z,col,width] of [[HOG,'#b7374d',2],[B,'#527c98',1],[BACK,'#527c98',1]])line(-HALF,z,HALF,z,col,width);if(opts.path?.length){c.strokeStyle='#167b94';c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();opts.path.forEach((p,i)=>{let v=P(p[0],p[2]);i?c.lineTo(...v):c.moveTo(...v)});c.stroke();c.setLineDash([])}if(opts.trail?.length){c.strokeStyle='#187e9d';c.lineWidth=1.5;c.beginPath();opts.trail.forEach((p,i)=>{let v=P(p.x,p.z);i?c.lineTo(...v):c.moveTo(...v)});c.stroke()}let sorted=rockList.filter(s=>!s.removed&&mag(s.x,s.z-B)<=1.83+R).sort((a,b)=>mag(a.x,a.z-B)-mag(b.x,b.z-B));for(let s of rockList){if(s.removed)continue;let v=P(s.x,s.z),r=Math.max(3,R*scale);c.beginPath();c.arc(v[0]+1,v[1]+2,r+.8,0,TAU);c.fillStyle='#24374655';c.fill();c.beginPath();c.arc(...v,r,0,TAU);c.fillStyle='#969fa3';c.fill();c.strokeStyle='#465966';c.lineWidth=1;c.stroke();c.beginPath();c.arc(...v,r*.75,0,TAU);c.fillStyle=colors[s.team].top;c.fill();c.strokeStyle=colors[s.team].dark;c.lineWidth=Math.max(1,r*.23);c.beginPath();c.moveTo(v[0]-Math.cos(s.rot||0)*r*.53,v[1]-Math.sin(s.rot||0)*r*.53);c.lineTo(v[0]+Math.cos(s.rot||0)*r*.53,v[1]+Math.sin(s.rot||0)*r*.53);c.stroke();if(s===sorted[0]){c.beginPath();c.arc(...v,r+3,0,TAU);c.lineWidth=1.6;c.strokeStyle='#152c3f';c.stroke()}}if(opts.target){let p=P(opts.target.x,opts.target.z);c.strokeStyle='#0c7f99';c.fillStyle='#f3ffffaa';c.lineWidth=2;c.beginPath();c.arc(...p,8,0,TAU);c.fill();c.stroke();c.beginPath();c.moveTo(p[0]-12,p[1]);c.lineTo(p[0]+12,p[1]);c.moveTo(p[0],p[1]-12);c.lineTo(p[0],p[1]+12);c.stroke()}c.restore();c.font='700 10px system-ui';c.fillStyle='#a6c2d5';c.textAlign='center';if(m.horizontal){c.fillText('TOWARD HOUSE →',w/2,Math.max(11,top-6))}else{c.fillText('HOUSE / BACK LINE',w/2,12)}return m}
 function calculatePlan(){let x=planTarget.x,z=planTarget.z;planContact=null;if(planMode==='hit'||planMode==='freeze'){let nearest=stones.filter(s=>!s.removed&&(planMode!=='hit'||s.team==='Y')).sort((a,b)=>mag(a.x-x,a.z-z)-mag(b.x-x,b.z-z))[0];if(nearest){x=nearest.x;z=nearest.z;planContact=nearest;if(planMode==='freeze')z-=2*R+.045}}
 let r;if(planMode==='hit'){planCurl=0;r={a:Math.atan2(x,z-START)*180/PI,p:76,c:0}}else r=planTo(x,z,planCurl);r.a=clamp(Math.round(r.a*10)/10,-MAX_AIM,MAX_AIM);r.p=clamp(Math.round(r.p),15,100);r.c=planCurl;let q=predict(r.a,r.p,r.c);planResult={...r,path:q.path};let sim=simShot('R',r.a,r.p,r.c),rock=sim.rock;let final=rock.removed?'out of play':mag(rock.x,rock.z-B).toFixed(2)+' m from button';let message=sim.bad?'Warning: projected guard-rule violation.':(rock.contacted?'Projected stone contact. ':'No contact predicted. ')+'Unswept result: '+final+'. Sweeping changes the outcome.';$('planRisk').textContent=message;$('planRisk').style.color=sim.bad?'#ffb69d':'';$('planTarget').textContent=planContact?(planContact.team==='R'?'Red':'Yellow')+' stone':Math.abs(planTarget.x).toFixed(2)+' m '+(planTarget.x<0?'L':'R')+' / '+Math.abs(B-planTarget.z).toFixed(1)+' m '+(planTarget.z>B?'past':'short');$('planWeight').textContent=r.p+'%';$('planAim').textContent=r.a.toFixed(1)+'°';$('planHog').textContent=hogEstimate(r.a,r.p,r.c);document.querySelectorAll('[data-plan]').forEach(e=>e.classList.toggle('sel',e.dataset.plan===planMode));document.querySelectorAll('[data-plan-curl]').forEach(e=>{e.classList.toggle('sel',Number(e.dataset.planCurl)===planCurl);e.disabled=planMode==='hit'});drawMap($('tacticalMap'),stones,{target:{x,z},path:q.path});}
 function openPlan(){if(setupOpen||eventPanelOpen||toolMode||phase!=='ready'||team!=='R'||!guideOn)return;clearSweep();planMode='draw';planCurl=curl;let q=predict(aim,power,curl,false);planTarget={x:clamp(q.x,-HALF+R,HALF-R),z:clamp(q.z,HOG+.2,BACK-.2)};toolMode='plan';$('tacticalPanel').classList.add('show');calculatePlan()}
-function openReplay(){if(setupOpen||eventPanelOpen||toolMode||!replay)return;clearSweep();toolMode='replay';replayT=0;replayPlaying=true;replayRate=1;$('replaySpeed').textContent='1×';$('replayPlay').textContent='Pause';$('replayPanel').classList.add('show');$('replayTitle').textContent=replay.player+' · End '+replay.end+' / Stone '+replay.shot;$('replayDetails').textContent='Weight '+replay.weight+'% · Hog-to-hog '+replay.hog+' · Recorded gameplay, not a resimulation. '+(replay.ruling||'');drawReplay()}
-function drawReplay(){if(!replay?.frames.length)return;let f=replay.frames;let i=f.findIndex(a=>a.t>=replayT);if(i<0)i=f.length-1;let a=f[Math.max(0,i-1)],b=f[i],u=a===b?0:clamp((replayT-a.t)/(b.t-a.t),0,1);let rocks=a.stones.map((s,j)=>{let q=b.stones[j]||s;return {...s,x:lerp(s.x,q.x,u),z:lerp(s.z,q.z,u),rot:lerp(s.rot,q.rot,u),removed:u<.95?s.removed:q.removed}});let trail=f.slice(0,i+1).map(fr=>fr.stones.at(-1)).filter(s=>s&&!s.removed);if(replayT>=replay.duration&&replay.final)rocks=replay.final;let focus=rocks.at(-1),zoom=focus&&focus.z>=HOG-1.1||replayT>=replay.duration;drawMap($('replayMap'),rocks,{trail,zmin:zoom?HOG-1.5:START-.5,zmax:BACK+.4});$('replaySeek').value=Math.round(1000*replayT/Math.max(.01,replay.duration));$('replayTime').textContent=replayT.toFixed(1)+' / '+replay.duration.toFixed(1)+' s';}
+function openReplay(){openFilm(replay)}
+function drawReplay(){if(!replay?.frames.length)return;let f=replay.frames;let i=f.findIndex(a=>a.t>=replayT);if(i<0)i=f.length-1;let a=f[Math.max(0,i-1)],b=f[i],u=a===b?0:clamp((replayT-a.t)/(b.t-a.t),0,1);let rocks=a.stones.map((s,j)=>{let q=b.stones[j]||s;return {...s,x:lerp(s.x,q.x,u),z:lerp(s.z,q.z,u),rot:lerp(s.rot,q.rot,u),removed:u<.95?s.removed:q.removed}});let trail=f.slice(0,i).map(fr=>fr.stones.at(-1)).filter(s=>s&&!s.removed);if(rocks.at(-1)&&!rocks.at(-1).removed)trail.push(rocks.at(-1));if(replayT>=replay.duration&&replay.final)rocks=replay.final;let focus=rocks.at(-1),zoom=focus&&focus.z>=HOG-1.1||replayT>=replay.duration;drawMap($('replayMap'),rocks,{trail,zmin:zoom?HOG-1.5:START-.5,zmax:BACK+.4});$('replaySeek').value=Math.round(1000*replayT/Math.max(.01,replay.duration));$('replayTime').textContent=replayT.toFixed(1)+' / '+replay.duration.toFixed(1)+' s';}
 function updateReplay(dt){if(replayPlaying){replayT=Math.min(replay.duration,replayT+dt*replayRate);if(replayT>=replay.duration){replayPlaying=false;$('replayPlay').textContent='Play'}}drawReplay()}
 function updateOverlay(){let a=active,st=$('shotStrip');let show=phase==='moving'&&a&&!a.removed&&a.delivery===1&&W>370;st.classList.toggle('show',!!show);if(show){let v=mag(a.vx,a.vz),d=mag(a.x,a.z-B);st.innerHTML='<span>Speed <b>'+v.toFixed(2)+' m/s</b></span><span>Button <b>'+d.toFixed(1)+' m</b></span><span>'+ (team==='R'?'Sweep <b>'+Math.round(sweepPower*100)+'%</b>':'CPU delivery')+'</span>'}}
-window.addEventListener('resize',()=>{if(toolMode==='plan'&&planResult)drawMap($('tacticalMap'),stones,{target:planTarget,path:planResult.path});if(toolMode==='replay')drawReplay()});$('pauseBtn').onclick=togglePause;$('planBtn').onclick=openPlan;$('replayBtn').onclick=openReplay;$('closePlan').onclick=closeTool;$('closeReplay').onclick=closeTool;$('tacticalMap').addEventListener('pointerdown',e=>{if(toolMode!=='plan')return;let r=e.target.getBoundingClientRect(),m=mapLayout(e.target,HOG-.4,BACK+.5),p=m.un(e.clientX-r.left,e.clientY-r.top);planTarget={x:clamp(p.x,-HALF+R,HALF-R),z:clamp(p.z,HOG+.18,BACK-.18)};calculatePlan()});document.querySelectorAll('[data-plan]').forEach(e=>e.onclick=()=>{planMode=e.dataset.plan;calculatePlan()});document.querySelectorAll('[data-plan-curl]').forEach(e=>e.onclick=()=>{planCurl=Number(e.dataset.planCurl);calculatePlan()});$('applyPlan').onclick=()=>{if(toolMode==='plan'&&planResult){aim=planResult.a;power=planResult.p;curl=planResult.c;shotIntent=planMode==='hit'?'hit':planMode==='freeze'?'freeze':planTarget.z<B-1.95?'guard':'draw';recalc();closeTool();setBanner('Shot planned','Broom and weight set. Press Space to deliver.')}};$('replayPlay').onclick=()=>{if(replayT>=replay.duration){replayT=0;replayPlaying=true}else replayPlaying=!replayPlaying;$('replayPlay').textContent=replayPlaying?'Pause':'Play'};$('replaySpeed').onclick=()=>{replayRate=replayRate===1?2:replayRate===2?4:1;$('replaySpeed').textContent=replayRate+'×'};$('replaySeek').oninput=e=>{replayT=Number(e.target.value)/1000*replay.duration;replayPlaying=false;$('replayPlay').textContent='Play';drawReplay()};
+window.addEventListener('resize',()=>{if(toolMode==='plan'&&planResult)drawMap($('tacticalMap'),stones,{target:planTarget,path:planResult.path});if(toolMode==='replay')drawReplay()});$('pauseBtn').onclick=togglePause;$('planBtn').onclick=openPlan;$('replayBtn').onclick=openReplay;$('closePlan').onclick=closeTool;$('closeReplay').onclick=closeTool;$('tacticalMap').addEventListener('pointerdown',e=>{if(toolMode!=='plan')return;let r=e.target.getBoundingClientRect(),m=mapLayout(e.target,HOG-.4,BACK+.5),p=m.un(e.clientX-r.left,e.clientY-r.top);planTarget={x:clamp(p.x,-HALF+R,HALF-R),z:clamp(p.z,HOG+.18,BACK-.18)};calculatePlan()});document.querySelectorAll('[data-plan]').forEach(e=>e.onclick=()=>{planMode=e.dataset.plan;calculatePlan()});document.querySelectorAll('[data-plan-curl]').forEach(e=>e.onclick=()=>{planCurl=Number(e.dataset.planCurl);calculatePlan()});$('applyPlan').onclick=()=>{if(toolMode==='plan'&&planResult){aim=planResult.a;power=planResult.p;curl=planResult.c;shotIntent=planMode==='hit'?'hit':planMode==='freeze'?'freeze':planTarget.z<B-1.95?'guard':'draw';recalc();closeTool();setBanner('Shot planned','Broom and weight set. Press Space to deliver.')}};$('replayPlay').onclick=()=>{if(replayT>=replay.duration){replayT=0;replayPlaying=true}else replayPlaying=!replayPlaying;$('replayPlay').textContent=replayPlaying?'Pause':'Play'};$('replaySpeed').onclick=()=>{replayRate=replayRate===1?2:replayRate===2?4:replayRate===4?.5:1;$('replaySpeed').textContent=replayRate+'×'};$('replaySeek').oninput=e=>{replayT=Number(e.target.value)/1000*replay.duration;replayPlaying=false;$('replayPlay').textContent='Play';drawReplay()};
 
 
 const SCHOOLS=[{"id":"ualberta","p":"AB","name":"University of Alberta","mascot":"Golden Bears / Pandas","short":"ALBERTA","c":"#275d38","a":"#ffcf31","t":3,"league":"Canada West","m":"Zach Davies|Ronan Peterson|William Butler|Adam Naugler","w":"Gracelyn Richards|Emma Yarmuch|Rachel Jacques|Sophia Ryhorchuk"},{"id":"ucalgary","p":"AB","name":"University of Calgary","mascot":"Dinos","short":"CALGARY","c":"#c8102e","a":"#ffd100","t":3,"league":"Canada West","m":"Kenan Wipf|Ky Macaulay|Ethan Drysdale|Spencer Else","w":"Ava Koe|Elizabeth Morgan|Carley Hardie|Kate Ector"},{"id":"uregina","p":"SK","name":"University of Regina","mascot":"Cougars","short":"REGINA","c":"#12613a","a":"#f2ce39","t":3,"league":"Canada West","m":"Carter Williamson|Rhett Whitmire|Andrew Moulding|Nathan Weiss","w":"Chloe Johnston|Tesa Silversides|Hannah Rugg|Lauren Speidel"},{"id":"ubc","p":"BC","name":"University of British Columbia","mascot":"Thunderbirds","short":"UBC","c":"#002145","a":"#f4b333","t":2,"league":"Canada West","m":"","w":""},{"id":"ubco","p":"BC","name":"UBC Okanagan","mascot":"Heat","short":"UBCO","c":"#002145","a":"#d49a36","t":1,"league":"Canada West","m":"Tyler Antunes|Neil Imada|Dylan Hyshka|Evan Isaac","w":"Jillian Evans|Abbigail Paetsch|Parker Rempel|Melanie Webster"},{"id":"uvic","p":"BC","name":"University of Victoria","mascot":"Vikes","short":"VICTORIA","c":"#00356b","a":"#f4b72a","t":2,"league":"Canada West","m":"","w":""},{"id":"tru","p":"BC","name":"Thompson Rivers University","mascot":"WolfPack","short":"TRU","c":"#e06d21","a":"#263038","t":1,"league":"Canada West","m":"","w":""},{"id":"uleth","p":"AB","name":"University of Lethbridge","mascot":"Pronghorns","short":"LETHBRIDGE","c":"#005a9c","a":"#f1c400","t":1,"league":"Canada West","m":"","w":""},{"id":"brandon","p":"MB","name":"Brandon University","mascot":"Bobcats","short":"BRANDON","c":"#003b75","a":"#f9c443","t":1,"league":"Canada West","m":"","w":""},{"id":"carleton","p":"ON","name":"Carleton University","mascot":"Ravens","short":"CARLETON","c":"#20252b","a":"#c92032","t":3,"league":"OUA","m":"Owen Nicholls|Jordan McNamara|Jack Ragan|Jacob Clarke","w":""},{"id":"york","p":"ON","name":"York University","mascot":"Lions","short":"YORK","c":"#bf2032","a":"#f6f6f6","t":2,"league":"OUA","m":"Ryan Mayville|Craig Glassford|Daniel Del Conte|Ethen Peter","w":""},{"id":"laurier","p":"ON","name":"Wilfrid Laurier University","mascot":"Golden Hawks","short":"LAURIER","c":"#512888","a":"#ffcc33","t":3,"league":"OUA","m":"Kibo Mulima|Landan Rooney|Wyatt Small|Wyatt Wright","w":""},{"id":"guelph","p":"ON","name":"University of Guelph","mascot":"Gryphons","short":"GUELPH","c":"#c8102e","a":"#ffc72c","t":2,"league":"OUA","m":"","w":"Katrina Frlan|Erika Wainwright|Aila Thompson|Kelsea Marcolini"},{"id":"mcmaster","p":"ON","name":"McMaster University","mascot":"Marauders","short":"MCMASTER","c":"#7a003c","a":"#e3b45c","t":2,"league":"OUA","m":"","w":"Evelyn Robert|Clara Dissanayake|Maggie Fitzgerald|Ella Wang"},{"id":"queens","p":"ON","name":"Queen’s University","mascot":"Gaels","short":"QUEENS","c":"#123b73","a":"#f3bd3c","t":2,"league":"OUA","m":"","w":"Ava Acres|Mia Toner|Riley Puhl|Sadie McCutcheon"},{"id":"waterloo","p":"ON","name":"University of Waterloo","mascot":"Warriors","short":"WATERLOO","c":"#232323","a":"#f8c62b","t":2,"league":"OUA","m":"","w":""},{"id":"brock","p":"ON","name":"Brock University","mascot":"Badgers","short":"BROCK","c":"#c61d32","a":"#f7f7f7","t":2,"league":"OUA","m":"","w":""},{"id":"western","p":"ON","name":"Western University","mascot":"Mustangs","short":"WESTERN","c":"#4f2683","a":"#e3dbee","t":2,"league":"OUA","m":"","w":""},{"id":"toronto","p":"ON","name":"University of Toronto","mascot":"Varsity Blues","short":"TORONTO","c":"#002a5c","a":"#e6e6e6","t":2,"league":"OUA","m":"","w":""},{"id":"trent","p":"ON","name":"Trent University","mascot":"Excalibur","short":"TRENT","c":"#174c36","a":"#f8da54","t":2,"league":"OUA","m":"","w":""},{"id":"laurentian","p":"ON","name":"Laurentian University","mascot":"Voyageurs","short":"LAURENTIAN","c":"#123d72","a":"#e6bb3c","t":2,"league":"OUA","m":"","w":""},{"id":"windsor","p":"ON","name":"University of Windsor","mascot":"Lancers","short":"WINDSOR","c":"#004a87","a":"#f9ca31","t":1,"league":"OUA","m":"","w":""},{"id":"algoma","p":"ON","name":"Algoma University","mascot":"Thunderbirds","short":"ALGOMA","c":"#942637","a":"#f2cb51","t":1,"league":"OUA","m":"","w":""},{"id":"tmu","p":"ON","name":"Toronto Metropolitan University","mascot":"Bold","short":"TMU","c":"#004c9b","a":"#ffcb05","t":1,"league":"OUA","m":"","w":""},{"id":"ontariotech","p":"ON","name":"Ontario Tech University","mascot":"Ridgebacks","short":"ONTARIO TECH","c":"#073b63","a":"#e77328","t":1,"league":"OUA","m":"","w":""},{"id":"memorial","p":"NL","name":"Memorial University","mascot":"Sea-Hawks","short":"MEMORIAL","c":"#86233c","a":"#f5f5f5","t":3,"league":"Atlantic","m":"Simon Perry|Nicholas Codner|Brayden Snow|Carter Holden","w":"Cailey Locke|Hayley Gushue|Emily Neary|Sitaye Penney"},{"id":"unb","p":"NB","name":"University of New Brunswick","mascot":"Reds","short":"UNB","c":"#d2232a","a":"#202020","t":2,"league":"Atlantic","m":"Jamie Stewart|Sean Beland|Aden Kavanaugh|James Carr","w":"Jenna Campbell|Rebecca Watson|Carly Smith|Hannah Williams"},{"id":"dal","p":"NS","name":"Dalhousie University","mascot":"Tigers","short":"DALHOUSIE","c":"#252525","a":"#ffca38","t":3,"league":"Atlantic","m":"Owen McPherson|Caelan McPherson|Alan Fawcett|Aidan MacDonald","w":""},{"id":"stfx","p":"NS","name":"St. Francis Xavier University","mascot":"X-Men / X-Women","short":"STFX","c":"#00569b","a":"#f4f4f4","t":2,"league":"Atlantic","m":"Sam Goodine|Wyatt Schofield|Brett Carter|Murphy Mountjoy","w":""},{"id":"upei","p":"PE","name":"University of Prince Edward Island","mascot":"Panthers","short":"UPEI","c":"#205c3e","a":"#ca392e","t":1,"league":"Atlantic","m":"Jack MacFadyen|Chase McMillan|Luke Butler|Davis Nicholson","w":""},{"id":"nait","p":"AB","name":"NAIT","mascot":"Ooks","short":"NAIT","c":"#00529b","a":"#ffcd00","t":2,"league":"CCAA","m":"Anders Van Amsterdam|Tyler Brodt|Matthew Hannah|Nolan Peters","w":""},{"id":"sait","p":"AB","name":"SAIT","mascot":"Trojans","short":"SAIT","c":"#c8102e","a":"#1b365d","t":2,"league":"CCAA","m":"Nicholas Mitsopolos|Chris Sprinkhuysen|Brady Johnson|Lincoln Lazarick","w":"Bayly Scoffin|Raelyn Helston|Kaleigh Shannon|Madison Milot"},{"id":"concordia","p":"AB","name":"Concordia University of Edmonton","mascot":"Thunder","short":"CONCORDIA","c":"#244b82","a":"#ffcc33","t":2,"league":"CCAA","m":"Sean Borkovic|Joel MacDonald|Anthony Ogg|Greyson Clark","w":"Tori Hartwell|Siobhan McGriskin|Morgan Sweezie|Rachel Jost"},{"id":"rdp","p":"AB","name":"Red Deer Polytechnic","mascot":"Kings / Queens","short":"RED DEER","c":"#135d37","a":"#f9d033","t":2,"league":"CCAA","m":"","w":"Cassidy Blair|Kaily Sparks|Sofia Bascello|Reegan Cox"},{"id":"assiniboine","p":"MB","name":"Assiniboine College","mascot":"Cougars","short":"ASSINIBOINE","c":"#283e70","a":"#ffcc43","t":1,"league":"CCAA","m":"Zach Norris|Blake Rosling|Gavin Chuhai|Peyton Kominko","w":"Presley Wells|Sylvie Koroluk|Skylar Winters|Andrea Oleschuk"},{"id":"humber","p":"ON","name":"Humber Polytechnic","mascot":"Hawks","short":"HUMBER","c":"#1e3766","a":"#f8bd35","t":3,"league":"CCAA","m":"Jacob Horgan|Noah Garner|Matthew Abrams|Matthew Moretto","w":"Hailey Brittain|Claire Hastings|Amy Johnson|Julie Bernatchez"},{"id":"mohawk","p":"ON","name":"Mohawk College","mascot":"Mountaineers","short":"MOHAWK","c":"#8c1d40","a":"#f4b323","t":3,"league":"CCAA","m":"Thomas Del Conte|Evan Gandin|Ryerson Hargrave|Noah Brennan","w":"Madison Babcock|Lilyanna Padoin Lee|Natalie Scholtens|Jordyn Quait"},{"id":"sault","p":"ON","name":"Sault College","mascot":"Cougars","short":"SAULT","c":"#004780","a":"#f7b72c","t":1,"league":"CCAA","m":"Evan Robert|Ben Appleton|Justin MacKay|Jake Clouthier","w":""},{"id":"niagara","p":"ON","name":"Niagara College","mascot":"Knights","short":"NIAGARA","c":"#003b71","a":"#eef0f3","t":1,"league":"CCAA","m":"","w":"Julia Markle|Megan Ford|Cassandra Barnard|Briana Szigeti-Jonasson"},{"id":"abitibi","p":"QC","name":"Cégep de l’Abitibi-Témiscamingue","mascot":"Gaillards","short":"ABITIBI","c":"#006c64","a":"#f1cb43","t":2,"league":"CCAA","m":"Adam Bédard|Nathan Beaudoin-Gendron|Gabriel Audette|Marc-Antoine Robert","w":""}];
@@ -2499,9 +2741,9 @@ function shotGrade(snap){let a=active;if(!a||!snap)return;let kind=snap.kind,own
  else if(!a.removed){if(kind==='guard'){let valid=a.z-R>=HOG&&a.z<B&&own>1.83+R;score=valid?clamp(100-15*Math.abs(a.x-snap.x)-9*Math.abs(a.z-snap.z),55,100):own<1.83+R?35:0;}else if(kind==='freeze'&&snap.target!==null){let t=stones[snap.target];score=t&&!t.removed?clamp(100-105*Math.abs(mag(a.x-t.x,a.z-t.z)-2*R)-25*mag(t.x-snap.x,t.z-snap.z-2*R),0,100):25;}else{let err=mag(a.x-snap.x,a.z-snap.z);score=clamp(100-err*38,0,100);if(own>1.83+R&&snap.z>=B-1.83)score=Math.min(score,45);}}
  matchGrades.push({kind,grade:Math.round(score),personal:a.player===career.name});}
 launch=function(t,a,p,c){let actual=phase!=='moving'&&phase!=='end'&&phase!=='gameover';if(actual&&careerActive&&career&&t==='R'){let kind=shotIntent==='hit'?'hit':shotIntent==='guard'?'guard':shotIntent==='freeze'?'freeze':'draw',targets=stones.map((s,i)=>({s,i})).filter(q=>!q.s.removed&&q.s.team==='Y'),near=targets.slice().sort((u,v)=>mag(u.s.x,u.s.z-B)-mag(v.s.x,v.s.z-B))[0];let t0=stones.map((s,i)=>({s,i})).filter(q=>!q.s.removed&&mag(q.s.x,q.s.z-B)<1.83+R).sort((u,v)=>mag(u.s.x,u.s.z-B)-mag(v.s.x,v.s.z-B))[0];let base=kind==='guard'?{x:.35,z:B-3.15}:kind==='freeze'&&t0?{x:t0.s.x,z:t0.s.z-2*R}:{x:0,z:B};let target=gradeTarget&&gradeTarget.kind===kind?gradeTarget:base;gradeTarget=null;oldLaunch(t,a,p,c);active.scout={kind,x:target.x,z:target.z,target:kind==='freeze'&&t0?t0.i:null,targets:targets.map(q=>({i:q.i,house:mag(q.s.x,q.s.z-B)<=1.83+R}))};return}oldLaunch(t,a,p,c)};
-const originalApply=$('applyPlan').onclick;$('applyPlan').onclick=function(){if(toolMode==='plan'&&planResult){let kind=planMode==='hit'?'hit':planMode==='freeze'?'freeze':planTarget.z<B-1.95?'guard':'draw';gradeTarget={kind,x:planTarget.x,z:planTarget.z}}originalApply()};
+const originalApply=$('applyPlan').onclick;$('applyPlan').onclick=function(){if(toolMode==='plan'&&planResult){let kind=planMode==='hit'?'hit':planMode==='freeze'?'freeze':planTarget.z<B-1.95?'guard':'draw';gradeTarget=kind==='freeze'&&planContact?{kind,x:planContact.x,z:planContact.z-2*R}:{kind,x:planTarget.x,z:planTarget.z}}originalApply()};
 for(const btn of document.querySelectorAll('[data-preset]'))btn.addEventListener('click',()=>{gradeTarget=null});
-endShot=function(){let snap=active?.scout,violation=snap?guardViolation(prior,stones,team,shot,guardRules):null;oldEndShot();if(careerActive&&career&&team==='R'&&snap){if(violation)matchGrades.push({kind:snap.kind,grade:0,personal:active.player===career.name});else shotGrade(snap);active.scout=null;}};
+endShot=function(){let snap=active?.scout,violation=snap?guardViolation(prior,stones,team,shot,guardRules):null;oldEndShot();if(careerActive&&career&&team==='R'&&snap){if(violation)matchGrades.push({kind:snap.kind,grade:0,personal:active.player===career.name});else shotGrade(snap);active.scout=null;}summarizeDelivery();};
 reset=function(){matchGrades=[];gradeTarget=null;shotIntent='draw';oldReset()};
 function combineGrades(records){let grades=records.flatMap(r=>r.grades||[]),mine=grades.filter(g=>g.personal),avg=a=>a.length?a.reduce((s,g)=>s+g.grade,0)/a.length:null;let personal=avg(mine),teamAvg=avg(grades),avgScore=personal===null?teamAvg:teamAvg===null?personal:.72*personal+.28*teamAvg;let consistency=mine.length?clamp(100-Math.sqrt(mine.reduce((s,g)=>s+(g.grade-personal)**2,0)/mine.length)*1.9,0,100):null;return {n:grades.length,mine:mine.length,personal,team:teamAvg,avg:avgScore,consistency,draw:avg(mine.filter(g=>g.kind==='draw')),guard:avg(mine.filter(g=>g.kind==='guard')),hit:avg(mine.filter(g=>g.kind==='hit')),freeze:avg(mine.filter(g=>g.kind==='freeze'))};}
 function scoutRecords(transfer=false){return transfer?career.season:career.high}
@@ -2714,6 +2956,7 @@ const brands=[
 const currentBrand=()=>brands.find(b=>b.id===career?.contract?.id);
 const brandPath=(b,x,y,scale)=>`<g transform="translate(${x} ${y}) scale(${scale})"><path fill="${b.ink}" d="${b.path}"/></g>`;
 function beginFixture(){
+  resetFilm();
   matchRink=upcomingVenue(false);
   matchSupport=careerActive?currentBrand():null;
   crowdPlan=seatCrowd(matchRink);
@@ -3145,9 +3388,10 @@ const rinkStory = (() => {
   function finish(r) {
     const stat=report(r), follow=checkGoal(stat);
     r.calls={...rivalCalls};
-    r.venue=venue().name;
+    r.venue=venue().name;r.rinkKey=venue().key;
+    if(matchFilm.latest)r.highlights=summaryForSave();
     r.attendance=venue().attendance;r.capacity=venue().capacity;
-    r.ends=endHistory.map(({R,Y})=>({R,Y}));
+    r.ends=endHistory.map(({R,Y,hammer})=>({R,Y,hammer}));
     delete career.opener;
     settleDeal(r,stat);
     announceDeals();
@@ -3155,7 +3399,7 @@ const rinkStory = (() => {
     const event=r.event||stageName();
     const end=transitionText();
     const scene=storyScene(r);
-    let copy=lead+' '+film(stat,r);
+    let copy=lead+' '+(coachHighlight(r)||film(stat,r));
     if(end) copy+=' '+end;
     if(scene) copy+=' '+scenes[scene].question;
     // The coach gets the first word on return. New scout mail stays unread until opened.
@@ -4210,8 +4454,8 @@ const rinkStory = (() => {
     const log=r=>`<details class="tour-game"><summary><b class="${r.win?'won':'lost'}">${resultOf(r)}</b><span>${esc(rivalName(r))}</span><small>${gradeText(report(r).personal)} skip</small></summary>
       <div class="game-inner"><b>${esc(r.event||statLabel(r))}</b> · ${esc(r.venue||statLabel(r))}${r.attendance?' · '+numberInStands(r.attendance)+' fans':''}${r.extra?' · Extra end':''}${r.turnaround?' · Comeback':''}
       ${r.ends?.length?`<div class="box-score"><table><thead><tr><th>End</th>${r.ends.map((e,i)=>`<th>${i+1}</th>`).join('')}<th>Total</th></tr></thead>
-       <tbody>${['R','Y'].map(t=>`<tr><th>${t==='R'?'You':'Them'}</th>${r.ends.map(e=>`<td>${e[t]}</td>`).join('')}<th>${t==='R'?r.pf:r.pa}</th></tr>`).join('')}</tbody></table></div>`:''}
-      <p>Team grade ${gradeText(report(r).team)} · ${report(r).mine} skip shots${r.receipt?' · '+cash(r.receipt.amount)+' earned':''}</p></div></details>`;
+       <tbody>${['R','Y'].map(t=>`<tr><th>${t==='R'?'You':'Them'}</th>${r.ends.map(e=>`<td>${e[t]}${e.hammer===t?'<small class="endHammer" title="Hammer" aria-label="Hammer">◆</small>':''}</td>`).join('')}<th>${t==='R'?r.pf:r.pa}</th></tr>`).join('')}</tbody></table></div>`:''}
+      ${memoryOfMatch(r)}<p>Team grade ${gradeText(report(r).team)} · ${report(r).mine} skip shots${r.receipt?' · '+cash(r.receipt.amount)+' earned':''}</p></div></details>`;
     host.innerHTML=`<div class="tour-shell">
       <div class="tour-block form-block"><div class="tour-heading"><div>${caps('Performance')}<h2>Career stats</h2></div>
         <select id="statsFilter" aria-label="Filter stats by season">${scopes.map(id=>`<option ${id===statScope?'selected':''}>${esc(id)}</option>`).join('')}</select></div>
@@ -4227,9 +4471,12 @@ const rinkStory = (() => {
           <div class="tour-foot">One-point games <b>${wl(tightGames)}</b> · Extra ends <b>${wl(extra)}</b> · Comeback wins <b>${comebacks}</b></div>
         </div>
       </div>
+      ${shotRecords(rows)}
+      <section class="tour-block tickets" id="ticketBook"></section>
       ${n?`<div class="tour-block"><div class="tour-heading"><h3>Match log</h3>${caps(n+' played')}</div>${rows.slice().reverse().map(log).join('')}</div>`:''}
-      <p class="tour-note">Team grades include your shots. End scores, venue names and opponent shot calls are tracked for new matches.</p>
+      <p class="tour-note">Team grades include your shots. Rink tickets cover your whole career. Shot records use matches played since the update.</p>
     </div>`;
+    ticketBook($('ticketBook'));
     $('statsFilter').onchange=e=>{statScope=e.target.value;drawStats();$('statsFilter').focus({preventScroll:true})};
     for(const btn of host.querySelectorAll('[data-grades]'))btn.onclick=()=>{
       statMode=btn.dataset.grades;drawStats();host.querySelector('[data-grades="'+statMode+'"]').focus({preventScroll:true});
@@ -4288,6 +4535,7 @@ const rinkStory = (() => {
           <i aria-hidden="true"><i style="width:${v.attendance/v.capacity*100}%"></i></i>
           <span>${v.attendance===v.capacity?'Sold out':numberInStands(v.capacity)+' seats'}</span></div></div>
         <button class="primary" id="playReport">${icon('play')} ${running?'Resume match':'Play match'}</button></div>
+      ${hallHistory(v)}
       <div class="tour-columns">
         <section class="tour-block"><div class="tour-heading"><h3>Scouting report</h3>${caps(profile.name.split(' · ').at(-1))}</div>
           <div class="report-read"><b>${esc(profile.style||'Balanced')}</b><p>${read}</p></div>
@@ -4461,7 +4709,7 @@ function hideMainMenu(starting=false){$('menuDialog').hidden=true;$('mainMenu').
 function showMatchSetup(mode){hideMainMenu();setupOpen=true;$('gameMode').value=mode;fillSetup();$('setup').classList.add('show');$('setupBack').focus({preventScroll:true});}
 function menuSettingsSave(){try{localStorage.setItem('ice-line-menu-settings-v1',JSON.stringify({difficulty:$('difficulty').value,ends:$('endsSelect').value,rules:$('rulesSelect').value,pace:$('pace').value,sound}))}catch(e){}}
 function loadMenuSettings(){try{let x=JSON.parse(localStorage.getItem('ice-line-menu-settings-v1')||'null');if(!x)return;for(let [k,id] of [['difficulty','difficulty'],['ends','endsSelect'],['rules','rulesSelect'],['pace','pace']])if([...$(id).options].some(o=>o.value===x[k]))$(id).value=x[k];SIM=Number($('pace').value);sound=!!x.sound;$('soundBtn').textContent='Sound: '+(sound?'On':'Off');}catch(e){}}
-function menuDialog(kind){menuReturnFocus=document.activeElement;let settings=kind==='settings';$('menuDialogTitle').textContent=settings?'Game settings':'How to play';if(settings){let setting=(id,label,src,note='')=>`<label class="menu-setting"><span>${label}${note?`<small>${note}</small>`:''}</span><select id="${id}">${$(src).innerHTML}</select></label>`;$('menuDialogContent').innerHTML=setting('menuDifficulty','Difficulty','difficulty','Quick match / championship')+setting('menuEnds','Match length','endsSelect','Career has its own match lengths')+setting('menuRules','Guard protection','rulesSelect','Non-career matches')+setting('menuPace','Game speed','pace','All modes')+`<label class="menu-setting"><span>Sound effects</span><input id="menuSound" type="checkbox" ${sound?'checked':''}></label>`;for(let [a,b] of [['menuDifficulty','difficulty'],['menuEnds','endsSelect'],['menuRules','rulesSelect'],['menuPace','pace']]){$(a).value=$(b).value;$(a).onchange=()=>{$(b).value=$(a).value;if(b==='pace')SIM=Number($(b).value);menuSettingsSave();};}$('menuSound').onchange=()=>{sound=$('menuSound').checked;$('soundBtn').textContent='Sound: '+(sound?'On':'Off');menuSettingsSave();};}else{$('menuDialogContent').innerHTML=`<p class="note" style="margin-bottom:18px">Aim at the skip’s broom, choose the weight and handle, then deliver. Tap Space repeatedly to increase sweeping power. Closest stones in the house score at the end.</p><div class="keys"><kbd>A / D</kbd><span>Aim left / right</span><kbd>W / S</kbd><span>Adjust delivery weight</span><kbd>Q / E</kbd><span>Choose curl direction</span><kbd>Space</kbd><span>Throw stone</span><kbd>Tap Space</kbd><span>Sweep rapidly (holding does not count)</span><kbd>C</kbd><span>Cycle camera angle</span><kbd>T</kbd><span>Tactical shot planner (assisted modes)</span><kbd>R</kbd><span>Replay last delivery</span><kbd>F</kbd><span>Wide view</span><kbd>P</kbd><span>Pause / resume</span></div><p class="note" style="margin-top:18px">On a phone, tap Quick Match or Career, choose a team, and tap Take the Ice. Drag the Aim and Weight sliders, tap Throw Stone, then repeatedly tap the sweep button. Career AI improves as you progress.</p>`;}$('menuDialog').hidden=false;$('menuDialogClose').focus({preventScroll:true});}
+function menuDialog(kind){menuReturnFocus=document.activeElement;let settings=kind==='settings';$('menuDialogTitle').textContent=settings?'Game settings':'How to play';if(settings){let setting=(id,label,src,note='')=>`<label class="menu-setting"><span>${label}${note?`<small>${note}</small>`:''}</span><select id="${id}">${$(src).innerHTML}</select></label>`;$('menuDialogContent').innerHTML=setting('menuDifficulty','Difficulty','difficulty','Quick match / championship')+setting('menuEnds','Match length','endsSelect','Career has its own match lengths')+setting('menuRules','Guard protection','rulesSelect','Non-career matches')+setting('menuPace','Game speed','pace','All modes')+`<label class="menu-setting"><span>Sound effects</span><input id="menuSound" type="checkbox" ${sound?'checked':''}></label>`;for(let [a,b] of [['menuDifficulty','difficulty'],['menuEnds','endsSelect'],['menuRules','rulesSelect'],['menuPace','pace']]){$(a).value=$(b).value;$(a).onchange=()=>{$(b).value=$(a).value;if(b==='pace')SIM=Number($(b).value);menuSettingsSave();};}$('menuSound').onchange=()=>{sound=$('menuSound').checked;$('soundBtn').textContent='Sound: '+(sound?'On':'Off');menuSettingsSave();};}else{$('menuDialogContent').innerHTML=`<p class="note" style="margin-bottom:18px">Aim at the skip’s broom, choose the weight and handle, then deliver. Tap Space repeatedly to increase sweeping power. Closest stones in the house score at the end.</p><div class="keys"><kbd>A / D</kbd><span>Aim left / right</span><kbd>W / S</kbd><span>Adjust delivery weight</span><kbd>Shift + arrows</kbd><span>Fine aim and weight adjustment</span><kbd>Q / E</kbd><span>Choose curl direction</span><kbd>Space</kbd><span>Throw stone</span><kbd>Tap Space</kbd><span>Sweep rapidly (holding does not count)</span><kbd>C</kbd><span>Cycle camera angle</span><kbd>T</kbd><span>Tactical shot planner (assisted modes)</span><kbd>R</kbd><span>Browse recorded shots</span><kbd>F</kbd><span>Wide view</span><kbd>P</kbd><span>Pause / resume</span></div><p class="note" style="margin-top:18px">On a phone, tap Quick Match or Career, choose a team, and tap Take the Ice. Use − and + for fine adjustments. Tap Throw Stone, then tap repeatedly to sweep. During your turn, open a replay of your own shot to reuse its setup. Career AI improves as you progress.</p>`;}$('menuDialog').hidden=false;$('menuDialogClose').focus({preventScroll:true});}
 function closeMenuDialog(){$('menuDialog').hidden=true;menuReturnFocus?.focus({preventScroll:true});}
 $('menuCareer').onclick=()=>{openCareer()};$('menuQuick').onclick=()=>showMatchSetup('single');$('menuNational').onclick=()=>showMatchSetup('tournament');$('menuSettings').onclick=()=>menuDialog('settings');$('menuControls').onclick=()=>menuDialog('controls');$('menuDialogClose').onclick=closeMenuDialog;$('setupBack').onclick=openMainMenu;
 window.addEventListener('keydown',e=>{if(careerPanelOpen||eventPanelOpen)return;if($('setup').classList.contains('show')&&e.key==='Escape'){e.preventDefault();openMainMenu();return}if(!$('mainMenu').classList.contains('show'))return;if(!$('menuDialog').hidden){if(e.key==='Escape'){e.preventDefault();closeMenuDialog()}return}let items=[...document.querySelectorAll('.menu-entry')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let i=items.indexOf(document.activeElement);items[i<0?(e.key==='ArrowDown'?0:items.length-1):(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus({preventScroll:true});}else if(e.key==='Enter'&&!items.includes(document.activeElement)&&document.activeElement===document.body){e.preventDefault();items[0].click()}});
@@ -4474,7 +4722,7 @@ function syncTouch(now=0,force=false){if(!mobileMode.matches)return;if(!force&&n
  $('touchReady').hidden=!ready;$('touchSweepPanel').hidden=!moving;$('touchWait').hidden=ready||moving;
  $('touchStatus').textContent=paused?'PAUSED':ready?'YOUR DELIVERY':moving?'YOUR STONE':phase==='gameover'?'MATCH COMPLETE':phase==='end'?'END COMPLETE':'LIVE MATCH';
  $('touchPlayer').textContent=(active?.player||currentPlayer(team))?.split(' ').slice(-1)[0]||'';
- if(ready){$('touchAim').value=aim;$('touchWeight').value=power;$('touchAimValue').textContent=(aim>0?'+':'')+aim.toFixed(1)+'°';$('touchWeightValue').textContent=power+'%';touch.querySelectorAll('[data-touch-curl]').forEach(b=>{let yes=Number(b.dataset.touchCurl)===curl;b.classList.toggle('sel',yes);b.setAttribute('aria-pressed',String(yes));b.disabled=paused});$('touchThrow').disabled=paused||setupOpen||eventPanelOpen||!!toolMode;for(let id of ['touchAim','touchWeight'])$(id).disabled=paused;touch.querySelectorAll('[data-touch-preset]').forEach(b=>b.disabled=paused)}
+ if(ready){$('touchAim').value=aim;$('touchWeight').value=power;$('touchAimValue').textContent=aimText(aim);$('touchWeightValue').textContent=power+'%';touch.querySelectorAll('[data-touch-curl]').forEach(b=>{let yes=Number(b.dataset.touchCurl)===curl;b.classList.toggle('sel',yes);b.setAttribute('aria-pressed',String(yes));b.disabled=paused});$('touchThrow').disabled=paused||setupOpen||eventPanelOpen||!!toolMode;for(let id of ['touchAim','touchWeight'])$(id).disabled=paused;touch.querySelectorAll('[data-touch-preset]').forEach(b=>b.disabled=paused)}
  if(moving){let canSweep=active.delivery>=1&&!paused&&!toolMode&&!eventPanelOpen&&stamina>0;let powerPct=Math.round(sweepPower*100),st=Math.round(stamina);$('touchSweep').disabled=!canSweep;$('touchSweep').textContent=paused?'PAUSED':active.delivery<1?'STONE DELIVERY…':stamina<=0?'RECOVERING…':'TAP FAST TO SWEEP';$('touchSweep').classList.toggle('active',canSweep&&sweepPower>.05);$('touchSweepValue').textContent=powerPct+'%';$('touchSweepFill').style.width=powerPct+'%';$('touchStaminaValue').textContent=st+'%';$('touchStaminaFill').style.width=st+'%';$('touchCurlValue').textContent='Curl '+(1+(sweep?.95*sweepPower:0)).toFixed(2)+'×'}
  if(!ready&&!moving){$('touchWaitTitle').textContent=paused?'Game paused':phase==='gameover'?'Match complete':phase==='end'?'End complete':phase==='settled'?'Shot complete':'Opponent delivery';$('touchWaitHelp').textContent=paused?'Open Match options to resume.':phase==='gameover'||phase==='end'?'Continue using the result screen.':'Watch the shot. Your controls return automatically.'}
  if(!touchSheet.hidden){$('touchPause').textContent=(paused&&!touchSheetPaused)?'Resume':'Pause';$('touchPlan').disabled=$('planBtn').disabled;$('touchReplay').disabled=$('replayBtn').disabled;$('touchEvent').textContent=$('eventBtn').textContent;$('touchCareer').hidden=$('careerHubBtn').style.display==='none';$('touchSound').textContent=$('soundBtn').textContent;$('touchPace').value=$('pace').value}
@@ -4543,6 +4791,7 @@ function setRail(){
   label.textContent=phase==='end'?'End complete':phase==='gameover'?'Match complete':phase==='settled'?'Shot complete':'Opponent on the ice';
 }
 function paintSetup(){
+  previewHall();
   const tournament=$('gameMode').value==='tournament';
   const panel=$('setup');
   panel.querySelector('.eyebrow').textContent=tournament?'Ice Line / Championship':'Ice Line / Quick match';
@@ -4552,6 +4801,546 @@ function paintSetup(){
   $('yourTeam').setAttribute('aria-label','Your team');
   $('opponentTeam').setAttribute('aria-label','Opponent');
 }
+
+// Read the running stone without touching game physics or consuming the AI's random sequence.
+let booth={};
+function resetBooth(){booth={next:0,voice:'',measure:null};$('endRecap').hidden=true}
+function rinkCall(tone,title,sub){
+  const key=title+'|'+sub;
+  if(booth.voice===key)return;
+  setBanner(title,sub);booth.voice=key;$('banner').dataset.call=tone;
+}
+function readyDetail(){
+  booth.voice='';booth.measure=null;
+  if(phase!=='ready'&&phase!=='aiwait')return;
+  const ours=team==='R',hammer=first==='Y',side=hammer?'Your hammer':'Their hammer';
+  const result=standing(),lying=result.n?(result.team==='R'?'You lie ':'They lie ')+result.n:'House open';
+  const score=scores.R-scores.Y,remaining=2*N-shot;
+  if(shot===0){
+    const info=end>ENDS?'Extra end':end===ENDS?'Final end':'End '+end;
+    const title=end>=ENDS&&score===0&&end>1?'All square  ·  '+info:info+'  ·  '+side;
+    const greeting=ours?'You throw first':'Yellow throws first';
+    const situation=score?'You '+(score>0?'lead':'trail')+' by '+Math.abs(score):'Tied '+scores.R+'–'+scores.Y;
+    rinkCall('break',title,(end===1?venue().name:end>=ENDS&&!score?side:situation)+'  /  '+greeting);
+    return;
+  }
+  if(ours){
+    const arm=remaining===1?'Hammer stone':remaining===2?'Your last stone':usedBy('R')===6?'Skip stones':'Your delivery';
+    let sub=lying+'  ·  '+side;
+    if(end>=ENDS&&remaining===1){
+      if(score===0)sub=result.team==='R'?'You lie shot. Keep it safe.':'Score one to win.';
+      else if(score<0)sub=lying+'  ·  '+(-score)+' to tie, '+(1-score)+' to win';
+      else sub=lying+'  ·  Protect your '+score+'-point lead';
+    }else if(shot===5&&guardRules!=='open')sub='Guard protection has ended  ·  '+lying;
+    rinkCall(remaining<=2?'late':'break',arm,sub);
+  }else rinkCall('break',remaining===1?'Opponent’s hammer':'Yellow to play',lying+'  ·  '+side);
+}
+function weightGoal(){
+  const near=prior.filter(q=>!q.removed&&mag(q.x,q.z-B)<1.83+R).sort((a,b)=>mag(a.x,a.z-B)-mag(b.x,b.z-B))[0];
+  if(!careerActive&&team==='R'&&gradeTarget?.kind===shotIntent){
+    const setup={x:gradeTarget.x,z:gradeTarget.z};gradeTarget=null;return setup;
+  }
+  if(shotIntent==='guard')return {z:B-3.15,x:.35};
+  if(shotIntent==='freeze'&&near)return {z:near.z-2*R,x:near.x};
+  return {z:B,x:0};
+}
+function readWeight(){
+  if(!recording||!active||active.removed||active.delivery!==1||active.z<START+.55||clock<booth.next)return;
+  booth.next=clock+.19;
+  const speed=mag(active.vx,active.vz);
+  if(active.contacted){rinkCall('line','Contact',speed>.2?'Watch the roll':'Stones settling');return}
+  if(speed<.13)return;
+  const split=shotStats.far!=null&&shotStats.near!=null?(shotStats.far-shotStats.near).toFixed(2)+' s split':'';
+  if(team==='Y'||!guideOn||shotIntent==='hit'){
+    const head=team==='Y'?aiIntent:shotIntent==='hit'?'Takeout weight':'Stone in play';
+    const read=active.z<45.72-HOG?(team==='Y'?'Yellow':'Red')+'  ·  '+(active.player||''):
+      (split||'Past the near hog')+'  ·  '+Math.abs(B-active.z).toFixed(1)+(active.z>B?' m past tee':' m to tee');
+    rinkCall('line',head,read);
+    return;
+  }
+  const goal=active.scout||recording.goal,guard=shotIntent==='guard',freeze=shotIntent==='freeze';
+  const target=guard?'guard':freeze?'freeze':Math.abs(goal.z-B)>.22?'target':'tee line';
+  const path={...active};
+  // Forecast weight only, before potential contact. Small time steps matter at low speed.
+  for(let i=0;i<1800&&mag(path.vx,path.vz)>.032;i++)integrate(path,.024,0);
+  const miss=path.z-goal.z;
+  const close=Math.abs(miss)<.28;
+  const over=miss>0;
+  const estimate=close?'At '+(target==='tee line'?'the tee line':target+' depth'):(Math.abs(miss).toFixed(1)+' m '+(over?'past ':'short of ')+target);
+  let head=close?'Right weight':over?'Whoa!':'Sweep!';
+  let tone=close?'line':over?'heavy':'light';
+  if(Math.abs(path.x)>HALF-R){head='Watch the sideline';tone='heavy'}
+  else if(path.z-R<HOG){head='Hard! Short of the hog';tone='light'}
+  else if(path.z>BACK+R){head='Whoa! Through the back';tone='heavy'}
+  else if(!close&&!over&&speed<.29)head='Coming up short';
+  else if(!close&&!over&&miss<-.95)head='Hard!';
+  else if(close&&sweepPower>.2)head='Off! Right weight';
+  const sub=(split?split+'  ·  ':'If left alone  ·  ')+estimate;
+  rinkCall(tone,head,sub);
+}
+function stoneKnock(v){
+  if(!sound)return;
+  // Two quick, differently pitched resonances give glancing hits a softer click.
+  try{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    const power=clamp(v/2.5,.095,1),room=venue().level/15;
+    const now=audio.currentTime;
+    for(const [freq,vol,decay,delay] of [[430,.138,.092,0],[1030,.062,.052,.002],[2020,.031,.021,0],[580,.028*room,.096,.045+.044*room]]){
+      if(!vol)continue;
+      const node=audio.createOscillator(),gain=audio.createGain(),at=now+delay;
+      node.type='sine';node.frequency.value=freq*(.97+power*.04);
+      gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(vol*power,at+.0015);
+      gain.gain.exponentialRampToValueAtTime(.0001,at+decay);
+      node.connect(gain);gain.connect(audio.destination);node.start(at);node.stop(at+decay+.01);
+    }
+    scrapeNoise(.037*power,.035);
+  }catch{}
+}
+const cm=n=>n<.005?'<1 cm':Math.round(n*100)+' cm';
+const rockDistance=s=>mag(s.x,s.z-B);
+function measuring(list){
+  const house=list.filter(s=>!s.removed&&rockDistance(s)<=1.83+R).sort((a,b)=>rockDistance(a)-rockDistance(b));
+  const i=house.findIndex(s=>s.team!==house[0].team);
+  if(i<1)return null;
+  const closer=house[i-1],outside=house[i],gap=rockDistance(outside)-rockDistance(closer);
+  return gap<.130?{closer,outside,gap,n:i}:null;
+}
+function drawMeasure(){
+  if(!booth.measure||phase!=='settled'||!['HOUSE OVERHEAD','SKIP / BROOM'].includes(lastCameraLabel))return;
+  const {closer,outside}=booth.measure;
+  ctx.save();
+  for(const s of [outside,closer]){
+    const color=s.team==='R'?'#c82342':'#805510';
+    line3([[0,.034,B],[s.x,.034,s.z]],'#fff',3);
+    line3([[0,.035,B],[s.x,.035,s.z]],color,1.5,[4,3]);
+    circle3(s.x,s.z,.034,R*1.36,'#ffffff12',color,2);
+  }
+  ctx.restore();
+}
+function summarizeDelivery(){
+  const roll=replay;
+  if(!roll||!active)return;
+  const ours=roll.team==='R',legal=!roll.violation;
+  const oppOut=legal?prior.filter((q,i)=>q.team!==team&&!q.removed&&stones[i]?.removed).length:0;
+  const atRest=standing(),d=rockDistance(active),on=legal&&!active.removed,inside=on&&d<=1.83+R;
+  const backed=on&&active.contacted&&prior.some((q,i)=>!q.removed&&!stones[i].removed&&mag(active.x-stones[i].x,active.z-stones[i].z)<2*R+.031&&mag(q.x-stones[i].x,q.z-stones[i].z)<.115);
+  const guard=on&&freeGuard(active);
+  const lying=atRest.n?(atRest.team==='R'?'Red':'Yellow')+' lying '+atRest.n:'House open';
+  const shotRock=inside&&atRest.team===team&&stones.every(q=>q.removed||rockDistance(q)>=d-.00001);
+  let name=roll.violation==='hog'?'Short of the hog':roll.violation==='no-tick'?'No-tick ruling':roll.violation?'Guard restored':
+    oppOut>2?oppOut+'-rock takeout':oppOut===2?'Double takeout':oppOut===1?(inside?'Hit and stay':'Takeout'):
+    !on?'Out of play':shotRock&&d<.15?'On the button':backed?'Freeze':guard?Math.abs(active.x)<.35?'Centre guard':'Corner guard':
+    inside?(shotRock?'Shot rock':d<.61?'Four-foot draw':'In the house'):'Stone at rest';
+  const isDraw=inside&&!oppOut&&!active.contacted&&['draw','Draw'].includes(roll.intent);
+  let points=legal?(oppOut*55+(inside?24+32*(1-d/2):guard?14:0)+(backed?24:0)+(shotRock?14:0)+(shotRock&&d<.15?41:0)):0;
+  if(points>0&&shot>=15&&atRest.team===team)points+=15;
+  booth.measure=legal?measuring(stones):null;
+  const detail=inside?cm(d)+' from button':guard?Math.abs(B-active.z).toFixed(1)+' m above tee':on?'Outside the rings':'';
+  roll.info={name,points,oppOut,detail,lying,draw:isDraw?d:null,close:booth.measure?.gap};
+  if(ours&&careerActive)roll.info.grade=matchGrades.at(-1)?.grade;
+  if(legal){
+    if(booth.measure){
+      const m=booth.measure;
+      rinkCall('late',lying+'  ·  '+cm(m.gap)+' in it',name+'  /  '+(m.n===1?'Closest to the button':'Last counting stone'));
+      aiDelay=Math.max(aiDelay,2.12);
+    }else{
+      rinkCall(oppOut>1||shotRock&&d<.15?'late':'break',name,[detail,lying].filter(Boolean).join('  ·  '));
+      aiDelay=Math.max(aiDelay,oppOut>1||shotRock&&d<.15?1.86:1.18);
+    }
+    roll.ruling=name+' · '+[detail,lying].filter(Boolean).join(' · ');
+    lastShotSummary=roll.ruling;
+  }
+  archiveFilm(roll);
+}
+
+
+
+// Retain a rolling end of actual samples plus the best shot. Save only compact stats.
+const matchFilm={};
+function resetFilm(){
+  Object.assign(matchFilm,{clips:[],best:null,latest:null,focus:null,closest:null,most:0,taps:0});
+}
+function archiveFilm(roll){
+  matchFilm.latest=roll;matchFilm.clips.unshift(roll);
+  if(matchFilm.clips.length>2*N)matchFilm.clips.pop();
+  if(roll.team!=='R')return;
+  const info=roll.info;
+  if(!matchFilm.best||info.points>matchFilm.best.info.points)matchFilm.best=roll;
+  if(info.draw!=null&&(matchFilm.closest==null||info.draw<matchFilm.closest))matchFilm.closest=info.draw;
+  matchFilm.most=Math.max(matchFilm.most,info.oppOut);
+  matchFilm.taps+=roll.taps||0;
+}
+function summaryForSave(){
+  const best=matchFilm.best,info=best?.info;
+  return {draw:matchFilm.closest!=null?Math.round(1000*matchFilm.closest):null,most:matchFilm.most,taps:matchFilm.taps,
+    steals:endHistory.filter(e=>e.hammer==='Y'&&e.R>0).length,
+    shot:info?.points?{name:info.name,detail:info.detail,player:best.player,end:best.end,number:best.shot}:null};
+}
+function positionFilm(t,play=true,rate=1){
+  replayT=clamp(t,0,replay.duration);replayPlaying=play;replayRate=rate;
+  $('replaySpeed').textContent=replayRate+'×';$('replayPlay').textContent=play?'Pause':'Play';drawReplay();
+}
+function loadFilm(clip,highlight=false){
+  replay=clip;
+  $('reuseShot').hidden=!(phase==='ready'&&team==='R'&&clip.team==='R');
+  const p=clip.info,opts=[['Release',Math.max(0,(clip.releaseAt||0)-.4),1]];
+  const stops=clip.frames;
+  const last=stops.findLastIndex(s=>{const a=s.stones.at(-1);return a&&!a.removed});
+  const finish=stops[Math.max(0,last)]?.t||clip.duration;
+  const at=clip.hitAt??Math.max(0,finish-1.55);
+  if(clip.hogAt!=null&&clip.hogAt<at-.4)opts.push(['Hog line',clip.hogAt-.4,1]);
+  if(clip.hitAt!=null)opts.push(['Contact',at-.61,.5]);
+  opts.push(['Finish',clip.duration,1]);
+  const nav=$('filmChapters');
+  nav.replaceChildren();
+  for(const [label,t,rate] of opts){
+    const btn=document.createElement('button');btn.textContent=label;
+    btn.onclick=()=>positionFilm(t,label!=='Finish',rate);nav.append(btn);
+  }
+  $('replayTitle').textContent=clip.player+'  ·  End '+clip.end+' / Stone '+clip.shot;
+  const text=['Weight '+Math.round(clip.weight*10)/10+'%',clip.handle?clip.handle>0?'Right curl':'Left curl':'Straight',clip.hog!=='—'?clip.hog+' hog-to-hog':'',
+    clip.team==='R'?clip.taps+' sweep '+(clip.taps===1?'tap':'taps'):'',p?.grade!=null?p.grade+'% grade':''];
+  $('replayDetails').innerHTML='<strong>'+esc(clip.ruling||p?.name||'Recorded shot')+'</strong><span>'+esc(text.filter(Boolean).join('  ·  '))+'</span>';
+  positionFilm(highlight?at-(clip.hitAt!=null?.7:1.55):0,true,highlight&&clip.hitAt!=null?.5:1);
+}
+function openFilm(clip,highlight=false){
+  if(setupOpen||eventPanelOpen||toolMode||!clip)return;
+  matchFilm.focus=document.activeElement;toolMode='replay';
+  const library=matchFilm.clips.slice();
+  if(matchFilm.best?.info.points&&!library.includes(matchFilm.best))library.push(matchFilm.best);
+  const list=$('filmList');list.replaceChildren();
+  for(const [i,x] of library.entries()){
+    const stamp=x===matchFilm.best&&x.info.points?' ★':'';
+    list.append(new Option('E'+x.end+' / '+x.shot+'   '+(x.team==='R'?'Red':'Yellow')+'  ·  '+x.info.name+stamp,i));
+  }
+  list.value=String(library.indexOf(clip));
+  list.onchange=()=>loadFilm(library[+list.value],true);
+  $('replayPanel').classList.add('show');
+  $('replayPanel').querySelector('.toolcard').scrollTop=0;
+  loadFilm(clip,highlight);$('closeReplay').focus({preventScroll:true});
+}
+function houseStamp(){
+  const inHouse=stones.filter(s=>!s.removed&&rockDistance(s)<=1.83+R).sort((a,b)=>rockDistance(a)-rockDistance(b));
+  const n=standing().n;
+  const counters=inHouse.map((q,i)=>{
+    const x=(q.x*22.8).toFixed(2),y=((B-q.z)*22.8).toFixed(2);
+    return `<g transform="translate(${x} ${y})"><circle r="${i<n?4.3:3.5}" fill="${colors[q.team].top}" stroke="#11273e" stroke-width="1.15"/>
+      ${i<n?'<circle r="5.1" fill="none" stroke="#f2ffff" stroke-width=".9"/>':''}</g>`;
+  });
+  return `<svg viewBox="-52 -52 104 104" role="img" aria-label="End ${end} scoring stones" class="finalHouse"><circle r="49" fill="#d8e9ee"/><circle r="41.7" fill="${venue().ring}"/><circle r="27.8" fill="#f7fbfe"/><circle r="13.9" fill="#c53749"/><circle r="3.4" fill="#fbfdfd"/><path d="M0 -49V49M-49 0H49" stroke="#0e2644" stroke-width=".58" opacity=".6"/>${counters.join('')}</svg>`;
+}
+function endSummary(result,last){
+  const host=$('endRecap'),winner=result.team;
+  const steal=winner&&winner===first,ends=winner?result.n+' point'+(result.n===1?'':'s'):'Blank end';
+  const h=winner||first,measuringNow=measuring(stones);
+  const outcome=winner?(winner==='R'?'Red':'Yellow')+(steal?' stole ':' scored ')+ends:ends;
+  const metric=measuringNow?'Counted by '+cm(measuringNow.gap):'';
+  const next=!last?(h==='Y'?'Your hammer next':'Their hammer next'):venue().name;
+  const labels=[metric,next].filter(Boolean).join('  ·  ');
+  const play=last&&matchFilm.best?.info.points?matchFilm.best:matchFilm.latest;
+  const highlight=last&&play&&play===matchFilm.best&&play.info.points;
+  const ticket=last&&careerActive&&career?.history?.at(-1)?.rinkKey===venue().key&&!career.history.slice(0,-1).some(r=>r.venue===venue().name);
+  const medal=last&&careerActive&&career?.complete&&career.gold;
+  const code=medal?career.event+' champions':ticket?'New rink ticket':last?numberInStands(venue().attendance)+' fans':'End '+end;
+  host.innerHTML=`<div class="endPanel">${houseStamp()}<div><small>${esc(code)}</small><strong>${esc(outcome)}</strong><span>${esc(labels)}</span></div></div>
+    ${play?`<button id="watchEnd"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2L16 9 4 16Z"/></svg><span>${highlight?'Your best shot':'Last stone'}  ·  ${esc(play.info.name)}</span><b>E${play.end} / ${play.shot}</b></button>`:''}`;
+  host.hidden=false;
+  host.closest('.modal-card').scrollTop=0;
+  if(play)$('watchEnd').onclick=()=>openFilm(play,true);
+  if(!aiConceded){
+    if(medal)$('modalTitle').textContent=career.event+' champions!';
+    if(!last)$('modalText').textContent=teamShort('R')+'  '+scores.R+'  –  '+scores.Y+'  '+teamShort('Y');
+    else if(!careerActive&&!tournament)$('modalText').textContent='Final  ·  '+teamShort('R')+'  '+scores.R+'  –  '+scores.Y+'  '+teamShort('Y');
+  }
+}
+
+
+
+// Venue postcards use the same palette and silhouette as their playable rink.
+const hallPrints={
+  valley:['Bow Valley','Pine beams and a mountain view','cabin','#7cbbcd'],
+  spruce:['Spruce Lake','Amber windows under a timber roof','lodge','#df9054'],
+  glacier:['Glacier','A glass wall against the peaks','peak','#729ad6'],
+  iron:['Ironworks','Steel trusses and exposed girders','mill','#c26452'],
+  mill:['Old Mill','Brick arches over the side sheets','mill','#91af9d'],
+  plains:['Prairie','College colours in the rafters','hall','#81b899'],
+  crest:['Summit','White trusses and a mountain skyline','peak','#a8aadf'],
+  harbour:['Harbour','Harbour flags in the evening light','port','#ef9262'],
+  campus:['Varsity','School pennants above the glass','hall','#b379a5'],
+  foundry:['Copper Dome','Curved copper ribs and amber light','dome','#d4865d'],
+  commons:['West Quad','Golden arches along both galleries','hall','#749edf'],
+  ridge:['Cypress','Forest views through the end windows','lodge','#57bc9e'],
+  silo:['Orbit','Three rings of light over the ice','dome','#5644ae'],
+  aero:['Skybridge','A lit skybridge above the crowd','port','#2d7ba1'],
+  range:['High Plains','Golden wheat on the upper walls','bowl','#b2593d'],
+  caldera:['Caldera','Flame-red arches and a vaulted roof','dome','#86214d'],
+  crown:['Maple Crown','Rows of flags above the lower bowl','bowl','#993558'],
+  aurora:['Aurora','A ribbon of northern lights','aurora','#30377b'],
+  boreal:['Boreal','Ice-blue fins and two tiers of fans','aurora','#066080'],
+  dominion:['Dominion','Three tiers, gold trim and a full house','bowl','#332549']
+};
+const tourStops=()=>Object.keys(rinkStyles).filter(k=>k!==(career?.event==='Scotties'?'crown':'aurora'));
+function souvenirKey(r){
+  return r.rinkKey||Object.keys(rinkStyles).find(k=>rinkStyles[k][0]===r.venue);
+}
+function picture(v){
+  const [,,type,sky]=hallPrints[v.key],{light,primary:c,level}=v,night=level>8||type==='lodge';
+  const dark='#0a253e',blue='#153c59',snow='#d2eef2',warm='#ffda92';
+  const roof=type==='peak'||type==='cabin'||type==='lodge',centre=type==='dome'||type==='bowl'||type==='aurora';
+  const path=(d,col,o=1)=>`<path d="${d}" fill="${col}" opacity="${o}"/>`;
+  const rect=(x,y,w,h,col,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" opacity="${o}"/>`;
+  const circle=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+  const line=(d,col,w=1)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const seed=v.level+v.key.charCodeAt(1);
+  const a=seed%2?44:210,b=seed%2?30:39;
+  let out=rect(0,0,260,135,sky)+path("M0 24L260 79V127H0Z",light,.15);
+  if(night)out+=repeat(40,i=>circle((i*39.31+seed*11)%260,(i*i*1.73+7)%76,i%5?.5:1,snow));
+  if(type==='aurora')out+=repeat(6,i=>path(`M0 ${8+i*6} Q73 ${75+i*4} 134 ${31+i*4}T260 ${9+i*4}v5 Q196 ${4+i*5} 134 ${42+i*4}T0 ${21+i*5}Z`,i<3?'#48edbf':'#70adff',.3));
+  out+=circle(a,b,16,night?'#e2fbf7':'#ffe6ab');
+  if(night&&type!=='aurora')out+=circle(a-6,b-4,13,sky);
+  if(roof||level<7||type==='port'){
+    out+=path('M0 61L32 38L46 50L89 19L150 64L187 36L209 53L236 33L260 58V97H0Z',snow)+
+      path('M0 69L31 46L45 60L89 19L76 45L88 41L114 67L136 57L148 65L186 36L199 59L214 57L236 33L232 49L241 45L260 63V100H0Z',c,.78);
+  }else out+=repeat(23,i=>{
+    const h=14+Math.round((i*37+seed*29)%39),x=12*i;
+    return rect(x,95-h,11,h,blue,.85)+repeat(3,j=>rect(x+2+j*3,101-h,1.4,5,j%2?warm:light,.74));
+  });
+  out+=path('M0 80L37 65L142 88L260 61V118H0Z',dark,.72);
+  out+=rect(0,107,260,29,snow)+path('M0 114L105 109L260 111L260 119L132 115L0 126Z','#85b6ca',.84);
+  if(centre){
+    out+=path('M42 67Q127 9 218 67L201 103H58Z',dark);
+    if(type==='dome'){
+      out+=path('M47 67Q65 12 130 13Q192 12 213 67Z',c);
+      out+=repeat(7,i=>line(`M130 14Q${70+20*i} 14 ${52+26*i} 68`,light,2));
+    }
+    if(type==='aurora')out+=repeat(12,i=>path(`M${49+13*i} 68l18 -${26+(i*7)%18}l3 44Z`,i%3===1?light:c));
+    if(type==='bowl')out+=path('M45 59L74 44L104 55L130 29L156 55L186 44L215 59Z',light);
+    out+=path('M25 59H235L217 86H43Z',c)+rect(25,57,210,4,light)+rect(40,82,179,4,light);
+    out+=repeat(18,i=>path(`M${36+10.5*i} 65h8l${i<9?5:-5} 14h-7Z`,i%3?dark:light,.92));
+    out+=rect(56,88,148,19,dark)+repeat(18,i=>rect(61+7.69*i,90,5,14,i%3?light:warm,.78));
+  }else{
+    const st=type==='mill';
+    if(st)out+=rect(185,18,11,76,'#643c37')+rect(183,17,15,6,dark)+rect(68,30,10,45,dark);
+    out+=rect(39,68,182,39,dark)+rect(44,74,172,32,c);
+    if(roof){
+      const lodge=type==='lodge';
+      out+=path('M26 72L130 30L234 72Z',dark)+path('M27 68L130 25L234 68L213 66L130 34L48 68Z',snow);
+      if(lodge)out+=path('M36 70L80 37L124 70ZM140 70L185 37L226 70Z',c)+line('M36 70L80 37L124 70M140 70L185 37L226 70',snow,3);
+      if(type==='peak')out+=repeat(7,j=>path(`M${58+j*20} 65l15 -${18-Math.abs(3-j)*3} 1 ${18-Math.abs(3-j)*3}Z`,light));
+    }else if(type==='port'){
+      out+=path('M28 71Q57 40 98 57Q150 78 230 34V73Z',c)+line('M28 71Q57 40 98 57Q150 78 230 34',snow,5);
+      for(const xx of [55,209])out+=rect(xx,20,3,51,snow)+path(`M${xx} 20l25 6 -25 7Z`,'#df5145');
+    }else{
+      out+=path('M31 69L31 53H83V45H177V53H228V69Z',c)+rect(28,65,204,6,snow);
+      if(!st)out+=repeat(3,i=>rect(105+i*23,23,2,24,dark)+path(`M${107+i*23} 22l18 5 -18 6Z`,i===1?snow:c));
+    }
+    out+=repeat(12,j=>{
+      const xx=47+j*14;
+      return path(`M${xx} 100v-16q5 -13 10 0v16Z`,j%3===1?light:warm)+rect(xx+4,79,1,21,dark,.6);
+    });
+    if(type==='peak'||v.key==='iron')out+=repeat(4,j=>line(`M${44+j*43} 104l21 -32 22 32`,dark,3));
+  }
+  out+=rect(104,69,52,38,dark)+rect(111,87,38,20,light)+rect(128,87,3,20,dark)+rect(111,98,38,1,dark);
+  out+=circle(130,70,13,snow)+circle(130,70,10,c)+circle(130,70,6,snow)+circle(130,70,3,'#cc3145');
+  out+=rect(33,105,192,4,blue)+path('M101 109H159L202 135H58Z','#86b6cc')+path('M113 109H147L173 135H87Z',snow);
+  for(let edge of [0,260])for(let i=0;i<4;i++){
+    const x=edge+(edge?-1:1)*(i*13+2),height=33+(seed+i*13)%25,y=114+i*3;
+    out+=path(`M${x} ${y-height}l17 ${height}h-34Z`,i%2?blue:dark)+path(`M${x} ${y-height}l7 22 -8 -5 -6 5Z`,snow);
+  }
+  out+=line('M0 130Q53 119 109 134M174 129Q213 119 260 126','#eefaff',3);
+  return `<svg class="rinkArt" aria-hidden="true" viewBox="0 0 260 135" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+function previewHall(){
+  const host=$('venueCard');
+  const v=venueList.value==='auto'?nationalVenue(eventName,null):styledRink(venueList.value);
+  host.innerHTML=`${picture(v)}<span><b>${v.name}</b><small>${v.sheets} sheets · ${numberInStands(v.attendance)} fans</small></span>`;
+}
+venueList.addEventListener('change',previewHall);
+function hallHistory(v){
+  const matches=career.history.filter(r=>souvenirKey(r)===v.key),wins=matches.filter(r=>r.win).length;
+  const words=matches.length?'Your record here  ·  '+wins+'–'+(matches.length-wins):'First visit  ·  Earn a ticket after the match';
+  return `<aside class="visit">${picture(v)}<div><b>${v.name}</b><span>${hallPrints[v.key][1]}</span></div><small>${words}</small></aside>`;
+}
+
+function ticketBook(root){
+  const keys=tourStops(),all=career.history,visits=new Map(keys.map(k=>[k,[]]));
+  for(const r of all)visits.get(souvenirKey(r))?.push(r);
+  const total=keys.reduce((sum,k)=>sum+(visits.get(k).length?1:0),0);
+  const latest=all.slice().reverse().map(souvenirKey).find(key=>visits.has(key));
+  const next=career.complete||career.window?null:venue(true).key;
+  const earned=k=>visits.get(k).length>0;
+  const rank=k=>String(keys.indexOf(k)+1).padStart(2,'0');
+  const meters=keys.map(k=>`<button type="button" data-ticket="${k}" class="${earned(k)?'earned':''}" title="${rinkStyles[k][0]}" aria-label="${rinkStyles[k][0]} · ${earned(k)?'Collected':'Preview'}">${rank(k)}</button>`).join('');
+  root.innerHTML=`<div class="ticketLeft">
+    <div class="tour-heading"><h3>Rink tickets</h3><b class="ticketLabel">${total} / ${keys.length}</b></div>
+    <p>${total===keys.length?'You played every stop on the road to the '+esc(career.event)+'.':'Play a career match at a new rink to collect its ticket.'}</p>
+    <div class="stubs" role="group" aria-label="Career rinks">${meters}</div>
+    </div><div class="stubView" aria-live="polite"></div>`;
+  const controls=[...root.querySelectorAll('[data-ticket]')];
+  function show(k){
+    const v=styledRink(k),games=visits.get(k),played=games.length,firstGame=games[0];
+    const wins=games.filter(r=>r.win).length,witnesses=Math.max(0,...games.map(g=>g.attendance||0));
+    const caption=played?'First game  ·  '+(firstGame.win?'W':'L')+' '+firstGame.pf+'–'+firstGame.pa+' vs '+String(firstGame.opponent).split(' · ')[0]:hallPrints[k][1];
+    const tag=played?'Collected':next===k?'Next stop':'Preview';
+    const code=rank(k)+' / '+(played?'G'+String(all.indexOf(firstGame)+1).padStart(3,'0'):'TOUR');
+    const info=played?games.length+' played  ·  '+wins+'–'+(played-wins)+(witnesses?'  ·  '+numberInStands(witnesses)+' peak crowd':''):v.sheets+' sheets  ·  '+numberInStands(v.capacity)+' seats';
+    root.querySelector('.stubView').innerHTML=`<div class="stub${played?'':' sample'}" style="--stamp:${v.primary}">
+      ${picture(v)}<div class="stubText"><span>${rinkLevel(v.level)}  /  ${tag}</span><strong>${v.name}</strong>
+      <b>${info}</b><small>${esc(caption)}</small></div><div class="stubCode"><i></i>${code}</div></div>`;
+    for(const btn of controls)btn.setAttribute('aria-pressed',String(btn.dataset.ticket===k));
+  }
+  controls.forEach(b=>b.onclick=()=>show(b.dataset.ticket));
+  show(latest||(visits.has(next)?next:keys[0]));
+}
+function shotRecords(rows){
+  const saved=rows.filter(r=>r.highlights);
+  if(!saved.length)return '';
+  const marks=saved.map(g=>g.highlights),draws=marks.map(q=>q.draw).filter(n=>n!=null);
+  const best=Math.max(...marks.map(q=>q.most)),maxfans=Math.max(...rows.map(g=>g.attendance||0));
+  const stats=[['Closest draw',draws.length?cm(Math.min(...draws)/1000):'—'],['Most taken out',best?best+' in one shot':'—'],
+    ['Stolen ends',marks.reduce((t,q)=>t+q.steals,0)],['Sweep taps',numberInStands(marks.reduce((t,q)=>t+q.taps,0))],
+    ['Biggest crowd',maxfans?numberInStands(maxfans):'—']];
+  return `<section class="tour-block"><div class="tour-heading"><h3>On the ice</h3><span class="ticketLabel">Team · ${saved.length} tracked</span></div>
+      <div class="records">${stats.map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('')}</div></section>`;
+}
+function memoryOfMatch(r){
+  const h=r.highlights;
+  if(!h)return '';
+  const s=h.shot;
+  return `<div class="memoryMark">${s?`<b>${esc(s.name)} · ${esc(s.player)}</b><br>End ${s.end} / Stone ${s.number}${s.detail?' · '+esc(s.detail):''} · `:''}${numberInStands(h.taps)} sweep taps</div>`;
+}
+function coachHighlight(r){
+  const q=r.highlights?.shot;
+  if(!q||q.name!=='Double takeout'&&q.name!=='On the button'&&!q.name.includes('-rock takeout'))return '';
+  const person=q.player===career.name?'You':q.player.split(' ')[0];
+  if(q.name==='On the button')return person+' put that stone '+q.detail.replace('from button','from the pin')+' in end '+q.end+'. Keep that weight in mind when we see this ice again.';
+  return person+' cleared '+(q.name==='Double takeout'?'two':q.name.split('-')[0])+' stones in end '+q.end+'. I want the front end to see how we lined up that first contact.';
+}
+
+
+
+// The ice crew paints a small set of stencils once per event. Both renderers share the artwork.
+const stencilSheet=document.createElement('canvas');
+stencilSheet.width=stencilSheet.height=1024;
+let stencilID='';
+function iceStencils(){
+  const v=venue(),key=rinkCacheKey()+'|'+eventName+'|'+careerActive;
+  if(stencilID===key)return stencilSheet;
+  stencilID=key;
+  const ink=stencilSheet.getContext('2d'),navy='#17374f',red='#c52a47',base=v.primary;
+  const block=(x,y,w,h,c)=>{ink.fillStyle=c;ink.fillRect(x,y,w,h)};
+  const disk=(x,y,r,c)=>{ink.beginPath();ink.arc(x,y,r,0,TAU);ink.fillStyle=c;ink.fill()};
+  function word(s,x,y,px,color,width,slant=false){
+    ink.font=(slant?'italic ':'')+'900 '+px+'px Arial,sans-serif';ink.textAlign='center';
+    ink.fillStyle=color;ink.fillText(String(s).toUpperCase(),x,y,width);
+  }
+  function iconHouse(x,y,r,c){
+    for(const [scale,color] of [[1,c],[.77,'#f9ffff'],[.55,red],[.29,'#f9ffff'],[.13,navy]])disk(x,y,r*scale,color);
+  }
+  function tile(i,work){ink.save();ink.translate(i%2*512,Math.floor(i/2)*256);work();ink.restore()}
+  ink.clearRect(0,0,1024,1024);
+  const stage=v.level<7?'School tour':v.level<11?'Varsity tour':v.level<13?'Provincial series':eventName;
+  tile(0,()=>{
+    iconHouse(94,124,77,base);ink.save();ink.translate(92,124);ink.rotate(-.76);
+    block(-104,-6,208,13,navy);block(-108,-17,19,34,red);ink.restore();
+    word('ICE LINE',338,137,80,navy,290,true);
+    block(198,153,280,6,base);
+    word(stage,336,199,37,base,284);
+  });
+  tile(1,()=>{
+    block(27,37,458,7,base);block(27,211,458,7,base);
+    for(let i of [-1,1])for(let j=0;j<3;j++)block(256+i*(127+j*33)-13,90-j*13,19,29+j*13,base);
+    const m=v.level<7?'CLUB':v.level<13?'CUP':'CANADA';
+    word(m,256,117,59,base,202,true);word(v.name,256,186,48,navy,440);
+  });
+  tile(2,()=>{
+    if(matchSupport){
+      ink.fillStyle='#132c42';ink.beginPath();ink.roundRect(21,50,470,156,18);ink.fill();
+      ink.save();ink.translate(48,77);ink.scale(3.2,3.2);ink.fillStyle=matchSupport.ink;
+      ink.fill(new Path2D(matchSupport.path));ink.restore();
+      word(matchSupport.name,316,144,53,matchSupport.ink,303,true);
+    }else{
+      ink.fillStyle=base;ink.beginPath();ink.moveTo(26,123);ink.lineTo(82,46);ink.lineTo(484,46);
+      ink.lineTo(470,123);ink.lineTo(435,209);ink.lineTo(26,209);ink.closePath();ink.fill();
+      word(stage,256,139,72,'#fff',373,true);word('CANADIAN CURLING',253,183,28,'#fff',322);
+    }
+  });
+  for(let i=0;i<5;i++)tile(i+3,()=>{
+    const x=256;
+    disk(x,128,113,base);disk(x,128,104,'#f7ffff');disk(x,128,96,base);
+    word(String.fromCharCode(65+i),x,188,164,'#fff',149,true);
+    for(let k=0;k<3;k++)for(let s of [-1,1])block(x+s*(135+k*11)-(s<0?66-k*14:0),160-k*31,66-k*14,15,base);
+  });
+  return stencilSheet;
+}
+function stampLocations(fn){
+  for(const [i,x] of offsets.entries()){
+    fn(0,x,22.86,3.82,2.17);
+    for(const side of [-1,1]){
+      const z=side<0?8.74:36.98;
+      fn(1,x-1.13,z,1.91,1.19);
+      fn(2,x+1.13,z,1.83,1.13);
+      fn(3+i,x,side<0?10.51:35.21,1.43,.75);
+      fn(0,x+side*1.23,22.86+side*7.48,1.83,1.1);
+    }
+  }
+}
+function printIce2D(){
+  const art=iceStencils();
+  ctx.save();ctx.globalAlpha=.68;
+  stampLocations((i,x,z,w,h)=>{
+    const origin=project([x,.01,z]),a=project([x-w/2,.01,z]),b=project([x,.01,z+h/2]);
+    if(!a||!b||!origin||origin[2]<1.2||W+100<origin[0]||origin[0]<-100||H+80<origin[1]||origin[1]<-80)return;
+    ctx.save();ctx.transform((origin[0]-a[0])/256,(origin[1]-a[1])/256,(origin[0]-b[0])/128,(origin[1]-b[1])/128,...origin.slice(0,2));
+    ctx.drawImage(art,i%2*512,Math.floor(i/2)*256,512,256,-256,-128,512,256);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
+
+
+function aimText(degrees){return (degrees>0?'+':'')+degrees.toFixed(Math.round(degrees*100)%10?2:1)+'°'}
+function nudge(which,s,small=true){
+  if(which==='aim')aim=clamp(Math.round((aim+s*(small?.05:.2))*100)/100,-MAX_AIM,MAX_AIM);
+  else power=clamp(Math.round((power+s*(small?.1:1))*10)/10,15,100);
+}
+function fineControls(){
+  for(const id of ['aim','power','touchAim','touchWeight']){
+    const input=$(id),which=id.toLowerCase().includes('aim')?'aim':'weight',mobile=id.startsWith('touch');
+    input.step=which==='aim'?'.05':'.1';
+    if(mobile){
+      const title=input.parentElement,wrap=document.createElement('div');
+      wrap.className='mobileTuner';title.before(wrap);wrap.append(title,input);
+    }
+    const row=document.createElement('div');row.className='fineRow';input.before(row);
+    const tweak=s=>{
+      const b=document.createElement('button');b.type='button';b.textContent=s<0?'−':'+';
+      const tip=which==='aim'?'Aim '+(s<0?'left':'right')+' by 0.05°':(s<0?'Decrease':'Increase')+' weight by 0.1%';
+      b.title=tip;b.setAttribute('aria-label',tip);b.dataset.nudge=id+(s<0?'Down':'Up');
+      b.onclick=()=>{
+        if(phase!=='ready'||team!=='R'||paused||setupOpen||eventPanelOpen||toolMode)return;
+        nudge(which,s);recalc();syncTouch(performance.now(),true);
+      };
+      return b;
+    };
+    row.append(tweak(-1),input,tweak(1));
+  }
+}
+fineControls();
+$('reuseShot').onclick=()=>{
+  if(!replay||toolMode!=='replay'||phase!=='ready'||team!=='R'||replay.team!=='R')return;
+  const clip=replay;
+  closeTool();
+  aim=clip.angle;power=clip.weight;curl=clip.handle;shotIntent=clip.intent;
+  gradeTarget=null;recalc();syncTouch(performance.now(),true);
+  rinkCall('break','Setup copied  ·  End '+clip.end+' / Stone '+clip.shot,'Check the new line. Your last shot used '+clip.taps+' sweep '+(clip.taps===1?'tap.':'taps.'));
+};
+
+
+
 installRail();
 
 

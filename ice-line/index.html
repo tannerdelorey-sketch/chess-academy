@@ -68,11 +68,213 @@ body.menu-open .stage>:not(canvas){visibility:hidden!important;pointer-events:no
 #startupNotice{position:fixed;inset:0;z-index:1000;background:#101e30;display:grid;place-items:center;padding:24px;color:#edf7ff;text-align:center;overflow:auto}#startupNotice[hidden]{display:none!important}#startupNotice article{max-width:420px}#startupNotice h1{font-size:40px;font-style:italic;margin:0 0 16px}#startupNotice p{font-size:15px;line-height:1.6;color:#c3d9e8}#startupNotice strong{color:#88e5f3}
 #mainMenu,.setup,#careerPanel,#eventPanel,.menu-dialog,#touchSheet,.toolpanel{pointer-events:auto;touch-action:pan-y}button,select,input,label{pointer-events:auto;-webkit-tap-highlight-color:rgba(97,216,238,.2)}button{touch-action:manipulation}button svg,button svg *{pointer-events:none}#world3d{pointer-events:none!important}
 @media (max-width:760px), (pointer:coarse) and (max-width:1366px), (max-height:600px) and (max-width:1100px){#mainMenu{background:radial-gradient(ellipse at 95% 8%,#25566c 0%,#122b40 32%,#071422 74%);-webkit-overflow-scrolling:touch}.menu-entry:hover,.menu-entry:focus-visible{transform:none}.menu-entry{transition:none;min-height:58px}.menu-nav,.menu-entry{pointer-events:auto;touch-action:manipulation}.setup,.menu-dialog{backdrop-filter:none;-webkit-backdrop-filter:none}.touch-sliders input[type=range]{touch-action:none}#touchDeck{touch-action:manipulation}#touchSweep{touch-action:none}}
+
+/* Career home and the fictional team inbox */
+#careerPanel{
+  --teal:#87e7f7;--frost:#eaf7ff;--line:#344a62;
+  background:radial-gradient(ellipse at 0 0,#1b3b56 0,transparent 60%),linear-gradient(115deg,#0d192a,#07111e);
+  padding:max(20px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
+  overflow-wrap:anywhere;color:var(--frost)
+}
+#careerPanel .career-wrap{max-width:1130px}
+#careerPanel .career-top{align-items:center;margin:0 0 14px}
+#careerPanel .career-top h1{line-height:1.05;text-transform:uppercase;font-style:italic;font-weight:950;letter-spacing:-.05em;font-size:clamp(27px,3.4vw,38px)}
+#careerPanel .career-top .eyebrow{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:10px;letter-spacing:.2em;margin:0 0 5px}
+#careerPanel .career-top .eyebrow:before{content:'';width:21px;transform:skew(-18deg);height:4px;background:#ff6075}
+#careerPanel.has-player .career-top p{display:none}
+#careerClose{background:#172b3d;border-color:#486378;font-size:13px;padding:10px 18px}
+#careerClose:hover{background:#26445b}
+#careerPanel .career-step{background:#0e1e2f;border-radius:5px;padding:10px 16px;display:flex;align-items:center;gap:9px;border:1px solid #304a60}
+#careerPanel .career-step.active{border-color:#569ab5;background:#163a50;box-shadow:inset 3px 0 var(--teal)}
+#careerPanel .career-step.active small{color:var(--teal)}
+#careerPanel .career-step.done small{color:#76e7be}
+#careerPanel .career-step small{font-size:10px;letter-spacing:.08em;font-weight:800}
+#careerPanel .career-step b{font-size:13px}
+#careerPanel .career-path{margin:0 0 10px}
+#careerPanel .career-card{background:#102034;border-radius:9px;border-color:var(--line)}
+#careerPanel .career-profile{display:grid;grid-template-columns:minmax(240px,1fr) minmax(480px,1.65fr);align-items:center;padding:11px 16px;gap:10px;margin:0}
+#careerPanel .career-profile .career-line>div{min-width:0}
+#careerPanel .career-profile .career-line b{font-size:15px}
+.career-profile .eyebrow{font-size:10px;letter-spacing:.13em}
+.career-profile .jersey-mini{border-radius:7px}
+.career-profile>div+div{margin-top:0!important}
+.career-profile .career-stats{display:grid;grid-template-columns:.8fr 1.3fr 1.4fr 1fr;gap:0}
+.career-profile .career-stat{padding:2px 12px;text-align:center;border:0;border-left:1px solid #355068;background:none;border-radius:0;min-width:0}
+.career-profile .career-stat strong{font-size:18px;margin:0;color:white}
+.career-profile .career-stat small{font-size:10px;font-weight:700;letter-spacing:.025em}
+#careerTabs{display:flex;align-items:stretch;gap:24px;margin:2px 0 14px;border-bottom:1px solid #30475c}
+#careerTabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 3px 12px;font-size:14px;line-height:1.25;background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:#abc1d5;margin-bottom:-1px}
+#careerTabs button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+#careerTabs button:hover{color:white}
+#inboxBadge,.inbox-toolbar button span{font-size:11px;border-radius:10px;min-width:18px;line-height:18px;padding:0 5px;background:#ffce7c;color:#302008}
+.story-icon{width:17px;height:17px;flex-shrink:0;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#careerPanel .career-next{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 18px;background:linear-gradient(110deg,#16364e,#10273b 70%);border-color:#385b74}
+.career-next h2{font-size:17px;line-height:1.28;margin:0;font-weight:800}
+.career-next p{margin:3px 0 0;color:#bad2e2;font-size:12px}
+#careerPanel .career-next button{flex:none;min-height:44px;letter-spacing:.04em;text-transform:uppercase;font-weight:900;font-size:13px;border-radius:5px;background:linear-gradient(110deg,#e5fbff,#78dced)}
+#careerPanel .career-next button:hover{background:white}
+#careerPanel .career-next button:after{content:'›';margin-left:12px;font-size:20px;line-height:12px;vertical-align:-1px}
+#careerPanel .career-next .goal-tag{color:var(--teal);font-size:12px;margin-top:5px;font-weight:700}
+#careerBody>.career-actions{align-items:center;margin:16px 0 12px}
+#careerBody>.career-actions button{background:#14263a;color:#d2e5f4;font-size:12px;padding:9px 14px}
+#careerBody>.career-actions button:hover{background:#24445e}
+#careerBody>.career-actions .note{margin-left:auto}
+#careerPanel .school-card.program-focus{outline:2px solid var(--teal);outline-offset:2px}
+#careerPanel .school-card:focus-within{border-color:#a8d9e7}
+#teamInbox{display:grid;grid-template-columns:minmax(265px,30%) minmax(0,1fr);background:#102035;border:1px solid #344f68;overflow:hidden;border-radius:10px;box-shadow:0 17px 48px #030a142b}
+.inbox-rail{background:#0d1b2b;display:flex;flex-direction:column;min-width:0;border-right:1px solid #354e64;position:relative}
+.inbox-toolbar{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--line);min-height:56px;background:#13263b}
+.rail-title,#inboxToggle{display:flex;align-items:center;gap:7px;font-size:15px;margin-right:auto}
+.rail-title .story-icon{color:var(--teal)}
+#inboxToggle{display:none}
+.inbox-toolbar select{border:0;border-radius:5px;background:#20354b;color:#dce8f6;font-size:12px;padding:6px}
+.mail-total{color:#9fbad0;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+#inboxMessages{flex:1;min-height:275px;height:0;position:relative;overflow:auto;scrollbar-color:#446681 #0d1b2b;scrollbar-width:thin}
+#teamInbox .mail-row{position:relative;display:flex;align-items:center;text-align:left;gap:11px;border-radius:0;width:100%;border:0;border-bottom:1px solid #2b4156;background:transparent;padding:14px 15px;font-weight:500}
+#teamInbox .mail-row:hover{background:#172f47}
+#teamInbox .mail-row[aria-current=true]{box-shadow:inset 3px 0 var(--tint);background:#1a374f}
+#teamInbox .mail-row:focus-visible{outline-offset:-3px}
+#teamInbox .new-mail:after{content:'';position:absolute;top:17px;right:16px;width:7px;height:7px;border-radius:50%;background:var(--tint);box-shadow:0 0 10px var(--tint)}
+.mail-text{min-width:0;line-height:1.3;flex:1}
+.mail-text>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.mail-text small{font-weight:800;font-size:9px;letter-spacing:.09em;color:var(--tint);text-transform:uppercase;padding-right:13px}
+.mail-text b{font-size:14px;color:#eff8ff;margin:3px 0 1px}
+.mail-text span{font-size:12px;color:#abc4d7}
+.mail-row.new-mail .mail-text span{color:white}
+.staff-bust{width:42px;height:42px;flex:none;display:block;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 65% 80%,var(--tone),#294356);border:1px solid #ffffff33}
+.staff-art{display:block;width:100%;height:100%}
+.letter,.mail-row{--tint:#86e8f7;--tone:#3092aa}
+.is-scout{--tint:#ffcf84;--tone:#b4773d}
+.letter-pane{min-width:0;display:flex;flex-direction:column}
+.letter{outline:0}
+.letter-head{background:linear-gradient(108deg,#1d425c,#193346 64%,var(--tone));position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:116px;padding:17px 160px 17px 25px}
+.is-scout .letter-head{background:linear-gradient(110deg,#283848,#453b31 66%,var(--tone))}
+.staff-bg{position:absolute;right:-50px;top:-83px;width:286px;height:286px;border-radius:50%;z-index:-1;background:radial-gradient(circle,#fff3 0 7%,transparent 7.5% 17%,#fff2 17.5% 32%,transparent 32.5% 46%,#fff2 46.5% 68%,transparent 68.5%);opacity:.72}
+.letter-head:before{content:'';position:absolute;z-index:-2;inset:0;background:linear-gradient(110deg,transparent 60%,#fff1 60.2% 61%,transparent 61.2% 62%,#fff1 62.2% 68%,transparent 68.2%)}
+.letter-head>.staff-art{position:absolute;width:115px;height:115px;right:34px;bottom:0;filter:drop-shadow(0 4px 8px #03091740)}
+.letter-id h3{margin:5px 0 0;font-weight:890;font-size:clamp(21px,2.5vw,31px);line-height:1.14;letter-spacing:-.03em}
+.story-kicker{font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:var(--tint);line-height:1.35}
+.letter-org{font-size:13px;color:#deeff7;margin-top:3px}
+.letter-main{padding:19px 25px 10px}
+.letter-data{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.3;color:#9cbad2;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:8px}
+.letter-data b{color:var(--tint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.letter-main h2{font-size:clamp(20px,2.1vw,26px);line-height:1.16;letter-spacing:-.025em;margin:0 0 9px}
+.letter-copy,.staff-reply{font-size:15px;line-height:1.57;color:#d4e6f5;margin:0}
+.coach-result{padding:10px 13px;background:#1b3046;color:#ebf4ff;border-left:3px solid #ffc67c;font-size:13px;line-height:1.5;margin-top:12px}
+.coach-result strong{color:#ffd598;display:block}
+.coach-result.made{border-color:#87edca}
+.coach-result.made strong{color:#87edca}
+.prompt{margin:20px 0 9px;letter-spacing:.1em}
+.story-replies{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#teamInbox .story-replies button{text-align:left;background:#192f45;border:1px solid #446785;border-radius:7px;padding:12px 14px;line-height:1.35;font-size:14px;min-height:46px;transition:background .15s}
+#teamInbox .story-replies button:hover,#teamInbox .story-replies button:focus-visible{background:#213d55;border-color:var(--tint)}
+.story-replies small{display:block;margin-top:4px;color:#b3cfe4;font-size:12px;font-weight:550}
+.your-reply{padding:10px 14px;background:#1c485d;border-radius:10px 10px 2px 10px;font-size:14px;margin:13px 0 9px auto;max-width:90%;width:fit-content;font-weight:600}
+.your-reply span,.staff-reply strong{color:var(--teal);margin-right:10px;font-weight:800}
+.staff-reply{font-size:14px}
+.reply-effect{font-size:12px;color:#84e4c2;font-weight:700;display:flex;align-items:center;gap:7px;margin-top:12px}
+.letter-foot{display:flex;margin-top:auto;align-items:center;justify-content:space-between;gap:6px;padding:6px 25px 13px;min-height:44px}
+.letter-foot small{font-size:11px;color:#98b2c8}
+#teamInbox .story-link{background:none;border:0;color:var(--teal);padding:7px 0 7px 6px;display:inline-flex;align-items:center;gap:7px;flex-shrink:0;font-size:13px}
+#teamInbox .story-link:hover{color:white}
+#teamInbox #reviewProgram{padding-left:0;margin-top:10px;color:var(--tint)}
+#storyCue{text-align:left;display:grid;gap:3px;padding:12px 15px;border-left:3px solid var(--teal,#84e7f9);border-radius:4px;background:#0d1f2f;margin:10px 0 14px}
+#storyCue b{display:flex;align-items:center;gap:6px;font-size:12px;color:#91e7f7}
+#storyCue span{font-weight:750;font-size:16px}
+#storyCue small{font-size:12px;color:#ffd498}
+.modal-card:has(#storyCue:not([hidden])){max-height:96%;overflow:auto;overscroll-behavior:contain}
+@media(min-width:701px){
+ .inbox-rail{min-height:335px}
+ #inboxMessages{contain:size;min-height:0;flex:1 1 0}
+}
+@media(max-width:920px){
+ #careerPanel .career-profile{grid-template-columns:1fr;gap:9px}
+ .career-profile .career-line .eyebrow{display:none}
+ .career-profile .career-stat:first-child{border-left:0}
+ .career-profile .career-stats{border-top:1px solid #2e455c;padding-top:8px}
+ #teamInbox{grid-template-columns:minmax(227px,32%) minmax(0,1fr)}
+ .letter-head{padding:14px 111px 14px 18px;min-height:98px}
+ .letter-head>.staff-art{width:95px;height:95px;right:12px}
+ .staff-bg{right:-80px}
+ .letter-main{padding:16px 17px 9px}
+ .letter-foot{padding:4px 17px 10px}
+ #teamInbox .mail-row{padding:11px 10px;gap:8px}
+ .inbox-toolbar{padding:9px 10px}
+ .inbox-toolbar select{max-width:100px}
+ .mail-total{display:none}
+ #careerPanel .career-step{padding:8px 11px}
+ #careerPanel .career-step small{display:none}
+}
+@media(max-width:700px){
+ #careerPanel{padding:max(12px,env(safe-area-inset-top)) max(11px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left))}
+ #careerPanel .career-top{margin-bottom:9px}
+ #careerPanel .career-top h1{font-size:clamp(18px,5.85vw,27px);margin:0}
+ #careerPanel .career-top .eyebrow{font-size:9px;margin-bottom:3px}
+ #careerClose{font-size:12px;padding:7px 13px}
+ #careerPanel .career-path{gap:4px;margin-bottom:7px;grid-template-columns:1fr 1.35fr .8fr}
+ #careerPanel .career-step{justify-content:center;text-align:center;min-width:0;padding:7px 3px}
+ #careerPanel .career-step b{font-size:clamp(10px,2.9vw,13px)}
+ #careerPanel .career-profile{padding:9px 10px 6px;gap:7px}
+ #careerPanel .career-profile .career-line b{font-size:13px}
+ .career-profile .jersey-mini{height:34px;width:36px;flex-basis:36px;font-size:8px}
+ .career-profile .career-line .note{font-size:11px}
+ .career-profile .career-stats{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:6px}
+ .career-profile .career-stat{padding:0 2px}
+ .career-profile .career-stat strong{font-size:16px;line-height:1.3}
+ .career-profile .career-stat small{font-size:clamp(8px,2.3vw,10px);letter-spacing:.015em}
+ #careerTabs{gap:0;margin:1px 0 8px;justify-content:space-between}
+ #careerTabs button{font-size:clamp(11px,3vw,14px);gap:4px;min-height:44px;padding:10px 2px 8px}
+ #careerTabs .story-icon{display:none}
+ #careerPanel .career-next{padding:11px 12px;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+ .career-next h2{font-size:15px}
+ .career-next p{font-size:11px;line-height:1.42}
+ #careerPanel .career-next button{font-size:12px;flex:1 0 auto;padding:10px 16px}
+ #teamInbox{display:block}
+ .inbox-rail{border-right:0}
+ #inboxToggle{display:flex;font-size:14px;background:transparent;border:0;padding:0 8px 0 0}
+ #inboxToggle:after{content:'⌄';position:relative;top:-2px}
+ .list-open #inboxToggle:after{transform:rotate(180deg);top:2px}
+ .rail-title{display:none}
+ .inbox-toolbar{min-height:46px;padding:0 13px}
+ #careerPanel #storyFilter{min-height:34px;max-width:120px;font-size:14px}
+ #inboxMessages{min-height:0;height:auto;max-height:260px;flex:auto;overscroll-behavior-y:auto;border-bottom:1px solid #355168}
+ .inbox-rail:not(.list-open) #inboxMessages{display:none}
+ .letter-head{min-height:84px;padding:11px 92px 11px 14px}
+ .letter-head>.staff-art{width:83px;height:83px;right:9px}
+ .staff-bg{height:205px;width:205px;right:-45px;top:-55px}
+ .letter-id h3{font-size:22px}
+ .letter-org{font-size:12px}
+ .letter-main{padding:14px 14px 7px}
+ .letter-copy{font-size:14px;line-height:1.5}
+ .letter-data{font-size:10px}
+ .story-kicker{font-size:9px;letter-spacing:.1em}
+ .story-replies{grid-template-columns:1fr;gap:7px}
+ #teamInbox .story-replies button{padding:10px 12px;font-size:13px}
+ .story-replies small{margin-top:2px;font-size:11px}
+ .prompt{margin-top:14px}
+ .letter-foot{padding:4px 14px 9px}
+ .letter-foot small{font-size:10px}
+ #teamInbox .story-link{font-size:12px}
+ #careerBody>.career-actions button{flex:1;font-size:11px;padding:8px 5px}
+ #careerBody>.career-actions .note{margin-left:0}
+ .scout-watch{grid-template-columns:1fr}
+ .career-profile .career-stat{min-width:0}
+ #careerPanel .career-schools,#careerPanel .league-fixtures,#careerPanel .hs-event-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #careerPanel .career-top{margin-bottom:7px}
+ #careerPanel.has-player .career-path{display:none}
+ #careerPanel .career-profile{display:flex;justify-content:space-between}
+ .career-profile .career-stats{border-top:none;padding:0}
+ .career-profile .career-stat small{font-size:9px}
+ .career-profile .career-stat{padding:0 6px}
+}
+
 </style></head><body>
 <section id="startupNotice" role="status"><article><h1>ICE <span style="color:#80dff1">LINE</span></h1><p id="startupMessage"><strong>Open in a real browser to play.</strong><br>This game requires JavaScript. If this screen stays visible, your file preview cannot run the game. Open the game in a browser from a normal website, rather than in an attachment preview.</p><p>Career • Quick Match • Championship</p></article></section>
 <script>window.addEventListener('error',function(e){var box=document.getElementById('startupNotice');if(box&&!box.hidden){document.getElementById('startupMessage').textContent='The game could not start in this viewer. Use a full browser with JavaScript enabled.';}});</script>
 <header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e8f7fc"/><circle cx="20" cy="20" r="13" fill="#3877bd"/><circle cx="20" cy="20" r="8" fill="#e8f7fc"/><circle cx="20" cy="20" r="4" fill="#ed6571"/><path d="M5 31L35 9" stroke="#142936" stroke-width="3"/></svg><div>ICE LINE<small>CAREER TOUR · 2026</small></div></div><div class="header-right"><span id="renderMode" title="Graphics renderer" style="font-size:10px;color:#a9bfca;letter-spacing:.07em;font-weight:800;white-space:nowrap">3D</span><select id="camBtn" aria-label="Camera angle"><option value="0">Broadcast</option><option value="1">House overhead</option><option value="2">Grand arena</option><option value="3">Stone follow</option><option value="4">Skip / broom</option><option value="5">Hack / delivery</option><option value="6">Full sheet</option></select><button id="wideBtn" title="Toggle full-width rink (F)">Wide view</button><button id="eventBtn">Standings</button><button id="careerHubBtn" style="display:none">Career hub</button><label class="pace">Pace <select id="pace"><option value="1">Real time</option><option value="1.35" selected>Normal</option><option value="1.8">Fast</option></select></label><button id="soundBtn">Sound: Off</button><button id="resetBtn">Main menu</button></div><button id="touchMore" aria-label="Match options" aria-expanded="false">Options</button></header>
-<main class="game"><section class="stage"><canvas id="ice" aria-label="3D curling rink"></canvas><div id="careerLower"><small id="careerLowerEvent"></small><b id="careerLowerName"></b><span id="careerLowerTeam"></span></div><div class="hud"><div class="scoreboard"><div class="scoreteam"><i class="dot red"></i> <span id="nameR">AB Koe</span> <strong id="scoreR">0</strong></div><div class="end">END<b id="endNum">1 / 3</b></div><div class="scoreteam"><strong id="scoreY">0</strong> <span id="nameY">CAN Jacobs</span> <i class="dot yellow"></i></div></div><div class="live"><b id="liveState">READY</b> · <span id="shotNum">1 / 8</span></div></div><div class="toolsbar"><button id="planBtn" title="Tactical shot planner (T)">Shot planner</button><button id="replayBtn" title="Replay last completed delivery (R)" disabled>Last shot replay</button><button id="pauseBtn" title="Pause / resume (P)">Pause</button></div><div id="pauseNotice" class="pauseNotice"><div>PAUSED<small>Press P or Resume to continue</small></div></div><div class="shotstatstrip" id="shotStrip"></div><div class="broadcast-tag" id="broadcastTag">LIVE · SHEET C</div><div id="sweepHUD"><div class="mini"><span>SPAM SPACE · SWEEP</span><strong id="hudSweepValue">0%</strong></div><div class="meter"><i id="hudSweepBar" style="width:0%"></i></div><div class="mini"><span id="hudSweepCurl">Curl 1.00×</span><strong id="hudSweepStamina">100% stamina</strong></div></div><div id="cameraHelp">F · Wide &nbsp; C · Camera &nbsp; T · Planner &nbsp; R · Replay &nbsp; P · Pause &nbsp; Space · Throw / tap to sweep</div><div class="banner" id="banner">Your throw<small>Set your line and weight, then deliver.</small></div><div class="modal" id="modal"><div class="modal-card"><h1 id="modalTitle"></h1><p id="modalText"></p><button class="primary" id="modalBtn">Next end</button></div></div><div id="tacticalPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">SHOT ROOM / LIVE ICE</div><h2>Plan your next delivery</h2></div><button id="closePlan">Close · T</button></div><div class="tactical-layout"><div><div class="mapwrap"><canvas id="tacticalMap" aria-label="Interactive overhead shot target"></canvas></div><div class="legendrow"><span><i style="background:#ed4d5d"></i>Red stones</span><span><i style="background:#f5c545"></i>Yellow stones</span><span><i style="background:#0b7c98"></i>Projected finish</span><span><i style="background:#f0ffff;border:1px solid #06718d"></i>Target</span></div></div><div class="tactical-info"><p class="note wide-item">Click anywhere on the ice map to select a finishing target or a stone to hit. The planner sets the weight and broom line.</p><div class="seg wide-item"><button data-plan="draw" class="sel">Draw / guard</button><button data-plan="hit">Takeout</button><button data-plan="freeze">Freeze</button></div><div class="seg wide-item"><button data-plan-curl="-1">Left ↶</button><button data-plan-curl="0">Straight</button><button data-plan-curl="1">Right ↷</button></div><div class="mini"><span>Target</span><strong id="planTarget">Button</strong></div><div class="mini"><span>Weight</span><strong id="planWeight">—</strong></div><div class="mini"><span>Broom line</span><strong id="planAim">—</strong></div><div class="mini"><span>Hog time</span><strong id="planHog">—</strong></div><p id="planRisk" class="note wide-item"></p><button class="primary wide-item" id="applyPlan">USE THIS SHOT</button></div></div></div></div><div id="replayPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">INSTANT REPLAY / HOUSE CAM</div><h2 id="replayTitle">Last delivery</h2></div><button id="closeReplay">Close · R</button></div><div class="mapwrap"><canvas id="replayMap" aria-label="Recorded stone movement replay"></canvas></div><div class="replay-controls"><button id="replayPlay">Pause</button><button id="replaySpeed">1×</button><input id="replaySeek" type="range" min="0" max="1000" value="0" aria-label="Replay timeline"><span id="replayTime" class="note">0.0 s</span></div><p class="note" id="replayDetails"></p></div></div></section>
+<main class="game"><section class="stage"><canvas id="ice" aria-label="3D curling rink"></canvas><div id="careerLower"><small id="careerLowerEvent"></small><b id="careerLowerName"></b><span id="careerLowerTeam"></span></div><div class="hud"><div class="scoreboard"><div class="scoreteam"><i class="dot red"></i> <span id="nameR">AB Koe</span> <strong id="scoreR">0</strong></div><div class="end">END<b id="endNum">1 / 3</b></div><div class="scoreteam"><strong id="scoreY">0</strong> <span id="nameY">CAN Jacobs</span> <i class="dot yellow"></i></div></div><div class="live"><b id="liveState">READY</b> · <span id="shotNum">1 / 8</span></div></div><div class="toolsbar"><button id="planBtn" title="Tactical shot planner (T)">Shot planner</button><button id="replayBtn" title="Replay last completed delivery (R)" disabled>Last shot replay</button><button id="pauseBtn" title="Pause / resume (P)">Pause</button></div><div id="pauseNotice" class="pauseNotice"><div>PAUSED<small>Press P or Resume to continue</small></div></div><div class="shotstatstrip" id="shotStrip"></div><div class="broadcast-tag" id="broadcastTag">LIVE · SHEET C</div><div id="sweepHUD"><div class="mini"><span>SPAM SPACE · SWEEP</span><strong id="hudSweepValue">0%</strong></div><div class="meter"><i id="hudSweepBar" style="width:0%"></i></div><div class="mini"><span id="hudSweepCurl">Curl 1.00×</span><strong id="hudSweepStamina">100% stamina</strong></div></div><div id="cameraHelp">F · Wide &nbsp; C · Camera &nbsp; T · Planner &nbsp; R · Replay &nbsp; P · Pause &nbsp; Space · Throw / tap to sweep</div><div class="banner" id="banner">Your throw<small>Set your line and weight, then deliver.</small></div><div class="modal" id="modal"><div class="modal-card"><h1 id="modalTitle"></h1><p id="modalText"></p><div id="storyCue" hidden></div><button class="primary" id="modalBtn">Next end</button></div></div><div id="tacticalPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">SHOT ROOM / LIVE ICE</div><h2>Plan your next delivery</h2></div><button id="closePlan">Close · T</button></div><div class="tactical-layout"><div><div class="mapwrap"><canvas id="tacticalMap" aria-label="Interactive overhead shot target"></canvas></div><div class="legendrow"><span><i style="background:#ed4d5d"></i>Red stones</span><span><i style="background:#f5c545"></i>Yellow stones</span><span><i style="background:#0b7c98"></i>Projected finish</span><span><i style="background:#f0ffff;border:1px solid #06718d"></i>Target</span></div></div><div class="tactical-info"><p class="note wide-item">Click anywhere on the ice map to select a finishing target or a stone to hit. The planner sets the weight and broom line.</p><div class="seg wide-item"><button data-plan="draw" class="sel">Draw / guard</button><button data-plan="hit">Takeout</button><button data-plan="freeze">Freeze</button></div><div class="seg wide-item"><button data-plan-curl="-1">Left ↶</button><button data-plan-curl="0">Straight</button><button data-plan-curl="1">Right ↷</button></div><div class="mini"><span>Target</span><strong id="planTarget">Button</strong></div><div class="mini"><span>Weight</span><strong id="planWeight">—</strong></div><div class="mini"><span>Broom line</span><strong id="planAim">—</strong></div><div class="mini"><span>Hog time</span><strong id="planHog">—</strong></div><p id="planRisk" class="note wide-item"></p><button class="primary wide-item" id="applyPlan">USE THIS SHOT</button></div></div></div></div><div id="replayPanel" class="toolpanel"><div class="toolcard"><div class="toolhead"><div><div class="eyebrow">INSTANT REPLAY / HOUSE CAM</div><h2 id="replayTitle">Last delivery</h2></div><button id="closeReplay">Close · R</button></div><div class="mapwrap"><canvas id="replayMap" aria-label="Recorded stone movement replay"></canvas></div><div class="replay-controls"><button id="replayPlay">Pause</button><button id="replaySpeed">1×</button><input id="replaySeek" type="range" min="0" max="1000" value="0" aria-label="Replay timeline"><span id="replayTime" class="note">0.0 s</span></div><p class="note" id="replayDetails"></p></div></div></section>
 <aside class="side"><div><div class="section-title">Match</div><div class="team-turn" id="turnLabel">Your delivery <span class="turntag">RED TEAM</span></div><div class="stones" id="remaining"></div><div class="playerline" id="playerName"></div><div class="note" id="hammerLabel"></div><div id="eventLabel"></div><div class="clock-grid"><div id="clockBoxR">RED THINKING<b id="clockR">38:00</b></div><div id="clockBoxY">YELLOW THINKING<b id="clockY">38:00</b></div></div><div id="shotReadout"></div><div id="ruleStatus" class="note" style="margin-top:5px;color:#b4dce8"></div><div id="lastRuling" class="note" role="status" style="display:none;margin-top:8px;padding:8px 9px;border:1px solid #bca05b;border-radius:6px;color:#ffe1a1;background:#4a371b66"></div><div id="endCard" class="end-card"></div></div><div class="rule"></div><div class="shot-group"><div class="section-title">Shot setup</div><div class="seg presets"><button data-preset="guard">Guard</button><button data-preset="draw">Draw</button><button data-preset="hit">Takeout</button><button data-preset="freeze">Freeze</button></div><div class="control"><label for="aim">Aim <strong id="aimVal">-4.4°</strong></label><input id="aim" type="range" min="-3.5" max="3.5" step="0.1" value="-4.4"><div class="scale"><span>Left</span><span>Right</span></div><div class="mini" style="margin-top:5px"><span title="Click the house inset to place the broom">Skip’s broom</span><strong id="broomVal">—</strong></div><button id="skipCam" type="button" style="font-size:11px;margin-top:7px;width:100%;padding:6px">View skip / broom</button></div><div class="control"><label for="power">Throw weight <strong id="powerVal">45%</strong></label><input id="power" type="range" min="15" max="100" step="1" value="45"><div class="scale"><span>Guard</span><span>Draw</span><span>Takeout</span></div><div class="shot-time" id="hogTime">Estimated hog-to-hog —</div></div><div class="control"><label>Handle / curl</label><div class="seg"><button id="curlL" data-curl="-1">↶ Left</button><button id="curlN" data-curl="0">Straight</button><button id="curlR" data-curl="1" class="sel">Right ↷</button></div></div></div><div class="rule"></div><div><button id="throwBtn" class="primary">THROW STONE</button><div class="note" style="text-align:center;margin-top:5px">Press Space to deliver</div></div><div><div class="section-title">Sweeping</div><button id="sweepBtn" class="sweep" disabled>TAP TO SWEEP</button><div class="meter"><i id="sweepPowerBar" style="width:0%;background:linear-gradient(90deg,#54b8e7,#70f1cb)"></i></div><div class="mini"><span>Sweep power</span><strong id="sweepPowerVal">0%</strong></div><div class="meter" style="margin-top:8px"><i id="staminaBar"></i></div><div class="mini"><span>Stamina</span><strong id="staminaVal">100%</strong></div><div class="mini" style="margin-top:5px"><span>Curl multiplier</span><strong id="brushCurl">1.00×</strong></div><div class="note desktop-extra">Spam Space or tap the button quickly. Faster taps increase curl and carry; stop tapping to ease off. Holding does not count.</div></div><div class="rule"></div><div class="desktop-extra"><div class="section-title">Stone telemetry</div><div class="mini"><span>Speed</span><strong id="speedVal">0.00 m/s</strong></div><div class="mini" style="margin-top:6px"><span>Distance to button</span><strong id="distanceVal">—</strong></div><div class="mini" style="margin-top:6px"><span>Currently scoring</span><strong id="lyingVal">—</strong></div></div><div class="rule"></div><div id="hint"><div class="section-title">Keyboard</div><div class="keys"><kbd>A / D</kbd><span>Aim left / right</span><kbd>W / S</kbd><span>More / less weight</span><kbd>Q / E</kbd><span>Left / right curl</span><kbd>Space</kbd><span>Throw / spam to sweep</span><kbd>C</kbd><span>Change camera</span></div><div class="note" style="margin-top:12px">8 stones per team · closest stones score. Dashed guide predicts the unswept path.</div></div></aside><div id="touchDeck" aria-label="Touch curling controls">
   <div class="touch-top"><b id="touchStatus">YOUR DELIVERY</b><span id="touchPlayer"></span></div>
   <div id="touchReady">
@@ -235,7 +437,7 @@ function freeGuard(s){return !s.removed&&s.z+R<B&&mag(s.x,s.z-B)>1.83+R&&(s.z-R>
 function guardViolation(before,after,delivering,number,mode){if(mode==='open'||number>5)return null;let protectedStones=before.map((s,i)=>({s,i})).filter(({s})=>s.team!==delivering&&freeGuard(s));if(protectedStones.some(({i})=>after[i].removed))return 'five-rock';if(mode==='championship'&&protectedStones.some(({s,i})=>Math.abs(s.x)<=R&&(Math.abs(after[i].x)>R||!freeGuard(after[i]))))return 'no-tick';return null}
 function endShot(){finishRecording();const violation=guardViolation(prior,stones,team,shot,guardRules);let wait=1.0;if(violation){for(let i=0;i<prior.length;i++)Object.assign(stones[i],prior[i]);active.removed=true;active.vx=active.vz=0;let title=violation==='five-rock'?'Five-rock rule — protected guard restored':'No-tick rule — centre guard restored';let reason=violation==='five-rock'?`Delivery ${shot}/5: opponents’ guards cannot be removed until delivery 6. The thrown stone is removed.`:`Delivery ${shot}/5: a centre-line guard was moved off the line or out of the guard zone. The thrown stone is removed.`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+title+'. '+reason;setBanner(title,reason);wait=3.5}else{if(active&&!active.removed&&active.z-R<HOG&&!active.contacted){active.removed=true;active.vx=active.vz=0;setBanner('Hog line violation','Stone did not fully cross the far hog line.')}else{let removed=prior.filter((s,i)=>!s.removed&&s.team!==team&&stones[i].removed).length;if(removed){let msg=removed===1?'Takeout — 1 opponent stone removed':`Takeout — ${removed} opponent stones removed`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+msg+'. Removed stones stay out.';setBanner(msg,'Legal takeout. Removed stones stay out.');wait=1.6}else if(active?.removed){setBanner('Stone out of play','It crossed the side or back boundary.')}else{let s=standing();setBanner(s.team?`${s.team==='R'?'Red':'Yellow'} lying ${s.n}`:'Stone at rest','Next delivery coming up.')}}}phase='settled';aiDelay=wait;clearSweep();refresh();if(replay){replay.ruling=lastRuling||$('banner').innerText.replace(/\n+/g,' · ');replay.final=stones.map(replayStone);lastShotSummary=replay.ruling;}}
 let aiConceded=false;function shouldConcede(lead,completed,total){let left=total-completed;return left>0&&lead>0&&(lead>8*left||(completed>=Math.ceil(total/2)&&lead>=3*left+2))}
-function endRound(){let r=standing();if(r.team)scores[r.team]+=r.n;endHistory.push({end,R:r.team==='R'?r.n:0,Y:r.team==='Y'?r.n:0});let tied=scores.R===scores.Y,isLast=end>=ENDS&&!tied;aiConceded=shouldConcede(scores.R-scores.Y,end,ENDS);isLast=isLast||aiConceded; if(end>=ENDS&&tied)extraEnd=true;phase=isLast?'gameover':'end';let title=isLast?(scores.R>scores.Y?'You win!':'Computer wins'):(extraEnd&&tied?'Extra end required':`End ${end} complete`);let details=r.team?`${r.team==='R'?'Red (you)':'Yellow (CPU)'} scored ${r.n} point${r.n===1?'':'s'}.`:'Blank end — no points scored.';$('modalTitle').textContent=title;$('modalText').textContent=`${details}  Score: ${scores.R} – ${scores.Y}. ${isLast?'Play again to start a new match.':'The scoring team delivers first in the next end.'}`;if(isLast&&careerActive&&!tournament)recordCareer();if(isLast&&tournament){recordTournamentMatch();if(careerActive){matchRecorded=false;recordCareer();matchRecorded=true;}title=scores.R>scores.Y?'Match won':'Match lost';$('modalTitle').textContent=title;$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. View your tournament standings and next matchup.`;}if(isLast&&careerActive){$('modalTitle').textContent=scores.R>scores.Y?'Career match won':'Career match lost';$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. Career progress recorded. Continue to the career hub.`;}if(aiConceded){$('modalTitle').textContent='Opponent concedes';$('modalText').textContent=`${teamShort('Y')} concedes after end ${end}. Final score: ${scores.R} – ${scores.Y}. ${ENDS-end} end(s) remaining. Your win is recorded.`;} $('modalBtn').textContent=isLast?(careerActive?'CAREER HUB':tournament?'EVENT CENTRE':'PLAY AGAIN'):'NEXT END';$('modal').classList.add('show');if(r.team)first=r.team;refresh();playTone(isLast?520:360,.25,.07)}
+function endRound(){let r=standing();if(r.team)scores[r.team]+=r.n;endHistory.push({end,R:r.team==='R'?r.n:0,Y:r.team==='Y'?r.n:0});let tied=scores.R===scores.Y,isLast=end>=ENDS&&!tied;aiConceded=shouldConcede(scores.R-scores.Y,end,ENDS);isLast=isLast||aiConceded; if(end>=ENDS&&tied)extraEnd=true;phase=isLast?'gameover':'end';let title=isLast?(scores.R>scores.Y?'You win!':'Computer wins'):(extraEnd&&tied?'Extra end required':`End ${end} complete`);let details=r.team?`${r.team==='R'?'Red (you)':'Yellow (CPU)'} scored ${r.n} point${r.n===1?'':'s'}.`:'Blank end — no points scored.';$('modalTitle').textContent=title;$('modalText').textContent=`${details}  Score: ${scores.R} – ${scores.Y}. ${isLast?'Play again to start a new match.':'The scoring team delivers first in the next end.'}`;if(isLast&&careerActive&&!tournament)recordCareer();if(isLast&&tournament){recordTournamentMatch();if(careerActive){matchRecorded=false;recordCareer();matchRecorded=true;}title=scores.R>scores.Y?'Match won':'Match lost';$('modalTitle').textContent=title;$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. View your tournament standings and next matchup.`;}if(isLast&&careerActive){$('modalTitle').textContent=scores.R>scores.Y?'Career match won':'Career match lost';$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. `;}if(aiConceded){$('modalTitle').textContent='Opponent concedes';$('modalText').textContent=`${teamShort('Y')} concedes after end ${end}. Final score: ${scores.R} – ${scores.Y}. ${ENDS-end} end(s) remaining. Your win is recorded.`;} $('modalBtn').textContent=isLast?(careerActive?'CAREER HUB':tournament?'EVENT CENTRE':'PLAY AGAIN'):'NEXT END';rinkStory.resultCue();$('modal').classList.add('show');if(r.team)first=r.team;refresh();playTone(isLast?520:360,.25,.07)}
 function startEnd(){tracked=null;trackPath=[];if(end>ENDS){thinking={R:270,Y:270}}lastRuling='';stones=[];active=null;shot=0;team=first;phase=team==='R'?'ready':'aiwait';aiDelay=.9;stamina=100;clearSweep();cam=[0,3.4,-1.6];look=[0,.1,24];setBanner(team==='R'?'Your throw':'Computer is preparing',team==='R'?'Set your line and weight, then deliver.':'Yellow has first stone this end.');$('modal').classList.remove('show');refresh()}
 function reset(){syncVenue();aiConceded=false;replay=null;recording=null;lastShotSummary='';$('replayBtn').disabled=true;paused=false;syncPause();end=1;scores={R:0,Y:0};endHistory=[];extraEnd=false;matchRecorded=false;thinking={R:228*ENDS,Y:228*ENDS};shotStats=null;$('shotReadout').textContent='';let lsd=lastStoneDraw();first=lsd.first;lsdInfo=lsd.text;curl=1;let p=planTo(0,B,curl);aim=Math.round(p.a*10)/10;power=p.p;recalc();startEnd();initBackgrounds()}
 function nextTurn(){tracked=null;trackPath=[];if(shot>=2*N){endRound();return}team=team==='R'?'Y':'R';active=null;if(team==='R'){phase='ready';setBanner('Your throw','Set line, weight and curl. Press Space to deliver.')}else{phase='aiwait';aiDelay=.75;setBanner('Computer is preparing','Yellow team is selecting a shot.')}refresh()}
@@ -455,7 +657,7 @@ function matchList(){return career.stage==='high'?career.high:career.season}
 function nextOpponent(){let i=matchList().length,op=career.schedule[i];if(career.stage==='high')return hsTeam(op);if(career.stage==='college')return collegeTeam(school(op));return qualifierTeam(op)}
 function customProfile(){let i=career?.hs||0;return {skin:"#d4a88c",hair:"#483127",hairStyle:"Short",build:"Athletic",jersey:HS[i][1],trim:HS[i][2],pattern:"Chest stripe",number:"17",broom:"#273d50",pad:"#d7a232",shoes:"#252c34",...career?.custom}}
 function createCareer(){let nm=safeName($('careerName').value),p=$('careerHome').value,hs=Number($('careerHS').value),custom=safeName($('careerSchoolName').value||HS[hs][0]+' High School');career={version:1,name:nm,event:$('careerEvent').value,province:p,hs,schoolName:custom,stage:'high',year:1,high:[],season:[],history:[],recruit:0,interest:0,college:null,window:'',ends:Number($('careerEnds').value),national:null,complete:false};career.schedule=careerSchedule();careerActive=true;saveCareer();drawCareer()}
-function openCareer(){closeTool();careerPanelOpen=true;eventPanelOpen=true;clearSweep();$('careerPanel').classList.add('show');if(!career)career=savedCareer();drawCareer()}
+function openCareer(){closeTool();careerPanelOpen=true;eventPanelOpen=true;clearSweep();rinkStory.freshView();$('careerPanel').classList.add('show');if(!career)career=savedCareer();drawCareer()}
 function closeCareer(){careerPanelOpen=false;$('careerPanel').classList.remove('show');eventPanelOpen=false;if($('mainMenu').classList.contains('show')){refreshMainMenu();return}if(!careerActive){openSetup()}}
 function careerPath(){let n=career?.stage||'high',i=n==='high'?0:n==='college'?1:2;return '<div class="career-path">'+['High school','College / university',career?.event==='Scotties'?'Scotties':'Brier'].map((x,j)=>`<div class="career-step ${j===i?'active':j<i?'done':''}"><small>STAGE ${j+1}</small><b>${x}</b></div>`).join('')+'</div>'}
 function statsBlock(arr){let w=arr.filter(x=>x.win).length;return `<div class="career-stats"><div class="career-stat"><small>RECORD</small><strong>${w}–${arr.length-w}</strong></div><div class="career-stat"><small>POINT DIFFERENTIAL</small><strong>${arr.reduce((a,x)=>a+x.pf-x.pa,0)}</strong></div><div class="career-stat"><small>RECRUITING / INTEREST</small><strong>${career.stage==='high'?scoreInterest():career.interest}%</strong></div><div class="career-stat"><small>CAREER WINS</small><strong>${career.history.filter(x=>x.win).length}</strong></div></div>`}
@@ -464,12 +666,12 @@ function startSchool(id){let s=school(id);if(!s||!(career.window==='recruit'||ca
 function stageTeam(){return career.stage==='high'?hsTeam(career.hs,true):career.stage==='college'?collegeTeam(school(career.college),true):career.stage==='qualifier'?qualifierTeam(2,true):nationalTeam()}
 function careerGameTitle(){if(career.stage==='high')return 'High school · Game '+Math.min(4,career.high.length+1)+' / 4';if(career.stage==='college')return 'College Year '+career.year+' · Game '+Math.min(4,career.season.length+1)+' / 4';if(career.stage==='qualifier')return 'Provincial qualifier · '+Math.min(2,career.season.length+1)+' / 2';return tournament?.current?.label||career.event}
 function careerLaunch(){if(!career||career.window||career.complete)return;hideMainMenu(true);careerActive=true;eventName=career.event;setupOpen=false;$('setup').classList.remove('show');careerPanelOpen=false;$('careerPanel').classList.remove('show');eventPanelOpen=false;$('eventPanel').classList.remove('show');$('eventBtn').textContent=career.stage==='national'?'Standings':'Career hub';$('careerHubBtn').style.display=career.stage==='national'?'inline-block':'none';guardRules='championship';ENDS=career.ends;guideOn=true;difficulty=career.stage==='high'?'rookie':career.stage==='college'?'club':'pro';if(career.stage==='national'){if(career.national){restoreNational();return}let p=career.province;let slot=rosterData[eventName].findIndex(r=>r[0]===p);if(slot<0)slot=1;career.nationalSlot=slot;selected={R:slot,Y:slot===0?1:0};startTournament();saveNational();return}tournament=null;matchTeams={R:stageTeam(),Y:nextOpponent()};reset();saveCareer()}
-function recordCareer(){if(!careerActive||!career||matchRecorded)return;let win=scores.R>scores.Y;let record={stage:career.stage,year:career.year,opponent:matchTeams.Y[1]+' · '+matchTeams.Y[2],pf:scores.R,pa:scores.Y,win};career.history.push(record);if(career.stage==='national'){saveNational();if(tournament.complete){career.complete=true;career.gold=tournament.status.includes('GOLD MEDAL');career.nationalStatus=tournament.status;career.window='complete'}saveCareer();return}matchRecorded=true;matchList().push(record);if(career.stage==='high'){career.recruit=scoreInterest();career.interest=career.recruit;if(career.high.length>=4)career.window='recruit'}else if(career.stage==='college'){career.interest=transferInterest();if(career.season.length>=4){if(career.year<3)career.window='transfer';else career.window='qualify'}}else if(career.stage==='qualifier'&&career.season.length>=2){career.window=career.season.every(x=>x.win)?'national':'retry'}saveCareer()}
+function recordCareer(){if(!careerActive||!career||matchRecorded)return;let win=scores.R>scores.Y;let record={stage:career.stage,year:career.year,opponent:matchTeams.Y[1]+' · '+matchTeams.Y[2],pf:scores.R,pa:scores.Y,win,grades:matchGrades.slice(),event:career.stage==='national'?tournament?.current?.label:careerGameTitle()};career.history.push(record);if(career.stage==='national'){saveNational();if(tournament.complete){career.complete=true;career.gold=tournament.status.includes('GOLD MEDAL');career.nationalStatus=tournament.status;career.window='complete'}matchRecorded=true;rinkStory.finish(record);saveCareer();return}matchRecorded=true;matchList().push(record);if(career.stage==='high'){career.recruit=scoreInterest();career.interest=career.recruit;if(career.high.length>=4)career.window='recruit'}else if(career.stage==='college'){career.interest=transferInterest();if(career.season.length>=4){if(career.year<3)career.window='transfer';else career.window='qualify'}}else if(career.stage==='qualifier'&&career.season.length>=2){career.window=career.season.every(x=>x.win)?'national':'retry'}rinkStory.finish(record);saveCareer()}
 function saveNational(){if(!careerActive||career?.stage!=='national'||!tournament)return;let t=tournament,all=[...t.poolGames,...t.playoffs];career.national={data:JSON.parse(JSON.stringify(t)),current:all.indexOf(t.current),next:all.indexOf(t.next)};saveCareer()}
 function restoreNational(){let d=career.national;tournament=JSON.parse(JSON.stringify(d.data));let all=[...tournament.poolGames,...tournament.playoffs];tournament.current=all[d.current]||null;tournament.next=all[d.next]||null;if(tournament.next){loadTournamentMatch();return}if(tournament.current&&tournament.current.w===undefined){tournament.next=tournament.current;loadTournamentMatch();return}if(tournament.complete){career.complete=true;openCareer();return}advanceTournament(true)}
-function beginQualifier(){career.stage='qualifier';career.complete=false;career.gold=false;career.season=[];career.window='';career.schedule=careerSchedule();saveCareer();drawCareer()}
-function beginNational(){career.stage='national';career.window='';career.national=null;career.complete=false;career.gold=false;saveCareer();drawCareer()}
-function drawCareer(){let el=$('careerBody');if(!career){el.innerHTML=careerPath()+`<div class="career-card"><h2>Create your curler</h2><p>Start as a high school skip with a full fall-to-spring tournament calendar, optional invitationals, district leagues and provincial playdowns. Earn school offers through scouting, compete in collegiate conferences and national championships, then qualify for the Brier or Scotties. Choose a shorter career match length to progress faster.</p><div class="career-form"><label>Player name<input id="careerName" placeholder="Your name" maxlength="45"></label><label>Home province<select id="careerHome">${HOME.map(([p,n])=>`<option value="${p}" ${p==='AB'?'selected':''}>${n}</option>`).join('')}</select></label><label>High school mascot<select id="careerHS">${HS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select></label><label>Custom school name (optional)<input id="careerSchoolName" maxlength="45" placeholder="e.g. Central High"></label><label>National goal<select id="careerEvent"><option>Brier</option><option>Scotties</option></select></label><label>Career match pace<select id="careerEnds"><option value="1">1 end · Quick career</option><option value="3" selected>3 ends · Standard pace</option><option value="6">6 ends · Extended pace</option><option value="10">10 ends · Full pace</option></select></label></div><div class="career-actions" style="margin-top:15px"><button id="careerCreate" class="primary">Start high school career</button></div></div>`;$('careerCreate').onclick=createCareer;return}let me=stageTeam(),arr=career.stage==='high'?career.high:career.stage==='national'?career.history.filter(x=>x.stage==='national'):career.season;let record=career.history.slice().reverse().slice(0,20);let action='';if(career.window==='recruit'||career.window==='transfer'){action=showSchools(career.window==='transfer')}else if(career.window==='qualify'||career.window==='retry'){action=`<div class="career-card"><h2>${career.window==='retry'?'Try provincial qualification again':'College career complete'}</h2><p>Represent ${homeName(career.province)} and win two provincial qualifying matches to reach the national championship. This is a shortened, fictional pathway, not real eligibility rules.</p><button class="primary" id="careerQualify">Enter provincial qualifier</button></div>`}else if(career.window==='national'){action=`<div class="career-card"><h2>You qualified for the ${career.event}!</h2><p>Enter the national championship with your career rink. Eight pool games and the Page playoff path await.</p><button id="careerNational" class="primary">Enter national championship</button></div>`}else if(career.complete){action=`<div class="career-card"><h2>${career.gold?'National champion!':esc(career.nationalStatus||'Championship complete')}</h2><p>${career.gold?'You made it from high school to national gold.':'Return to provincial qualifiers to try another run.'}</p><button id="careerQualify" class="primary">${career.gold?'Play another championship season':'Try again'}</button></div>`}else {let running=careerActive&&!setupOpen&&phase!=='gameover'&&matchTeams.R[3].split('|').includes(career.name);let next=career.stage==='national'?(career.national?.data?.next?.label||'National championship'):nextOpponent()[1];action=`<div class="career-card"><h2>${running?'Match in progress':careerGameTitle()}</h2><p>${running?'Return to the ice to finish your current match.':'Next opponent / event: '+esc(next)} · ${career.ends} ends (extra ends if tied).</p><button class="primary" id="careerPlay">${running?'Resume current match':'Play next match'}</button></div>`;}el.innerHTML=careerPath()+`<div class="career-card"><div class="career-line"><div class="jersey-mini" style="--uni:${provinceColors[me[0]]||'#284b71'};--trim:${teamAccent(me)}">${esc(me[2].slice(0,5).toUpperCase())}</div><div><div class="eyebrow">${esc(careerStage())}</div><b>${esc(career.name)} · ${esc(me[1])}</b><div class="note">${esc(homeName(career.province))} · Skip / full team control · ${SCHOOLS.length} Canadian institutions</div></div></div><div style="margin-top:14px">${statsBlock(arr)}</div></div>`+action+`<div class="career-card"><h3>Career match log</h3><div class="career-history">${record.length?record.map(x=>`<div><span>${esc(x.stage.toUpperCase())} ${x.stage==='college'?'Y'+x.year:''} · ${esc(x.opponent)}</span><strong style="color:${x.win?'#9de4bf':'#ff9eaa'}">${x.win?'W':'L'} ${x.pf}–${x.pa}</strong></div>`).join(''):'<p>No matches completed yet.</p>'}</div></div><div class="career-actions"><button id="careerLeave">Return to main menu</button><button id="careerNew">Start a new career</button><span class="note">${saveOkay?'Progress autosaved after completed matches. An unfinished match restarts when reloading.':'Browser storage unavailable; progress lasts for this session.'}</span></div>`;let play=$('careerPlay');if(play)play.onclick=careerActive&&!setupOpen&&phase!=='gameover'&&matchTeams.R[3].split('|').includes(career.name)?closeCareer:careerLaunch;if($('careerQualify'))$('careerQualify').onclick=()=>{career.complete=false;beginQualifier()};if($('careerNational'))$('careerNational').onclick=beginNational;if($('careerFilter'))$('careerFilter').onchange=e=>{careerFilter=e.target.value;drawCareer()};document.querySelectorAll('[data-school]').forEach(b=>b.onclick=()=>startSchool(b.dataset.school));if($('staySchool'))$('staySchool').onclick=()=>startSchool(career.college);$('careerLeave').onclick=()=>{careerActive=false;careerPanelOpen=false;eventPanelOpen=false;$('careerPanel').classList.remove('show');$('eventBtn').textContent='Standings';$('careerHubBtn').style.display='none';openSetup()};$('careerNew').onclick=()=>{if(confirm('Erase saved career and create a new player?')){careerActive=false;career=null;try{localStorage.removeItem(CAREER_KEY)}catch(e){}drawCareer()}}}
+function beginQualifier(){career.stage='qualifier';career.complete=false;career.gold=false;career.season=[];career.window='';career.schedule=careerSchedule();rinkStory.advance();saveCareer();drawCareer()}
+function beginNational(){career.stage='national';career.window='';career.national=null;career.complete=false;career.gold=false;rinkStory.advance();saveCareer();drawCareer()}
+function drawCareer(){let el=$('careerBody');if(!career){el.innerHTML=careerPath()+`<div class="career-card"><h2>Create your curler</h2><p>Start as a high school skip. Set a goal with your coach, earn calls from scouts and choose your college. Your results shape the conversations all the way to the Brier or Scotties.</p><div class="career-form"><label>Player name<input id="careerName" placeholder="Your name" maxlength="45"></label><label>Home province<select id="careerHome">${HOME.map(([p,n])=>`<option value="${p}" ${p==='AB'?'selected':''}>${n}</option>`).join('')}</select></label><label>High school mascot<select id="careerHS">${HS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select></label><label>Custom school name (optional)<input id="careerSchoolName" maxlength="45" placeholder="e.g. Central High"></label><label>National goal<select id="careerEvent"><option>Brier</option><option>Scotties</option></select></label><label>Career match pace<select id="careerEnds"><option value="1">1 end · Quick career</option><option value="3" selected>3 ends · Standard pace</option><option value="6">6 ends · Extended pace</option><option value="10">10 ends · Full pace</option></select></label></div><div class="career-actions" style="margin-top:15px"><button id="careerCreate" class="primary">Start high school career</button></div></div>`;$('careerCreate').onclick=createCareer;return}let me=stageTeam(),arr=career.stage==='high'?career.high:career.stage==='national'?career.history.filter(x=>x.stage==='national'):career.season;let record=career.history.slice().reverse().slice(0,20);let action='';if(career.window==='recruit'||career.window==='transfer'){action=showSchools(career.window==='transfer')}else if(career.window==='qualify'||career.window==='retry'){action=`<div class="career-card"><h2>${career.window==='retry'?'Try provincial qualification again':'College career complete'}</h2><p>Represent ${homeName(career.province)} and win two provincial qualifying matches to reach the national championship. This is a shortened, fictional pathway, not real eligibility rules.</p><button class="primary" id="careerQualify">Enter provincial qualifier</button></div>`}else if(career.window==='national'){action=`<div class="career-card"><h2>You qualified for the ${career.event}!</h2><p>Enter the national championship with your career rink. Eight pool games and the Page playoff path await.</p><button id="careerNational" class="primary">Enter national championship</button></div>`}else if(career.complete){action=`<div class="career-card"><h2>${career.gold?'National champion!':esc(career.nationalStatus||'Championship complete')}</h2><p>${career.gold?'You made it from high school to national gold.':'Return to provincial qualifiers to try another run.'}</p><button id="careerQualify" class="primary">${career.gold?'Play another championship season':'Try again'}</button></div>`}else {let running=careerActive&&!setupOpen&&phase!=='gameover'&&matchTeams.R[3].split('|').includes(career.name);let next=career.stage==='national'?(career.national?.data?.next?.label||'National championship'):nextOpponent()[1];action=`<div class="career-card"><h2>${running?'Match in progress':careerGameTitle()}</h2><p>${running?'Return to the ice to finish your current match.':'Next opponent / event: '+esc(next)} · ${career.ends} ends (extra ends if tied).</p><button class="primary" id="careerPlay">${running?'Resume current match':'Play next match'}</button></div>`;}el.innerHTML=careerPath()+`<div class="career-card"><div class="career-line"><div class="jersey-mini" style="--uni:${provinceColors[me[0]]||'#284b71'};--trim:${teamAccent(me)}">${esc(me[2].slice(0,5).toUpperCase())}</div><div><div class="eyebrow">${esc(careerStage())}</div><b>${esc(career.name)} · ${esc(me[1])}</b><div class="note">${esc(homeName(career.province))} · Skip / full team control · ${SCHOOLS.length} Canadian institutions</div></div></div><div style="margin-top:14px">${statsBlock(arr)}</div></div>`+action+`<div class="career-card"><h3>Career match log</h3><div class="career-history">${record.length?record.map(x=>`<div><span>${esc(x.stage.toUpperCase())} ${x.stage==='college'?'Y'+x.year:''} · ${esc(x.opponent)}</span><strong style="color:${x.win?'#9de4bf':'#ff9eaa'}">${x.win?'W':'L'} ${x.pf}–${x.pa}</strong></div>`).join(''):'<p>No matches completed yet.</p>'}</div></div><div class="career-actions"><button id="careerLeave">Return to main menu</button><button id="careerNew">Start a new career</button><span class="note">${saveOkay?'Progress autosaved after completed matches. An unfinished match restarts when reloading.':'Browser storage unavailable; progress lasts for this session.'}</span></div>`;let play=$('careerPlay');if(play)play.onclick=careerActive&&!setupOpen&&phase!=='gameover'&&matchTeams.R[3].split('|').includes(career.name)?closeCareer:careerLaunch;if($('careerQualify'))$('careerQualify').onclick=()=>{career.complete=false;beginQualifier()};if($('careerNational'))$('careerNational').onclick=beginNational;if($('careerFilter'))$('careerFilter').onchange=e=>{careerFilter=e.target.value;drawCareer()};document.querySelectorAll('[data-school]').forEach(b=>b.onclick=()=>startSchool(b.dataset.school));if($('staySchool'))$('staySchool').onclick=()=>startSchool(career.college);$('careerLeave').onclick=()=>{careerActive=false;careerPanelOpen=false;eventPanelOpen=false;$('careerPanel').classList.remove('show');$('eventBtn').textContent='Standings';$('careerHubBtn').style.display='none';openSetup()};$('careerNew').onclick=()=>{if(confirm('Erase saved career and create a new player?')){careerActive=false;career=null;try{localStorage.removeItem(CAREER_KEY)}catch(e){}drawCareer()}}}
 const originalDrawCareer=drawCareer;
 drawCareer=function(){originalDrawCareer();if(!career)return;let me=customProfile();let box=document.createElement('div');box.className='career-card';const choices=(id,label,vals)=>`<label>${label}<select id="${id}">${vals.map(v=>`<option ${me[id]===v?'selected':''}>${v}</option>`).join('')}</select></label>`;const color=(id,label)=>`<label>${label}<input type="color" id="${id}" value="${/^#[0-9a-f]{6}$/i.test(me[id])?me[id]:'#333333'}"></label>`;box.innerHTML=`<h2>Locker room · Customize your curler</h2><p>Appearance and equipment are cosmetic. High school uniforms are custom; college and national teams keep their team colours.</p><div class="career-line"><div id="customPreview" class="jersey-mini" style="width:80px;height:80px;flex-basis:80px;--uni:${me.jersey};--trim:${me.trim}">${esc(me.number)}</div><div><b>${esc(career.name)}</b><div class="note">Opponent level: ${aiProfile(true).name}</div><div class="note">${venue(true).name}</div></div></div><h3>Player appearance</h3><div class="career-form">${color('skin','Skin tone')}${color('hair','Hair colour')}${choices('hairStyle','Hair style',['Short','Long','Buzz cut'])}${choices('build','Build',['Slim','Athletic','Stocky'])}</div><h3 style="margin-top:16px">High school jersey</h3><div class="career-form">${color('jersey','Main colour')}${color('trim','Accent colour')}${choices('pattern','Jersey design',['Chest stripe','Shoulder panels','Solid','Diagonal stripe'])}<label>Jersey number<input id="number" type="number" min="0" max="99" value="${Number(me.number)||0}"></label></div><h3 style="margin-top:16px">Equipment</h3><div class="career-form">${color('broom','Broom shaft')}${color('pad','Broom pad')}${color('shoes','Curling shoes')}</div><div class="career-actions" style="margin-top:12px"><button class="primary" id="saveCustom">Save customization</button><span class="note" id="customStatus">Saved locally with your career.</span></div>`;let el=$('careerBody');el.insertBefore(box,el.children[2]||null);let fields=['skin','hair','hairStyle','build','jersey','trim','pattern','number','broom','pad','shoes'];let preview=()=>{let p=$('customPreview');p.style.setProperty('--uni',$('jersey').value);p.style.setProperty('--trim',$('trim').value);p.textContent=$('number').value;};for(let f of fields)$(f).oninput=preview;$('saveCustom').onclick=()=>{career.custom=Object.fromEntries(fields.map(f=>[f,$(f).value]));career.custom.number=String(clamp(Math.round(Number(career.custom.number)||0),0,99));uniform('HS_USER',career.custom.jersey,career.custom.trim);saveCareer();if(careerActive&&matchTeams.R[0]==='HS_USER')refreshCareerPresentation();$('customStatus').textContent='Customization saved';};};
 $('careerOpen').onclick=openCareer;$('careerClose').onclick=closeCareer;$('careerHubBtn').onclick=openCareer;
@@ -530,13 +732,12 @@ function prospectRating(records){if(!records.length)return 0;let w=records.filte
 scoreInterest=function(){return prospectRating(career.high||[])};transferInterest=function(){return prospectRating(career.season||[])};
 function prospect(s,transfer=false){let records=scoutRecords(transfer),rating=prospectRating(records),needs=['Skip / vice','Second / lead','Flexible rink player'][Math.floor(hashLeague(s.id+'need'+(transfer?career.year:0))*3)],fit=needs==='Skip / vice'?6:needs==='Flexible rink player'?3:-2,local=s.p===(transfer?career.province:career.originProvince||career.province)?5:0,visit=(career.recruitVisits||[]).includes(s.id)?4:0,depth=hashLeague(s.id+'depth'+career.year)>.62?3:-1,score=clamp(Math.round(rating+fit+local+visit+depth),0,100),required=[0,36,57,75][s.t];let windowOpen=career.window===(transfer?'transfer':'recruit');let fallback=windowOpen&&s.id===developmentSchool(transfer)?.id;let same=transfer&&s.id===career.college;let slotOpen=hashLeague(s.id+'open roster '+(transfer?career.year:0))>.22;let offer=windowOpen&&((slotOpen&&score>=required)||fallback||same);return {score,required,needs,offer,fallback:fallback&&(!slotOpen||score<required),visit:slotOpen&&score>=required-17, status:!slotOpen?'Roster full this cycle':score>=required?'Recruiting target':score>=required-10?'Coach contact':score>=required-22?'Scout watch':'Not actively recruiting'};}
 function developmentSchool(transfer){let p=transfer?career.province:career.originProvince||career.province;return SCHOOLS.filter(s=>s.t===1).sort((a,b)=>+(b.p===p)-+(a.p===p)||a.name.localeCompare(b.name))[0]}
-recordCareer=function(){if(!careerActive||!career||matchRecorded)return;let l=career.league;if(!l||career.stage==='national'||career.stage==='qualifier'){oldRecordCareer();return}let g=gameForUser(l);if(!g){console.warn('Missing fixture');return}let win=scores.R>scores.Y,record={stage:career.stage,year:career.year,opponent:matchTeams.Y[1]+' · '+matchTeams.Y[2],pf:scores.R,pa:scores.Y,win,phase:l.phase,event:leagueCompetition(l),grades:matchGrades.slice()};career.history.push(record);matchList().push(record);matchRecorded=true;career.recruit=scoreInterest();career.interest=career.stage==='high'?career.recruit:transferInterest();recordLeagueMatch(scores.R,scores.Y);saveCareer()};
-startSchool=function(id){let s=school(id),transfer=career.window==='transfer';if(!s||!['transfer','recruit'].includes(career.window)||!prospect(s,transfer).offer)return;career.commitments??=[];career.commitments.push({school:id,year:transfer?career.year+1:1,transfer,rating:prospect(s,transfer).score});career.college=id;career.province=s.p;career.stage='college';career.year=transfer?career.year+1:1;career.season=[];career.window='';career.recruitVisits=[];career.shortlist=[];career.schedule=[];careerFilter='all';startPool('conference');saveCareer();drawCareer()};
+recordCareer=function(){if(!careerActive||!career||matchRecorded)return;let l=career.league;if(!l||career.stage==='national'||career.stage==='qualifier'){oldRecordCareer();return}let g=gameForUser(l);if(!g){console.warn('Missing fixture');return}let win=scores.R>scores.Y,record={stage:career.stage,year:career.year,opponent:matchTeams.Y[1]+' · '+matchTeams.Y[2],pf:scores.R,pa:scores.Y,win,phase:l.phase,event:leagueCompetition(l),grades:matchGrades.slice()};career.history.push(record);matchList().push(record);matchRecorded=true;career.recruit=scoreInterest();career.interest=career.stage==='high'?career.recruit:transferInterest();recordLeagueMatch(scores.R,scores.Y);rinkStory.finish(record);saveCareer()};
+startSchool=function(id){let s=school(id),transfer=career.window==='transfer';if(!s||!['transfer','recruit'].includes(career.window)||!prospect(s,transfer).offer)return;career.commitments??=[];career.commitments.push({school:id,year:transfer?career.year+1:1,transfer,rating:prospect(s,transfer).score});const former=career.college;career.college=id;career.province=s.p;career.stage='college';career.year=transfer?career.year+1:1;career.season=[];career.window='';career.recruitVisits=[];career.shortlist=[];career.schedule=[];careerFilter='all';startPool('conference');rinkStory.advance(former,transfer);saveCareer();drawCareer()};
 function gradeText(n){return n==null?'—':Math.round(n)+'%'}
 function recruitingPanel(transfer=false,windowOpen=false){let rec=scoutRecords(transfer),m=combineGrades(rec),rating=prospectRating(rec),scouts=SCHOOLS.map(s=>({s,p:prospect(s,transfer)})).sort((a,b)=>b.p.score-a.p.score||b.s.t-a.s.t);return `<div class="career-card"><div class="eyebrow">SCOUTING DEPARTMENT / ${transfer?'COLLEGIATE FILM':'HIGH SCHOOL FILM'}</div><h2>Recruiting profile</h2><p>Scouts evaluate your own skip deliveries, team execution, consistency, results, opposition and playoff experience. Grades reflect simulated game objectives, not official curling statistics. <b>${rec.length?windowOpen?'Decision window open':'Evaluation in progress':'No game film yet'}</b></p><div class="career-stats"><div class="career-stat"><small>PROSPECT RATING</small><strong>${rec.length?rating+'%':'—'}</strong></div><div class="career-stat"><small>YOUR SHOT GRADE</small><strong>${gradeText(m.personal)}</strong></div><div class="career-stat"><small>TEAM SHOT GRADE</small><strong>${gradeText(m.team)}</strong></div><div class="career-stat"><small>CONSISTENCY</small><strong>${gradeText(m.consistency)}</strong></div></div><p>Personal shots tracked: ${m.mine} · Draw ${gradeText(m.draw)} · Guard ${gradeText(m.guard)} · Takeout ${gradeText(m.hit)} · Freeze ${gradeText(m.freeze)}</p><div class="scout-timeline"><span>OCT–DEC · Discovery</span><span>JAN · Film & contact</span><span>FEB · Championships</span><span>MAR–APR · Offers / transfers</span></div>${rec.length?`<h3 style="margin-top:15px">Programs following your results</h3><div class="scout-watch">${scouts.slice(0,6).map(({s,p})=>`<div><span>${esc(s.name)} <small>${esc(p.needs)}</small></span><strong>${p.score}%</strong><small>${p.offer?p.fallback?'Development tryout':'Offer available':p.status}</small></div>`).join('')}</div>`:''}</div>`}
 showSchools=function(transfer=false){let regions=[['all','All Canada'],['West','Western Canada'],['ON','Ontario'],['QC','Quebec'],['Atlantic','Atlantic Canada'],['CCAA','Colleges / CCAA'],['U SPORTS','Universities / U SPORTS']];let list=SCHOOLS.filter(s=>careerFilter==='all'||careerFilter==='West'&&['BC','AB','SK','MB'].includes(s.p)||careerFilter==='Atlantic'&&['NB','NS','NL','PE'].includes(s.p)||careerFilter==='CCAA'&&track(s)==='CCAA'||careerFilter==='U SPORTS'&&track(s)==='U SPORTS'||careerFilter===s.p).map(s=>({s,p:prospect(s,transfer)})).sort((a,b)=>+(b.p.offer)-+(a.p.offer)||b.p.score-a.p.score||b.s.t-a.s.t);let visits=career.recruitVisits||[],short=career.shortlist||[];return `<div class="career-card"><div class="eyebrow">SPRING DECISION WINDOW · ${transfer?'TRANSFER PORTAL':'RECRUITING'}</div><h2>${transfer?'Transfer or re-sign':'Choose your next school'}</h2><p>Review projected roster openings and interest, shortlist up to five programs, and take up to two simulated campus visits. Visits give a small interest boost. Committing closes this window. Offers and roster roles are fictional, not real admissions or scholarships.</p><div class="career-actions"><select class="career-filter" id="careerFilter">${regions.map(([id,n])=>`<option value="${id}" ${id===careerFilter?'selected':''}>${n}</option>`).join('')}</select>${transfer?'<button id="staySchool">Re-sign with current school</button>':''}<span class="note">Visits ${visits.length}/2 · Shortlist ${short.length}/5</span></div><div class="career-schools">${list.map(({s,p})=>{let same=transfer&&s.id===career.college;return `<div class="school-card"><div class="school-top"><div class="school-logo" style="--uni:${s.c};--trim:${s.a}">${esc(s.short.slice(0,5))}</div><div><h3>${esc(s.name)}</h3><small>${esc(s.mascot)} · ${s.p} · ${esc(conference(s))} / ${track(s)}</small></div></div><small>Roster need: ${p.needs} · Program tier ${s.t}</small><div class="scout-progress"><i style="width:${p.score}%"></i></div><div class="school-status ${p.offer?'':'locked'}">${same?'Current team':p.offer?p.fallback?'DEVELOPMENT TRYOUT':'ROSTER OFFER':p.status.toUpperCase()} · ${p.score}%</div><small>${p.fallback?'Open development pathway':p.offer?'Simulated offer':`Target interest ${p.required}%`}</small><div class="scout-buttons"><button data-short="${s.id}" ${!short.includes(s.id)&&short.length>=5?'disabled':''}>${short.includes(s.id)?'★ Shortlisted':'☆ Shortlist'}</button><button data-visit="${s.id}" ${!p.visit||visits.includes(s.id)||visits.length>=2?'disabled':''}>${visits.includes(s.id)?'Visited':'Visit'}</button></div><button data-school="${s.id}" ${p.offer?'':'disabled'}>${same?'Re-sign':p.fallback?'Accept tryout':transfer?'Transfer here':'Commit to school'}</button></div>`}).join('')}</div></div>`};
 function leaguePanel(){let l=career.league,history=career.leagueHistory||[];if(!l&&!history.length)return '';let g=gameForUser(l);let table=l?`<div class="league-scroll"><table class="league-table"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>+/−</th></tr></thead><tbody>${rankRows(l).map((r,i)=>`<tr class="${r.id==='you'?'my-team':''}"><td>${i+1}</td><td>${esc(leagueTeamName(r.id))}${r.id==='you'?' · YOU':''}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td>${r.pf-r.pa>0?'+':''}${r.pf-r.pa}</td></tr>`).join('')}</tbody></table></div>`:'';let fixtures=l?`<h3 style="margin-top:16px">Draw schedule</h3><div class="league-fixtures">${l.rounds.map((round,i)=>`<div class="league-draw ${i===l.cursor?'current':''}"><b>${l.bracket?i===0?'Semifinals':'Medal games':'Draw '+(i+1)}</b>${round.map(f=>`<div class="${f.a==='you'||f.b==='you'?'my-fixture':''}"><span>${esc(leagueTeamName(f.a))} vs ${esc(leagueTeamName(f.b))}</span><strong>${f.sa===undefined?(i===l.cursor?'Upcoming':'Scheduled'):f.sa+'–'+f.sb}</strong></div>`).join('')}</div>`).join('')}</div>`:'';let route=career.stage==='high'?'District round robin → top four zone playdowns → zone champion advances to provincials → medal games.':career.stage==='college'?`${conference(school(career.college))} round robin → top four medal playoffs → ${leagueBerths()} national berth(s) → ${track(school(career.college))} national championship.`:'';return `<div class="career-card"><div class="eyebrow">COMPETITION CENTRE</div><h2>${l?esc(leagueCompetition(l)):'Season results'}</h2><p>${esc(route)} ${l?'Standings sorted by wins then point differential. Formats, berths and off-sheet results are simulated for career play.':''}</p>${g?`<p><b>Next draw:</b> ${esc(leagueTeamName(g.a==='you'?g.b:g.a))} · ${g.medal|| (l.bracket?'Semifinal':'Draw '+(l.cursor+1))}</p>`:''}${l?.bracket?'<p class="note">Medal round · semifinal winners advance to gold; losers play for bronze.</p>':table}${fixtures}${history.length?`<h3 style="margin-top:16px">Championship record</h3><div class="career-history">${history.slice().reverse().map(h=>`<div><span>${esc(h.name)} ${h.stage==='college'?'· Y'+h.year:''}</span><strong>${h.place===1?'1st':h.place===2?'2nd':h.place===3?'3rd':h.place+'th'}</strong></div>`).join('')}</div>`:''}</div>`}
-drawCareer=function(){ensureLeague();oldCareerDraw();if(!career)return;let body=$('careerBody'),holder=document.createElement('div');let scouting=['high','college'].includes(career.stage),transfer=career.stage==='college';let windowOpen=['recruit','transfer'].includes(career.window);let primary=$('careerPlay')||$('careerQualify')||$('careerNational');if(primary){let action=primary.closest('.career-card');body.insertBefore(action,body.children[2]||null);holder.innerHTML=leaguePanel()+(scouting?recruitingPanel(transfer,false):'');body.insertBefore(holder,body.children[3]||null)}else if(windowOpen){let action=$('careerFilter')?.closest('.career-card');holder.innerHTML=recruitingPanel(transfer,true);body.insertBefore(holder,body.children[2]||null);if(action)body.insertBefore(action,body.children[3]||null);let archived=document.createElement('div');archived.innerHTML=leaguePanel();body.insertBefore(archived,body.children[4]||null)}else{holder.innerHTML=leaguePanel()+(scouting?recruitingPanel(transfer,false):'');body.insertBefore(holder,body.children[2]||null)};for(let b of body.querySelectorAll('[data-short]'))b.onclick=()=>{let id=b.dataset.short,arr=career.shortlist??=[];if(arr.includes(id))career.shortlist=arr.filter(x=>x!==id);else if(arr.length<5)arr.push(id);saveCareer();drawCareer()};for(let b of body.querySelectorAll('[data-visit]'))b.onclick=()=>{let id=b.dataset.visit,arr=career.recruitVisits??=[];if(arr.length<2&&!arr.includes(id)&&prospect(school(id),career.window==='transfer').visit)arr.push(id);saveCareer();drawCareer()};saveCareer()};
 
 // High-school season expansion. All invitationals, teams, venues and eligibility here are fictional.
 const hsExtra=[['Pine Ridge Bears','#265846','#d6b762'],['West Valley Knights','#1c426d','#dedfe6'],['Northgate Thunder','#273c53','#f8ac36'],['Lakeshore Lightning','#1f639e','#e4e9ef'],['Maple Creek Lynx','#973344','#f0c361'],['Redwood Grizzlies','#65372d','#d4b58a'],['Prairie View Bison','#27654c','#f3d040'],['Silver Lake Spartans','#4b5368','#f5f7fa'],['Cedar Heights Storm','#284a71','#54c6d5'],['Summit Hawks','#9f2735','#efb83c'],['Riverbend Foxes','#c15b25','#252c39'],['Eastbrook Panthers','#282b37','#9e83d8'],['Hillcrest Royals','#403c81','#edcd60'],['Brookfield Bobcats','#22634a','#c9e2ba'],['Clearwater Otters','#17637b','#e3b451'],['Parkland Lynx','#4c344d','#e7b9d5'],['Mountainview Rams','#70334a','#eee3d2'],['Oakridge Owls','#264251','#e9a34e'],['Cypress Coyotes','#ba592c','#f1dfbf'],['Meadowbrook Jets','#1d4568','#8fd6e7'],['Glacier Point Icemen','#347a96','#dfeef2'],['Harbourview Mariners','#123f65','#f1b844'],['Kingsbridge Lions','#7a252f','#f2d563'],['Spruce Grove Stallions','#255a46','#e2e8de']];
@@ -553,7 +754,7 @@ const HS_EVENTS=[
 ];
 const hsEventBy=id=>HS_EVENTS.find(e=>e.id===id);
 const hsEventNow=()=>career?.stage==='high'?hsEventBy(career.league?.phase):null;
-const previousVenue=venue,previousAI=aiProfile,previousEnsure=ensureLeague,previousStartPool=startPool,previousLeagueCompetition=leagueCompetition,previousSelectTeams=selectLeagueTeams,previousRecordLeague=recordLeagueMatch,previousEndPool=endLeaguePool,previousFinishPhase=finishPhase,previousCareerTitle=careerGameTitle,previousLeaguePanel=leaguePanel,previousDrawSeason=drawCareer,previousResetSeason=reset,previousProspectRating=prospectRating,previousSimulate=simulateFixture;
+const previousVenue=venue,previousAI=aiProfile,previousEnsure=ensureLeague,previousStartPool=startPool,previousLeagueCompetition=leagueCompetition,previousSelectTeams=selectLeagueTeams,previousRecordLeague=recordLeagueMatch,previousEndPool=endLeaguePool,previousFinishPhase=finishPhase,previousCareerTitle=careerGameTitle,previousLeaguePanel=leaguePanel,previousResetSeason=reset,previousProspectRating=prospectRating,previousSimulate=simulateFixture;
 let liveSchoolEvent=null,liveSchoolRound=0,liveSchoolOpponent=null;
 function eventEnds(e){const idx=career.ends<=1?0:career.ends<=3?1:career.ends<=6?2:3;return e?.ends[idx]??career.ends}
 function schoolStyle(id){return ['Draw specialist','Guard-first','Aggressive takeouts','Balanced'][Math.floor(hashLeague(String(id)+'tactical-style')*4)]}
@@ -583,7 +784,676 @@ prospectRating=function(records){let base=previousProspectRating(records);if(car
 function skipSchoolEvents(all=false){let l=career.league,e=hsEventNow();if(!e?.optional||l.cursor!==0||l.rounds[0].some(g=>g.sa!==undefined)||(!setupOpen&&careerActive&&phase!=='gameover'))return;do{let cur=hsEventNow();if(!cur?.optional)break;seasonState().events[cur.id]={status:'skipped'};schoolAdvance(cur.id)}while(all&&hsEventNow()?.optional);saveCareer();drawCareer()}
 function hsCalendarPanel(){if(!career?.hsSeason)return '';let active=hsEventNow(),l=career.league;let canSkip=active?.optional&&l?.cursor===0&&!l.rounds[0].some(g=>g.sa!==undefined)&&(setupOpen||!careerActive||phase==='gameover');let events=career.hsSeason.events;let cards=HS_EVENTS.map(e=>{let r=events[e.id],current=e.id===active?.id,status=current?'IN PROGRESS':r?.status==='finished'?(r.place===1?'WINNER':(e.kind==='knockout'&&r.place>2?'T-':'')+r.place+(r.place===2?'ND':r.place===3?'RD':'TH')+' PLACE'):r?.status==='skipped'?'SKIPPED':career.window==='recruit'?'NOT QUALIFIED':'UPCOMING';return `<div class="hs-event ${current?'current':''}"><div class="hs-event-top"><small>${e.month.toUpperCase()} · ${e.optional?'INVITATIONAL':'QUALIFICATION'}</small><span>${status}</span></div><b>${esc(e.name)}</b><small>${esc(e.format)} · ${eventEnds(e)} end${eventEnds(e)===1?'':'s'} · ${schoolVenue(e).sheets} sheets</small><p>${esc(e.desc)}</p></div>`}).join('');return `<div class="career-card hs-season"><div class="eyebrow">HIGH SCHOOL / SEASON CALENDAR</div><h2>From fall bonspiels to provincial medals</h2><p>Eight event stages with different formats and venues. Optional tournaments add scouting film and trophy opportunities; skip them to take the shorter qualification route. Provincial qualification is earned, not guaranteed. All school events are fictional.</p><div class="hs-event-grid">${cards}</div>${canSkip?'<div class="career-actions" style="margin-top:12px"><button id="skipHsEvent">Skip this invitational</button><button id="skipHsAll">Skip remaining invitationals</button></div>':''}</div>`}
 leaguePanel=function(){if(career.stage!=='high'||!career.league||!hsEventNow())return previousLeaguePanel();let l=career.league,e=hsEventNow(),g=gameForUser(l),isKO=l.format==='knockout'||l.bracket;let table=!isKO?`<div class="league-scroll"><table class="league-table"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>+/−</th></tr></thead><tbody>${rankRows(l).map((r,i)=>`<tr class="${r.id==='you'?'my-team':''}"><td>${i+1}</td><td>${esc(leagueTeamName(r.id))}${r.id==='you'?' · YOU':''}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td>${r.pf-r.pa}</td></tr>`).join('')}</tbody></table></div>`:'';let draws=l.rounds.map((round,i)=>`<div class="league-draw ${i===l.cursor?'current':''}"><b>${roundLabel(l,i)}</b>${round.map(f=>`<div class="${f.a==='you'||f.b==='you'?'my-fixture':''}"><span>${esc(leagueTeamName(f.a))} vs ${esc(leagueTeamName(f.b))}</span><strong>${f.sa===undefined?(i===l.cursor?'Upcoming':'Scheduled'):f.sa+'–'+f.sb}</strong></div>`).join('')}</div>`).join('');return `<div class="career-card"><div class="eyebrow">COMPETITION CENTRE / ${e.month.toUpperCase()}</div><h2>${esc(e.name)}</h2><p><b>${esc(e.format)}</b> · ${eventEnds(e)} end${eventEnds(e)===1?'':'s'} · ${schoolVenue(e).name}</p><p>${esc(e.desc)}</p>${g?`<p><b>Next opponent:</b> ${esc(leagueTeamName(g.a==='you'?g.b:g.a))} · ${g.medal||roundLabel(l)}<br><span class="note">Scouting report: ${esc(schoolStyle(g.a==='you'?g.b:g.a))} · ${esc(aiProfile(true).name)}</span></p>`:''}${table}<h3 style="margin-top:14px">${isKO?'Playoff bracket':'Draw schedule'}</h3><div class="league-fixtures">${draws}</div>${l.format==='swiss'&&l.rounds.length<3?'<p class="note">Future draws pair teams by current record without repeat opponents.</p>':''}${l.format==='knockout'&&l.rounds.length<3?'<p class="note">Later rounds unlock as results come in. A loss ends this event.</p>':''}</div>`};
-drawCareer=function(){previousDrawSeason();if(!career||career.stage!=='high')return;let body=$('careerBody'),panel=document.createElement('div');panel.innerHTML=hsCalendarPanel();let action=$('careerPlay')?.closest('.career-card');if(action){let e=hsEventNow();if(e){let p=action.querySelector('p');if(p&&$('careerPlay').textContent!=='Resume current match')p.textContent='Next opponent: '+nextOpponent()[1]+' · '+eventEnds(e)+' end'+(eventEnds(e)===1?'':'s')+' · '+schoolVenue(e).name;}body.insertBefore(panel,action.nextSibling)}else body.insertBefore(panel,body.children[2]||null);if($('skipHsEvent'))$('skipHsEvent').onclick=()=>skipSchoolEvents(false);if($('skipHsAll'))$('skipHsAll').onclick=()=>skipSchoolEvents(true);saveCareer()};
+drawCareer=function(){
+  ensureLeague();
+  oldCareerDraw();
+  rinkStory.drawHub();
+  if(!career)return;
+  const body=$('careerBody');
+  for(const b of body.querySelectorAll('[data-short]'))b.onclick=()=>{
+    const id=b.dataset.short,arr=career.shortlist??=[];
+    if(arr.includes(id))career.shortlist=arr.filter(x=>x!==id);
+    else if(arr.length<5)arr.push(id);
+    saveCareer();drawCareer();
+  };
+  for(const b of body.querySelectorAll('[data-visit]'))b.onclick=()=>{
+    const id=b.dataset.visit,arr=career.recruitVisits??=[];
+    if(arr.length>=2||arr.includes(id)||!prospect(school(id),career.window==='transfer').visit)return;
+    arr.push(id);rinkStory.visit(id);saveCareer();drawCareer();
+  };
+  saveCareer();
+};
+// Career conversations are snapshots of actual results, saved with the existing local career.
+// Neither opening a message nor replying advances a fixture or changes a shot grade.
+const rinkStory = (() => {
+  const panels = ['story','season','scouting','locker'];
+  let view = 'story', savedPlayer = null, activeNote = null, filter = 'all', listOpen = false;
+  const staff = [
+    'Leah Fraser','Marc Roy','Nadia Chen','Owen Reid','Sam Dhillon','Erin North','Maya Clarke','David Bell',
+    'Kim Foster','Phil Abbott','Lena Park','Rishi Singh','Jamie Adams','Caleb Price','Marie Leduc','Elise Campbell'
+  ];
+  const shotNames = {draw:'draw',guard:'guard',hit:'takeout',freeze:'freeze'};
+  const person = () => career.name === 'Your Player' ? 'Skip' : career.name.split(/\s+/)[0];
+  const cycle = () => [career.stage,career.college,career.year].join('/');
+  const current = () => career.story;
+  const choice = (a, n = career.history.length) => a[n % a.length];
+  const programName = () => school(career.college)?.name || career.schoolName;
+  const nextStep = () => ['recruit','transfer'].includes(career.window);
+  const stageName = () => career.stage === 'high' ? 'High school' : career.stage === 'college' ?
+    'College Y'+career.year : career.stage === 'qualifier' ? 'Provincials' : career.event;
+  function staffId(id) {
+    return 2 + Math.floor(hashLeague(id+'|coach') * (staff.length-2));
+  }
+  function coach() {
+    if (career.stage === 'high') return {face:0,org:career.schoolName};
+    if (career.stage === 'college') return {face:staffId(career.college),org:programName()};
+    return {face:1,org:'Team '+homeName(career.province)};
+  }
+  function note(title, text, opts={}) {
+    const story = current();
+    const msg = {id:++story.sequence,game:career.history.length,cycle:cycle(),stage:stageName(),
+      ...coach(),title,text,read:false,...opts};
+    story.notes.unshift(msg);
+    if (story.notes.length > 160) story.notes.length = 160;
+    return msg;
+  }
+  function unread(story) { return story?.notes?.filter(m => !m.read).length || 0 }
+  function freshView() {
+    activeNote=null; filter='all'; listOpen=false; view='story';
+    $('careerPanel').scrollTop=0;
+  }
+  function ensure() {
+    if (career.story?.version === 1) return;
+    career.story = {version:1,sequence:0,notes:[],contacts:{},goal:null};
+    const last = career.history.at(-1);
+    if (career.complete) {
+      note(career.gold?'That last step':'Back from the '+career.event,
+        person()+', take a look at how far you came from '+career.schoolName+'. '+(career.nationalStatus||'Your national run is over.')+' Take a breath before you decide what comes next.');
+    } else if (nextStep()) {
+      note('Your decision, Skip','The calls are coming in. Before you pick a school, ask who’s throwing the last two rocks. A chance to play can be worth more than a name on a jacket.');
+      decisionMail();
+    } else if (career.window) {
+      note('The next step', transitionText());
+    } else if (last && last.stage===career.stage && last.year===career.year &&
+        (career.stage!=='qualifier'||career.season.length)) {
+      // Older saves have grades and scores but no end-by-end history. Only use recorded facts.
+      const stat = report(last);
+      note('Back at the rink', person()+', I pulled up our last game against '+opponentOf(last)+'. We '+(last.win?'won ':'lost ')+last.pf+'–'+last.pa+'. '+film(stat,last),{
+        result:resultOf(last),goals:options(stat),event:last.event||stageName()
+      });
+      scoutMail(last,stat);
+    } else welcome();
+  }
+
+  function welcome(former, transfer=false) {
+    const first=person(), club=programName(), home=homeName(career.province), y=career.year;
+    if (career.stage==='high') {
+      note('The last two rocks are yours',first+', I’ve put your name down at skip for '+career.schoolName+'. Your first job? Ask the front end what they’re feeling under the broom. You’ll need their read when it’s your turn. What do you want me watching today?', {goals:['skip','team']});
+    } else if (career.stage==='college') {
+      const stayed=former===career.college;
+      const title=stayed?'Same jacket, bigger role':transfer?'A fresh sheet':'Welcome to the team';
+      let line=stayed?'Glad you’re staying, '+first+'. The new lead asked me how we call weight. I told them to sit beside you on the bus.':
+        transfer?'I know leaving '+(school(former)?.name||'your old rink')+' took some thought. You’ve got a voice at '+club+' from day one, '+first+'.':
+        first+', your jacket’s hanging in the room at '+club+'. I remember the first time I walked in here. I sat at the wrong locker for a week.';
+      line += y===3?' This is your last college season. Let’s leave the next skip a rink they can trust.':' Let’s get all four of you calling the same shot before you worry about the standings.';
+      note(title,line,{goals:stayed?['team','last']:['skip','team']});
+    } else if (career.stage==='qualifier') {
+      note('Two wins from the '+career.event,first+', the club has your photo up by the draw board. Two wins and you’ll wear '+home+' colours at the '+career.event+'. We can’t win both games on the first stone. Which part of your game are you taking care of?',{goals:['team','last']});
+    } else {
+      note('From the school rink',first+', I’ve got the whole team at '+career.schoolName+' watching. They keep asking if you were nervous before your first game here. I told them to watch what you do with your last one at the '+career.event+'.',{face:0,org:career.schoolName});
+      note('Step onto the big ice','It sounds different down there, doesn’t it? The crowd swallows the first call. Get your sweepers to repeat the weight back until you can hear each other. You earned this ice, '+first+'.',{goals:['last','team']});
+    }
+  }
+  function transitionText() {
+    switch(career.window) {
+      case 'recruit':return 'That’s your last game in a school jacket. Let’s see who’s made room for you. Ask about your spot in the lineup before you commit.';
+      case 'transfer':return 'Your transfer window is open. We’d like you back. Talk to the other rinks, then tell me where you see yourself throwing next year.';
+      case 'qualify':return 'Three college seasons behind you. I’ve booked us a table to talk about the provincial qualifier. Two wins and you’re through to the '+career.event+'.';
+      case 'national':return 'You’re going to the '+career.event+'! Call your old coach before you get on that bus. They’ve been waiting for this one.';
+      case 'retry':return 'We needed both wins at provincials. Take tonight off. Tomorrow we can look at the film before you decide on another run.';
+      case 'complete':return career.gold?'That’s national gold. Bring that medal back to '+career.schoolName+'. Let the next kid in the hack hold it for a minute.':
+        'Our '+career.event+' run is over. '+(career.nationalStatus||'')+'. When you’re ready, we can make another run from provincials.';
+      default:return '';
+    }
+  }
+  function report(record) {
+    const g=combineGrades([record]), mine=(record.grades||[]).filter(x=>x.personal);
+    const last=mine.at(-1);
+    return {...g,last:last?.grade??null,kind:last?.kind,finish:mine.length>=2?
+      (last.grade+mine.at(-2).grade)/2:null};
+  }
+  const goals={
+    skip:{label:'Your skip shots',say:'I’ll own my two rocks each end.',metric:'personal',hint:'Pick a landing spot with your vice before you get in the hack.'},
+    team:{label:'Team execution',say:'Let’s get all four of us in sync.',metric:'team',hint:'Ask for a weight call early. Your front end sees the ice before you do.'},
+    last:{label:'Your final stone',say:'Watch my last stone.',metric:'last',hint:'Settle on one call. Play it through in your head once before you slide.'},
+    pair:{label:'Final two skip shots',say:'I’ll focus on my last two.',metric:'finish',hint:'Before the first one, tell me where you want to leave the second.'}
+  };
+  function options(s) {
+    if(s.personal===null) return ['team','skip'];
+    if(s.last<45) return ['last','team'];
+    if(s.team<s.personal-12) return ['team','pair'];
+    return choice([['skip','last'],['pair','team'],['team','skip'],['last','pair']]);
+  }
+  function makeGoal(key) {
+    const g=goals[key], prev=career.history.at(-1);
+    const prior=prev&&prev.stage===career.stage?report(prev)[g.metric]:null;
+    const target=prior==null?(key==='team'?55:65):clamp(Math.floor(prior/5)*5+5,45,85);
+    return {key,target,label:g.label+' · '+target+'% or better'};
+  }
+  function checkGoal(stats) {
+    const g=current().goal;
+    if(!g) return null;
+    current().goal=null;
+    const actual=stats[goals[g.key].metric], hit=actual!=null&&Math.round(actual)>=g.target;
+    const detail=actual==null?'No grade':gradeText(actual);
+    const response=actual==null?'We didn’t get a read this time.':hit?
+      choice(['That’s what you called for. Keep it.','You did what you said you would.','I’m circling that one in the book.']):
+      choice(['We fell short. Let’s look at one release together.','Keep the target in mind. We can get there.','Let’s slow the routine down a beat.']);
+    return {hit,detail:goals[g.key].label+' · '+detail+' / '+g.target+'% target',
+      response:g.scene&&actual!=null?scenes[g.scene][g.key][hit?2:3]:response};
+  }
+  // A choice in the room sets a measurable focus and a different scene after the next game.
+  // For each choice: player line, immediate answer, target met, target missed.
+  const scenes={
+    voices:{
+      question:'Your vice just asked who’s running the next huddle. What should I tell them?',
+      pair:['I’ll stand up and make the call.','I’ll give you the room. Tell them how you want those last two rocks to look.',
+        'You called that finish in the room. I saw your vice smile when you made it happen.',
+        'You stood up for the call. Now go sit with your vice and ask what they saw on the last pair.'],
+      team:['Let’s hear from the lead first.','Good. A quiet kid can read a lot of ice. Give them the floor.',
+        'Your lead came off the ice still talking about weight. Giving them the floor worked for all four of you.',
+        'Your lead spoke up. Now the other three need to trust that first call.']
+    },
+    district:{
+      question:'I can bring one clip to the school assembly. Which part of our next game should I show them?',
+      team:['Show the work in front of the house.','I’ll keep the camera on all four of you.',
+        'The front end got the biggest cheer at assembly. I wish you’d seen their faces.',
+        'I showed the school how you worked through a rough end together. The kids wanted to know about sweeping.'],
+      last:['Save my last stone for them.','Deal. I’ll leave the sound on so they can hear your call.',
+        'They were shouting “hurry hard” at the screen before your last rock got to the far hog.',
+        'We played the last one twice at assembly. Someone in the front row wanted to know what you’d call the second time.']
+    },
+    campus:{
+      question:'The first-years are staying late for film. They’ve asked you to pick a subject for next week.',
+      skip:['I’ll show them my delivery routine.','Save one clip from the side and one from behind the hack.',
+        'One of the rookies had your setup written on a piece of tape on their broom this morning.',
+        'Show them where your routine broke down, too. I learned more from my first bad college tape than my best one.'],
+      team:['I’ll break down the sweepers’ calls.','I’ll bring the mic off the sheet. Listen to how early they call it.',
+        'Your clip made it into our team meeting. We’re keeping those weight calls.',
+        'Halfway through the clip, everyone was talking at once. Let’s settle on one voice for line.']
+    },
+    pressure:{
+      question:'The local broadcast crew wants to follow us for the next draw. Where should I send them?',
+      team:['Put a mic on the front end.','I’ll get the clips for our room. They’re going to hear every call.',
+        'The producer wanted to know how long you’ve been playing together. You sounded like a veteran rink.',
+        'Listening back, I can hear two calls on the same shot. Your vice has a good idea for clearing that up.'],
+      last:['Follow me down to the hack.','You’ll hear the camera click. Take one breath before you push off.',
+        'They ran your final stone on the replay after the draw. Your old coach just sent me the clip.',
+        'The camera got that miss. It also got you going straight back to your team. I’m glad they left that part in.']
+    }
+  };
+  function storyScene(r) {
+    if(career.window) return null;
+    if(r.stage==='high'){
+      if(career.high.length===2) return 'voices';
+      if(r.phase==='district'&&career.high.filter(x=>x.phase==='district').length===3) return 'district';
+    }
+    if(r.stage==='college'&&career.season.length===2) return ['','campus','pressure','voices'][career.year];
+    if(r.stage==='national'&&tournament?.rows?.[tournament.user]?.w+tournament?.rows?.[tournament.user]?.l===2) return 'pressure';
+    return null;
+  }
+  const opponentOf=r=>String(r.opponent).split(' · ')[0];
+  const resultOf=r=>(r.win?'W ':'L ')+r.pf+'–'+r.pa;
+  function film(s,r) {
+    const kind=shotNames[s.kind]||'shot';
+    if(s.personal==null) return s.team==null?'Let’s listen for that early weight call on the next sheet.':
+      'Our team grade was '+gradeText(s.team)+'. I want to hear the weight being called before the near hog line.';
+    if(s.last>=85 && s.finish!=null && s.finish>=80) return choice([
+      'I’d show any skip those last two rocks. You averaged '+gradeText(s.finish)+' on the pair.',
+      'I kept the clip of your last '+kind+'. You graded '+gradeText(s.last)+' with the game on the line.',
+      'Your last two graded out at '+gradeText(s.finish)+'. What did you see from the hack that your vice couldn’t?',
+      'Your last '+kind+' graded '+gradeText(s.last)+'. Watch your slide on the replay. That’s the balance I want.',
+      'Two steady rocks to close that end. I put '+gradeText(s.finish)+' beside your name for the pair.',
+      'That final '+kind+' is going in our practice book. You gave the sweepers a chance to read it.',
+      'When your lead asks what to work on, show them the line you took on that last '+kind+'.']);
+    if(s.last<=35 && career.history.length%2===0) return choice([
+      'That last '+kind+' got away from you. I wrote down '+gradeText(s.last)+'. What would you tell a younger skip to try?',
+      'A tough last '+kind+' at '+gradeText(s.last)+'. Get your feet set, breathe, then look back up at the broom.',
+      'Your last '+kind+' graded '+gradeText(s.last)+'. I’d like your vice to give us their view from the house.'
+    ]);
+    if(s.last<=35) return ({
+      draw:'Your last draw graded '+gradeText(s.last)+'. Pick a patch of ice, then let your sweepers tell you the weight.',
+      hit:'Your last takeout graded '+gradeText(s.last)+'. Call the exact bit of the stone you want to hit before you settle in.',
+      freeze:'That last freeze graded '+gradeText(s.last)+'. Give the sweepers a target on the front of the rock and leave them room to work.',
+      guard:'That last guard graded '+gradeText(s.last)+'. Picture the path you want to close and work back from there.'
+    })[s.kind]||'Your last stone graded '+gradeText(s.last)+'. Let’s look at the release together.';
+    if(s.personal>=s.team+12) return 'You graded '+gradeText(s.personal)+' at skip, but we were at '+gradeText(s.team)+' as a team. Get your lead talking about the speed early.';
+    if(s.personal<s.team-12) return 'The rink graded '+gradeText(s.team)+' and your skip shots came in at '+gradeText(s.personal)+'. Ask your vice to talk you through the line before you throw.';
+    if(s.last>=80) return 'I gave your final '+kind+' '+gradeText(s.last)+'. Think back to your setup. I want you to be able to repeat it on a fresh sheet.';
+    const mark=gradeText(s.personal);
+    return choice([
+      'I’ve got you at '+mark+' on your skip stones. Give your vice the last word on the line before you slide.',
+      'You graded '+mark+' at skip. Which call would you still make if you had ten seconds on the clock?',
+      'Your skip shots averaged '+mark+'. I want to hear the weight call twice, once out of the hand and once at the hog.',
+      'You were at '+mark+' on your rocks. When you talk it over with the front end, start with the shot you’d play again.',
+      'I marked you at '+mark+' on your own stones. Keep a note of how much that outside path is curling.'
+    ]);
+  }
+  function turningPoint(r,s) {
+    const a=career.history, prev=a.at(-2), opp=opponentOf(r), me=person();
+    const margin=Math.abs(r.pf-r.pa), score=r.pf+'–'+r.pa;
+    const same=prev?.stage===r.stage&&prev.year===r.year;
+    const run=[];
+    for(let i=a.length-1;i>=0 && a[i].stage===r.stage && a[i].year===r.year && a[i].win===r.win;i--) run.push(a[i]);
+    const before=a.slice(0,-1).reverse().find(g=>g.stage===r.stage&&g.opponent===r.opponent);
+    const last=endHistory.at(-1);
+    const early=endHistory.slice(0,-1).reduce((d,e)=>{d.sum+=e.R-e.Y;d.low=Math.min(d.sum,d.low);d.high=Math.max(d.sum,d.high);return d},{sum:0,low:0,high:0});
+    const prize=career.hsSeason?.events?.[r.phase];
+    const bracket=career.leagueHistory?.at(-1);
+    if(career.complete) return career.gold?['National champions','You did it, '+me+'. That '+score+' is going up on the wall.']:
+      [career.nationalStatus?.startsWith('SILVER')?'Silver on the big stage':career.nationalStatus?.startsWith('BRONZE')?'A national bronze':'The last handshake','Remember that first locker at '+career.schoolName+'? Now you’ve skipped a team at the '+career.event+'.'];
+    if(r.stage==='national'&&tournament?.next){
+      const game=tournament.next, label=game.label;
+      if(label==='Gold-medal final') return ['One last draw','They’re setting up the medal table. Ignore it. We’re one win from the '+career.event+', '+me+'.'];
+      if(label==='Semifinal') return ['Three rinks left','The ice crew is pulling the stones off the other sheets. One semifinal between us and the final.'];
+      if(!game.pool) return ['Into the '+label.split(' · ')[0],'I put the playoff draw on your locker. '+(r.win?'We earned this spot.':'We’ve got another chance.')+' Let’s talk about '+opp+' before we turn the page.'];
+      const record=tournament.rows[tournament.user], played=record.w+record.l;
+      if(played===1) return ['First time on national ice','Your first '+career.event+' result is in the book. A '+score+' '+(r.win?'win':'loss')+' against '+opp+'. How did it feel walking out there?'];
+      if(played===4) return ['Halfway through the pool','We’re '+record.w+'–'+record.l+' with four left. Your high school just sent a picture of the whole class watching.'];
+      if(played===7) return ['The last pool draw','One more before they set the playoff field. We’re '+record.w+'–'+record.l+'. Give the team a clear plan tonight.'];
+    }
+    if(career.window==='national') return ['Pack your jacket','Two provincial wins. You’ve just put '+homeName(career.province)+' into the draw.'];
+    if(career.window==='retry') return ['A tough walk off the ice','Two wins was a hard ask. Tell me which end you’ll be thinking about on the drive home.'];
+    if(r.win&&r.phase==='zone'&&career.league?.phase==='schoolProv') return ['Provincials, here we come','You won the zone final '+score+'. I’ll call the school. You go tell the team.'];
+    if(r.stage==='high'&&r.phase==='district'&&career.league?.phase==='zone') return ['We made the cut','Your name’s on the board for zone playdowns. Now we need two wins to take this rink to provincials.'];
+    if(r.stage==='high'&&r.phase==='schoolProv'&&career.league?.phase==='schoolMedal') return ['Medal weekend','The school just asked for the semifinal time. They’re sending a bus.'];
+    if(career.league?.bracket&&career.league?.cursor===1) return r.win?['One more for gold','You just won a semifinal against '+opp+'. Tomorrow we get the last draw of the weekend.']:['A medal still in reach','That semifinal hurt. We still get to play for bronze, and I want our lead to hear that from you.'];
+    if(r.phase==='conference'&&career.league?.phase==='conferenceMedal') return ['Through to the playoffs','Hang on to that conference schedule. You’ll want it when you tell the first-years how we got here.'];
+    if(r.phase==='conferenceMedal'&&career.league?.phase==='collegeNational') return ['We’re going to nationals','We earned a berth at the '+track(school(career.college))+' championship. I just told the bus driver.'];
+    if(['schoolMedal','collegeMedal','conferenceMedal'].includes(r.phase)&&bracket?.name===r.event&&bracket.year===r.year) {
+      const medal=['','gold','silver','bronze','fourth'][bracket.place];
+      return [medal==='gold'?'Top of the podium':medal==='fourth'?'One place short':'A '+medal+' to take home','We finished with '+(medal==='fourth'?'fourth place':medal)+' against that field. I hope you remember who was beside you, '+me+'.'];
+    }
+    if(r.stage==='high'&&prize?.place===1&&hsEventBy(r.phase)?.optional) return ({
+      autumn:['First trophy of the year','We won opening weekend. There’s a spot on the school shelf with our name on it.'],
+      rival:['Bragging rights','That cup stays in our rink for a year. You know they’re going to want a rematch.'],
+      winter:['Top of the Winter Classic','Three different opponents on three draws. You read the ice well enough to bring the bonspiel home.'],
+      knockout:['Last rink standing','Quarterfinal, semifinal, final. That cup came the hard way. The school wants a photo. Save me a spot at the back.']
+    })[r.phase];
+    if(r.phase==='rival'&&!r.win) return ['They took the cup','That’s going to sting when you see them at school. Give them their due, then let’s get ready for districts.'];
+    if(r.phase==='knockout'&&!r.win) return ['A short stay','That’s the thing about a knockout. One loss and you’re packing the brooms. Let’s talk before we leave.'];
+    if(r.win&&early.low<0) return ['Back from '+(-early.low)+' down','When we trailed by '+(-early.low)+', you still had the whole team talking. We found a way past '+opp+'.'];
+    if(!r.win&&early.high>0) return ['Protecting a lead','We had a '+early.high+'-point lead at one stage. Let’s look at when we could have cleared the middle against '+opp+'.'];
+    if(last&&last.end>ENDS) return r.win?['An extra end to remember','Overtime against '+opp+'. I could hear your sweepers all the way from the lobby.']:['An extra end short','We took '+opp+' to an extra end. We’ll talk through the last call on the bus.'];
+    if(before && !before.win && r.win) return ['Settling the score','That '+before.pf+'–'+before.pa+' loss to '+opp+' stayed with us. Tonight you turned it around.'];
+    if(run.length===3) return r.win?['Three straight wins','I saw the team checking the standings. Enjoy it, '+me+'. Then come back to the sheet with me.']:['Three tough ones in a row','Leave the scores in my book tonight. Give the team one call we can build on.'];
+    if(run.length===5) return r.win?['The word is getting around','Five in a row. The other rinks will have film on us now. What can we show them that they haven’t seen?']:['I’ve still got your back','Five losses and you’re still here early. Come sit next to me. Let’s work through the toughest call you had tonight.'];
+    if(run.length===10) return r.win?['Double digits','Ten straight. The team wants your lucky socks kept out of the wash until we lose. I’m putting that to a vote.']:['Take a breath','Ten losses are a lot for one skip to carry. I’ll take the team meeting tonight. You and your vice go for a walk.'];
+    const recent=current().notes.filter(x=>!x.school).slice(0,5).map(x=>x.title);
+    const fresh=title=>!recent.includes(title);
+    if(!r.win&&s.personal>=75&&fresh('I’m keeping that film')) return ['I’m keeping that film','We lost '+score+' to '+opp+'. I’d still send a scout the film of you throwing today.'];
+    if(r.win&&s.personal!=null&&s.personal<45&&fresh('A win to learn from')) return ['A win to learn from','I’ll take the '+score+' against '+opp+'. We both know we’ve got more in us on the last two stones.'];
+    if(same&&r.win&&!prev.win) return ['Right back in it','We walked off the ice last time with a loss. I wanted to see how you’d answer it. '+score+' against '+opp+' will do.'];
+    if(same&&s.personal!=null&&report(prev).personal!=null&&s.personal-report(prev).personal>=15) return ['I saw the difference','Last game you were at '+gradeText(report(prev).personal)+' on your skip stones. Today you gained '+Math.round(s.personal-report(prev).personal)+' points. What did you change?'];
+    if(aiConceded) return ['An early handshake',opp+' shook hands after end '+last.end+'. You left them a lot of points to chase.'];
+    if(r.stage==='qualifier') return r.win?['Halfway there','One provincial win in the book. One more and you’ll have a spot in the '+career.event+'.']:['A hard start','That one got away from us. We still have a draw left to play for each other.'];
+    if(a.length===1) return r.win?['Your first win as skip','Keep that scorecard, '+me+'. A '+score+' win over '+opp+' is a pretty good way to start.']:['First game in the books','You never forget your first one. We lost '+score+' to '+opp+'. That doesn’t change who I want throwing last.'];
+    if(last&&r.win&&first==='R'&&last.R&&fresh('A steal to finish')) return ['A steal to finish','You made '+opp+' throw the last stone and stole '+last.R+' to close it out.'];
+    if(last&&!r.win&&first==='Y'&&last.Y&&fresh('When the hammer slips')) return ['When the hammer slips','We gave up a steal of '+last.Y+' with last rock. Let’s talk about where we wanted the open draw.'];
+    if(margin===1&&fresh(r.win?'One point was enough':'One rock away')) return r.win?['One point was enough','The whole bench was on its feet. One point past '+opp+' feels pretty good.']:['One rock away','One point against '+opp+'. I know you’ll want to replay the last end all night. Let’s look at it once together.'];
+    const lines=r.win?[
+      ['Make it repeatable','You gave '+opp+' a lot to think about. What would you take into the next draw?'],
+      ['From behind the glass','I was watching the team when the score went up. They knew they’d earned that '+score+'.'],
+      ['The first rock','A win by '+margin+'. Before you head home, thank the lead. They set the tone.'],
+      ['The little black book','I wrote '+score+' next to '+opp+' in my book. What should I put under lessons learned?'],
+      ['On the bus','The back row is singing again. That’s how I know we won. What did you learn about this sheet?'],
+      ['A question from your vice','You’ve got a minute before the bus leaves. Your vice wants to talk about the last end.']
+    ]:[
+      ['The ride home','I know how that '+score+' looks on the board. Leave the score here and bring one thing we can fix.'],
+      ['A word before you go',opp+' had our number. Let’s watch the last couple of stones before we leave.'],
+      ['Finding our weight','We lost by '+margin+'. I’ll take the first question at practice. What would we call differently?'],
+      ['Pen and paper','I drew the last end on a napkin after the game. Come sit with me and move a few rocks around.'],
+      ['On the other side','I’d like you to call the end from their side of the glass. What did '+opp+' see?'],
+      ['Start with one thing','A score like '+score+' sticks with you. Let’s give the front end something simple to work on.']
+    ];
+    return choice(lines.filter(([title])=>fresh(title)));
+  }
+
+  // A program can only write if its roster is open and the existing evaluator shows interest.
+  // Keep the contacts per school year so a later offer can refer back to earlier conversations.
+  function prospects() {
+    const transfer=career.stage==='college';
+    return SCHOOLS.filter(s=>s.id!==career.college).map(s=>({s,p:prospect(s,transfer)}));
+  }
+  function prospectNote({s,p}, title, text, extra={}) {
+    const contacts=current().contacts;
+    const link=contacts[s.id]??={start:career.history.length,interest:p.score};
+    link.last=career.history.length;
+    return note(title,text,{org:s.name,face:staffId(s.id),school:s.id,interest:p.score,...extra});
+  }
+  function scoutMail(r,stat) {
+    if(career.stage!=='high' && !(career.stage==='college'&&career.year<3)) return;
+    if(nextStep()) return decisionMail();
+    const contacts=current().contacts, n=career.history.length, total=matchList().length;
+    const all=prospects();
+    const promised=all.find(({s})=>contacts[s.id]?.waiting&&contacts[s.id].last<n);
+    const detail=stat.personal!==null?'Your skip shots came in at '+gradeText(stat.personal)+' against '+opponentOf(r)+'.':
+      'I just watched the '+r.pf+'–'+r.pa+' game against '+opponentOf(r)+'.';
+    if(promised) {
+      const {s,p}=promised, link=contacts[s.id];
+      link.waiting=false;
+      const diff=p.score-link.interest;
+      let line=p.score<p.required-10?'We need to see more before we can talk about a spot. I’d like another look at how you finish ends.':
+        diff>=3?'You’ve moved up our list since we spoke. I’m sending the new film to our head coach.':
+        diff<=-3?'You’ve slipped a little on our board. We’re keeping the file open. I want to see how you respond.':
+        p.score>=p.required?'You’re still on our recruiting list. We’ll make our roster calls when the season wraps up.':'We’re still watching. Another steady finish would help your case.';
+      prospectNote(promised,'As promised, I watched','I said I’d be back in the stands, '+person()+'. '+detail+' '+line,{event:'Follow-up',change:diff});
+      return;
+    }
+    const list=Object.values(contacts);
+    if(list.length>=5 || list.some(link=>n-link.last<3)) return;
+    if(total<2 && (stat.personal??stat.team??0)<70 && !r.win) return;
+    const local=career.stage==='high'?career.originProvince:career.province;
+    const ranking=({s,p})=>s.t*22+(s.p===local?9:0)+(p.score>=p.required?12:0)+p.score/2+hashLeague(s.id+leagueSeed());
+    const possible=all.filter(({s,p})=>!contacts[s.id]&&p.visit&&p.score>=p.required-10)
+      .sort((a,b)=>ranking(b)-ranking(a));
+    const lead=possible[0];
+    if(!lead) return;
+    const {s,p}=lead;
+    const opener=career.stage==='college'?'If you consider transferring after this season, we’d love to talk.':
+      p.score>=p.required?'You’re on our recruiting board at '+s.name+'.':'I’m tracking a few skips this season for '+s.name+'.';
+    const read=!r.win&&stat.personal>=70?'I saw what you did even in a loss. ':
+      stat.last>=85?'Your final '+shotNames[stat.kind]+' caught my eye. ':'';
+    const need={'Skip / vice':'We’re looking at skips who can also play vice.','Second / lead':'Our opening is at the front end. Would you consider a change of position?','Flexible rink player':'We’re looking for someone who can move around the lineup.'}[p.needs];
+    prospectNote(lead,['Your first scouting call','A place in our lineup?','We’ve been watching','A note from our staff','One more call'][list.length],
+      person()+', '+opener+' '+read+detail+' '+need,{invite:true,event:career.stage==='college'?'Transfer interest':'Scouting report'});
+  }
+  function decisionMail() {
+    const contacts=current().contacts, shortlist=career.shortlist??=[];
+    for (const [id,link] of Object.entries(contacts)) {
+      if(link.keep&&!shortlist.includes(id)&&shortlist.length<5) shortlist.push(id);
+      link.waiting=false;
+    }
+    const all=prospects(), keen=all.filter(x=>contacts[x.s.id]?.keep);
+    const offers=all.filter(x=>x.p.offer&&!contacts[x.s.id]?.declined)
+      .sort((a,b)=>Number(a.p.fallback)-Number(b.p.fallback)||Number(!!contacts[b.s.id]?.keep)-Number(!!contacts[a.s.id]?.keep)||b.s.t-a.s.t||b.p.score-a.p.score);
+    const selected=keen.filter(x=>x.p.offer).slice(0,1)[0]||offers[0];
+    if(selected) {
+      const {s,p}=selected;
+      const first=contacts[s.id]?.keep?'You told me to stay in touch. I’m glad I did. ':'I’m calling from '+s.name+'. ';
+      prospectNote(selected,p.fallback?'An invitation to try out':'There’s room for you',first+(p.fallback?
+        'We can give you a development tryout, '+person()+'. I want you to have a chance to show us what you can do on our ice.':
+        'We have a roster offer for you, '+person()+'. We need depth at '+p.needs.toLowerCase()+'. Let’s talk before you choose your school.'),
+        {decision:true,event:p.fallback?'Development tryout':'Roster offer'});
+    }
+    for (const candidate of keen.filter(x=>!x.p.offer)) {
+      const {s,p}=candidate;
+      prospectNote(candidate,'About our roster','I wanted you to hear this from me. We can’t offer a spot at '+s.name+' right now. '+(p.visit?'If you have a visit left, we’d be happy to talk through the film.':'I appreciate you keeping us in the conversation.'),{decision:true,event:'Roster update'});
+    }
+  }
+  function visit(id) {
+    const s=school(id), p=prospect(s,career.window==='transfer');
+    prospectNote({s,p},'After your campus visit','Good to meet you in person, '+person()+'. '+(p.offer?
+      (id===career.college?'We’d love to have you back in our colours next season.':p.fallback?'The development tryout is open if you want it.':'We have a spot for you. Think it over with your team before you decide.'):
+      'Our staff took another look. You’re closer, but we can’t put an offer on the table yet.'),{decision:true,event:'Campus visit'});
+    activeNote=null;
+  }
+  function finish(r) {
+    const stat=report(r), follow=checkGoal(stat);
+    const [headline,lead]=turningPoint(r,stat);
+    const event=r.event||stageName();
+    const end=transitionText();
+    const scene=storyScene(r);
+    let copy=lead+' '+film(stat,r);
+    if(end) copy+=' '+end;
+    if(scene) copy+=' '+scenes[scene].question;
+    // The coach gets the first word on return. New scout mail stays unread until opened.
+    scoutMail(r,stat);
+    note(headline,copy,{event,result:resultOf(r),follow,scene,goals:career.window?null:
+      scene?Object.keys(scenes[scene]).filter(key=>goals[key]):options(stat)});
+    if(career.complete) {
+      const first=career.history.find(g=>g.stage==='high');
+      note(career.gold?'A photo for the school':'From your first coach',
+        'The kids at '+career.schoolName+' watched every rock. '+(first?'I still have the scorecard from that '+first.pf+'–'+first.pa+' game against '+opponentOf(first)+'. ':'')+
+        (career.gold?'Bring the medal in. I’ve saved a place for the photo above your old locker.':'I’m proud of you, '+person()+'. Come tell them what it felt like to play at the '+career.event+'.'),
+        {face:0,org:career.schoolName,event:career.event+' · Home rink'});
+    }
+    freshView();
+  }
+  function advance(former,transfer) {
+    freshView();
+    current().contacts={}; current().goal=null;
+    welcome(former,transfer);
+  }
+  function isCurrent(m) {return m.cycle===cycle()&&m.game===career.history.length}
+  function actionable(m) {
+    if(m.reply||!isCurrent(m)) return false;
+    return m.invite ? !career.window : !!m.goals&&!career.window&&!current().goal;
+  }
+  function reply(m,answer) {
+    if(!actionable(m)) return;
+    if(m.invite) {
+      const link=current().contacts[m.school];
+      if(!link||!['keep','pass'].includes(answer)) return;
+      link.keep=link.waiting=answer==='keep';
+      link.declined=!link.keep;
+      m.reply=link.keep?'I’m interested. Keep in touch.':'I’m keeping my options open.';
+      m.answer=link.keep?'I’ll watch your next game and get back to you. I’ll be looking at how you finish.':'Fair enough. I’ll give you some room. You can still look us up when the window opens.';
+      if(link.keep) m.effect='Added to your shortlist for the next decision window.';
+    } else {
+      if(!m.goals?.includes(answer)) return;
+      const g=goals[answer];
+      const lines=scenes[m.scene]?.[answer];
+      current().goal={...makeGoal(answer),scene:m.scene};
+      m.reply=lines?.[0]||g.say;
+      m.answer=lines?.[1]||choice(['Deal. ','I’ll be watching. ','All right, Skip. '])+g.hint;
+      m.effect='Next match · '+current().goal.label;
+    }
+    m.read=true;
+    saveCareer();
+    renderInbox(true);
+  }
+
+  // Small original team portraits. A program keeps the same contact through the season.
+  function portrait(m) {
+    const id=m.face, skin=['#eeb48c','#d69972','#f3bc93','#975338','#b66e4a','#edb58b','#95583f','#de9b70'][id%8];
+    const hair=['#522d28','#a9bbc6','#201e29','#211b24','#312635','#9c5c34','#191621','#58372d'][id%8];
+    const coat=m.school?school(m.school)?.c||'#9a4b29':id===0?'#236287':'#244564';
+    const accent=m.school?school(m.school)?.a||'#ffcd64':'#77e7f3';
+    const long=[0,2,5,6,8,10,14,15].includes(id),beard=[1,3,7,11,13].includes(id);
+    const glasses=[1,2,4,9,12,15].includes(id);
+    return `<svg aria-hidden="true" viewBox="0 0 112 115" class="staff-art">
+      <path fill="${hair}" d="${long?'M31 46Q26 9 54 7Q85 5 83 45Q91 71 98 89L18 91Q28 80 31 46':'M31 37Q29 6 55 7Q82 7 80 39L76 51H34Z'}"/>
+      ${long&&id%3===0?`<path fill="${hair}" d="M72 15Q93 8 93 29L101 75L82 67Z"/>`:''}
+      <path fill="${skin}" d="M44 57L43 74L27 84L56 109L83 81L68 72L67 54Z"/>
+      <path fill="#501e24" opacity=".25" d="M44 59L67 56L68 71L49 81L43 75Z"/>
+      <path fill="#0c1f33" d="M26 81L44 73Q55 88 68 73L85 83L87 115H24Z"/>
+      <path fill="${coat}" d="M1 115L7 93Q9 86 30 80L35 69L44 68L55 95L68 68L78 71L81 80Q103 86 105 95L112 115Z"/>
+      <path fill="#081c34" opacity=".48" d="M55 95L78 71L81 80L65 97L77 115H55ZM1 115L7 93L18 88L22 115Z"/>
+      <path fill="none" stroke="${accent}" stroke-width="2.8" d="M8 97L34 86M78 86L104 97M41 71L55 95L70 71"/>
+      <path stroke="#cee6ee" stroke-width="1.5" d="M55 96V115"/>
+      <path fill="${accent}" d="M70 98H81V105L76 109L70 105Z"/><path fill="#0e233b" d="M72 100H79L76 105Z"/>
+      <g fill="${skin}"><ellipse cx="34" cy="46" rx="5" ry="8"/><ellipse cx="77" cy="46" rx="5" ry="8"/>
+      <path d="M34 31Q36 13 54 13Q78 12 78 36L75 53Q74 60 63 68Q56 73 47 68L37 57Z"/></g>
+      <path opacity=".17" fill="#572126" d="M64 18Q78 20 78 36L75 53Q74 60 63 68L54 70L66 56L68 42Z"/>
+      <path fill="${hair}" d="${long?'M32 45Q25 9 51 7Q82 4 80 45Q74 32 68 20Q57 33 33 35Z':'M33 43L29 23L35 25L33 14L44 15Q53 2 70 10Q83 13 78 45L72 26Q56 32 38 26Z'}"/>
+      ${beard?`<path fill="${hair}" d="M35 43L44 57L53 54L62 55L70 53L76 43L74 59L66 69L55 73L43 68L36 58Z"/><path fill="${skin}" d="M45 59Q54 55 65 58Q57 67 45 59Z"/>`:''}
+      <path fill="none" stroke="${hair}" stroke-width="2.7" stroke-linecap="round" d="M40 37L49 36M60 36L69 37"/>
+      <g fill="#261e26"><ellipse cx="45" cy="42" rx="1.9" ry="2.3"/><ellipse cx="64" cy="42" rx="1.9" ry="2.3"/></g>
+      <path fill="none" stroke="#702f25" stroke-width="1.5" opacity=".6" d="M54 42L51 51L56 52"/>
+      <path fill="none" stroke="#5d2825" stroke-width="1.7" stroke-linecap="round" d="M48 58Q55 ${id%3===1?61:64} 62 57"/>
+      ${glasses?'<path fill="none" stroke="#273141" stroke-width="2" d="M36 39H52Q53 49 44 48Q36 48 36 39M57 39H73Q73 49 65 48Q57 48 57 39M52 41H57"/>':''}
+    </svg>`;
+  }
+  const icons={
+    mail:'M3 5H21V19H3Z M3 6L12 13L21 6',
+    list:'M3 5H21M3 12H21M3 19H21',
+    go:'M4 12H20M13 5L20 12L13 19',
+    check:'M4 12L10 18L20 6',
+    season:'M4 5H20V21H4Z M8 3V7M16 3V7M4 10H20M8 14H10M14 14H16M8 17H10',
+    scouting:'M12 3L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',
+    locker:'M8 3Q12 10 16 3L22 7L19 12L17 11V21H7V11L5 12L2 7Z'
+  };
+  const icon=id=>`<svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]||icons.mail}"/></svg>`;
+  const sender=m=>m.school?m.org:'Coach '+staff[m.face].split(' ').at(-1);
+  function messageCard(m) {
+    const g=m.follow;
+    const buttons=actionable(m)?(m.invite?
+      [['keep','I’m interested. Keep in touch.'],['pass','I’m keeping my options open.']]:
+      m.goals.map(key=>[key,scenes[m.scene]?.[key]?.[0]||goals[key].say,makeGoal(key).label])):[];
+    const showProgram=m.school&&m.cycle===cycle()&&nextStep();
+    const detail=m.school?('Interest '+m.interest+'%'+(m.change?' ('+(m.change>0?'+':'')+m.change+')':'')):m.result||'';
+    return `<div class="letter ${m.school?'is-scout':''}" id="storyLetter" tabindex="-1" aria-label="Message from ${esc(sender(m))}">
+      <div class="letter-head"><div class="staff-bg"></div>${portrait(m)}<div class="letter-id">
+      <div class="story-kicker">${m.school?'Scout':'Coach'} · ${esc(m.stage)}${m.game?' / '+String(m.game).padStart(2,'0'):''}</div>
+      <h3>${esc(staff[m.face])}</h3><div class="letter-org">${esc(m.org)}</div>
+      </div></div>
+      <div class="letter-main">
+      ${m.event||detail?`<div class="letter-data"><span>${esc(m.event||'')}</span><b>${esc(detail)}</b></div>`:''}
+      <h2>${esc(m.title)}</h2>
+      <p class="letter-copy">${esc(m.text)}</p>
+      ${g?`<div class="coach-result ${g.hit?'made':''}"><strong>${esc(g.detail)}</strong> ${esc(g.response)}</div>`:''}
+      ${buttons.length?`<div class="story-kicker prompt">${m.invite?'Reply to the scout':m.scene?'What do you say?':'Pick your focus for the next match'}</div>
+        <div class="story-replies">${buttons.map(([id,line,sub])=>`<button data-answer="${id}"><b>${esc(line)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`).join('')}</div>`:''}
+      ${m.reply?`<div class="your-reply"><span>You</span>${esc(m.reply)}</div><p class="staff-reply"><strong>${esc(staff[m.face].split(' ')[0])}</strong> ${esc(m.answer)}</p>
+        ${m.effect?`<div class="reply-effect">${icon('check')}${esc(m.effect)}</div>`:''}`:''}
+      ${showProgram?`<button id="reviewProgram" class="story-link">Review ${esc(school(m.school)?.short||'program')} ${icon('go')}</button>`:''}
+      </div></div>`;
+  }
+  function renderInbox(focus=false) {
+    const host=$('teamInbox'), s=current();
+    const rows=s.notes.filter(m=>filter==='all'||(filter==='scouts'?!!m.school:!m.school));
+    const m=rows.find(m=>m.id===activeNote)||rows[0]; if(!m) return;
+    activeNote=m.id;
+    if(view==='story'&&!listOpen&&!m.read){m.read=true;saveCareer()}
+    const count=unread(s), next=s.notes.find(x=>!x.read&&x!==m);
+    const badge=$('inboxBadge');badge.textContent=count||'';badge.hidden=!count;
+    const tag=$('goalTag');
+    if(tag){tag.hidden=!s.goal;tag.textContent=s.goal?'Focus · '+s.goal.label:''}
+    const hasScout=s.notes.some(row=>row.school);
+    host.innerHTML=`<div class="inbox-rail ${listOpen?'list-open':''}">
+      <div class="inbox-toolbar">
+        <button id="inboxToggle" aria-expanded="${listOpen}" aria-controls="inboxMessages">${icon('list')} Inbox ${count?`<span>${count} new</span>`:''}</button>
+        <b class="rail-title">${icon('mail')} Inbox</b>
+        ${hasScout?`<select id="storyFilter" aria-label="Filter messages">${[['all','All mail'],['coaches','Coaches'],['scouts','Scouts']].map(([key,name])=>`<option value="${key}" ${filter===key?'selected':''}>${name}</option>`).join('')}</select>`:''}
+        <span class="mail-total">${rows.length}</span>
+      </div>
+      <div id="inboxMessages">${rows.map(row=>`<button data-letter="${row.id}" class="mail-row ${row.school?'is-scout':''} ${!row.read?'new-mail':''}" aria-current="${row===m}" aria-label="${!row.read?'Unread, ':''}${esc(sender(row)+', '+row.title)}">
+        <span class="staff-bust">${portrait(row)}</span><span class="mail-text">
+          <small>${row.school?'Scout':'Coach'} · ${esc(row.stage)}${row.game?' / '+String(row.game).padStart(2,'0'):''}</small>
+          <b>${esc(sender(row))}</b><span>${esc(row.title)}</span></span></button>`).join('')}</div>
+    </div>
+    <div class="letter-pane">${messageCard(m)}
+      <div class="letter-foot"><small>${saveOkay?'Fictional staff · In-game messages':'Storage unavailable · Session only'}</small>
+      ${next?`<button class="story-link" id="nextLetter">Next unread ${icon('go')}</button>`:''}</div></div>`;
+    const rail=$('inboxMessages'), selected=rail.querySelector('[aria-current="true"]');
+    rail.scrollTop=selected.offsetTop-rail.offsetTop-Math.max(0,(rail.clientHeight-selected.offsetHeight)/2);
+    const select=(id,reset=false)=>{activeNote=id;listOpen=false;if(reset)filter='all';renderInbox();$('storyLetter').focus({preventScroll:true});host.scrollIntoView({block:host.clientHeight>$('careerPanel').clientHeight?'start':'nearest'})};
+    host.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>select(Number(b.dataset.letter)));
+    host.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>reply(m,b.dataset.answer));
+    $('inboxToggle').onclick=()=>{
+      listOpen=!listOpen;host.querySelector('.inbox-rail').classList.toggle('list-open',listOpen);
+      $('inboxToggle').setAttribute('aria-expanded',String(listOpen));
+      if(listOpen)selected.scrollIntoView({block:'nearest'});
+      else if(!m.read) renderInbox();
+    };
+    if($('storyFilter')) $('storyFilter').onchange=e=>{filter=e.target.value;activeNote=null;listOpen=window.matchMedia('(max-width:700px)').matches;renderInbox();$('storyFilter').focus({preventScroll:true})};
+    if($('nextLetter')) $('nextLetter').onclick=()=>select(next.id,true);
+    if($('reviewProgram')) $('reviewProgram').onclick=()=>{
+      if(careerFilter!=='all'){careerFilter='all';view='scouting';drawCareer()}
+      showView('scouting');
+      const target=Array.from(document.querySelectorAll('[data-school]')).find(b=>b.dataset.school===m.school)?.closest('.school-card');
+      if(target){target.tabIndex=-1;target.classList.add('program-focus');target.focus({preventScroll:true});target.scrollIntoView({block:'center'})}
+    };
+    if(focus){$('storyLetter').focus({preventScroll:true});host.querySelector('.staff-reply')?.scrollIntoView({block:'nearest'})}
+  }
+  function showView(id,scroll=false) {
+    view=id;listOpen=false;
+    for(const tab of document.querySelectorAll('#careerTabs button')) {
+      tab.setAttribute('aria-pressed',String(tab.dataset.view===id));
+      $(tab.getAttribute('aria-controls')).hidden=tab.dataset.view!==id;
+    }
+    if(scroll) $('careerPanel').scrollTop=0;
+    if(id==='story') renderInbox();
+  }
+
+  function drawHub() {
+    const panel=$('careerPanel'), body=$('careerBody');
+    panel.querySelector('.career-top h1').textContent='Road to the '+(career?.event||'Brier');
+    panel.querySelector('.career-top p').textContent='High school to the national stage';
+    panel.classList.toggle('has-player',!!career);
+    if(!career){savedPlayer=null;freshView();return}
+    if(savedPlayer!==career){savedPlayer=career;freshView()}
+    ensure();
+    const isCollege=career.stage==='college', recruiting=career.stage==='high'||isCollege;
+    const decision=nextStep(), canScout=recruiting&&(!isCollege||career.year<3);
+    const path=body.querySelector('.career-path'), profile=body.querySelector('.career-line').closest('.career-card');
+    const controls=$('careerLeave').parentElement, locker=$('saveCustom').closest('.career-card');
+    const log=body.querySelector('.career-history').closest('.career-card');
+    const offers=$('careerFilter')?.closest('.career-card');
+    let action=($('careerPlay')||$('careerQualify')||$('careerNational'))?.closest('.career-card');
+    if(offers) {
+      action=document.createElement('div');action.className='career-card';
+      const size=prospects().filter(x=>x.p.offer).length;
+      action.innerHTML=`<h2>${isCollege?'Transfer or stay':'Choose your school'}</h2>
+        <p>${size} program${size===1?'':'s'} available ${isCollege?'for a transfer':'this spring'} · ${career.shortlist?.length||0} shortlisted</p><button class="primary" id="openOffers">Review options</button>`;
+      action.querySelector('button').onclick=()=>{showView('scouting',true);$('careerFilter').focus({preventScroll:true})};
+      for(const button of offers.querySelectorAll('[data-visit]')) {
+        const id=button.dataset.visit;
+        const mail=current().notes.find(row=>row.cycle===cycle()&&row.school===id&&row.event==='Campus visit');
+        if(mail) {
+          const show=document.createElement('button');show.textContent='Read visit follow-up';
+          show.onclick=()=>{activeNote=mail.id;filter='all';showView('story',true)};
+          button.closest('.school-card').append(show);
+        }
+      }
+    }
+    const high=hsEventNow();
+    if(high&&$('careerPlay')?.textContent!=='Resume current match') {
+      const n=eventEnds(high);
+      action.querySelector('p').textContent='vs '+nextOpponent()[1]+' · '+n+' end'+(n===1?'':'s')+' · '+schoolVenue(high).name;
+    }
+    if(career.stage==='national'&&!career.complete&&$('careerPlay')?.textContent!=='Resume current match'){
+      const info=career.national,t=info?.data, games=t?[...t.poolGames,...t.playoffs]:[];
+      const game=games[info?.next]||games[info?.current];
+      const opponent=game&&rosterData[career.event][game.a===t.user?game.b:game.a];
+      action.querySelector('h2').textContent=game?.label||career.event+' · Opening draw';
+      action.querySelector('p').textContent=(opponent?'vs '+opponent[1]+' · ':'')+career.ends+' end'+(career.ends===1?'':'s');
+    }
+    profile.classList.add('career-profile');
+    const stats=profile.querySelectorAll('.career-stat');
+    stats[1].querySelector('small').textContent='POINT DIFF.';
+    stats[2].querySelector('small').textContent=canScout?'INTEREST':'SKIP GRADE';
+    const games=career.stage==='national'?career.history.filter(g=>g.stage==='national'):matchList();
+    stats[2].querySelector('strong').textContent=canScout?(games.length?prospectRating(games)+'%':'—'):gradeText(combineGrades(games).personal);
+    stats[3].querySelector('small').textContent='TOTAL WINS';
+    profile.querySelector('.career-line .note').textContent=homeName(career.province)+' · Skip';
+    const mainHead=action.querySelector('h2'), copy=document.createElement('div');
+    copy.append(mainHead,action.querySelector('p'));action.prepend(copy);
+    if($('careerPlay'))copy.insertAdjacentHTML('beforeend','<div class="goal-tag" id="goalTag" hidden></div>');
+    action.classList.add('career-next');
+    const hub=document.createElement('div');
+    const label=decision?(isCollege?'Transfers':'Offers'):(canScout?'Scouting':'Shot grades');
+    const titles=['My story','Season',label,'Locker room'];
+    const sections=panels.filter(id=>id!=='scouting'||recruiting);
+    if(!sections.includes(view)) view='story';
+    hub.innerHTML=`<nav id="careerTabs" aria-label="Career sections">${sections.map(id=>`<button data-view="${id}" aria-controls="hub-${id}">${icon(id)}${titles[panels.indexOf(id)]}${id==='story'?'<span id="inboxBadge" hidden></span>':''}</button>`).join('')}</nav>
+       ${sections.map(id=>`<section id="hub-${id}" aria-label="${titles[panels.indexOf(id)]}" hidden></section>`).join('')}`;
+    body.replaceChildren(path,profile,hub,controls);
+    $('hub-story').append(action);
+    const inbox=document.createElement('div');inbox.id='teamInbox';$('hub-story').append(inbox);
+    const season=$('hub-season');
+    season.innerHTML=leaguePanel()+(career.stage==='high'?hsCalendarPanel():'');
+    season.append(log);
+    if(recruiting){
+      const board=$('hub-scouting');
+      board.innerHTML=recruitingPanel(isCollege,decision);
+      if(offers)board.prepend(offers);
+    }
+    $('hub-locker').append(locker);
+    if($('skipHsEvent'))$('skipHsEvent').onclick=()=>skipSchoolEvents(false);
+    if($('skipHsAll'))$('skipHsAll').onclick=()=>skipSchoolEvents(true);
+    hub.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view,true));
+    $('inboxBadge').textContent=unread(current());$('inboxBadge').hidden=!unread(current());
+    showView(view);
+  }
+
+  function resultCue() {
+    const el=$('storyCue');
+    el.hidden=true;
+    if(!careerActive || phase!=='gameover'||!current()?.notes?.length) return;
+    const rows=current().notes.filter(x=>isCurrent(x)),msg=rows.find(r=>!r.school);
+    if(!msg) return;
+    const scouts=rows.filter(r=>r.school);
+    el.innerHTML=`<b>${icon('mail')}${esc(sender(msg))}</b><span>${esc(msg.title)}</span>`+
+      (scouts.length?`<small>Scout mail · ${esc(scouts[0].org)}${scouts.length>1?' + '+(scouts.length-1):''}</small>`:'');
+    el.hidden=false;
+    $('modalBtn').textContent='CAREER HUB · READ MESSAGES';
+  }
+  return {drawHub,advance,finish,visit,unread,freshView,resultCue};
+})();
+
+
 
 let gpu=null,rendererStarted=false,mobileLastFrame=0;
 function updateRendererLabel(){const el=$('renderMode');el.textContent=gpu?(gpu.software?'3D SOFTWARE':'GPU 3D'):'COMPATIBILITY';el.title=gpu?(gpu.software?'Software 3D mesh renderer (WebGL unavailable)':'Hardware-accelerated WebGL 2 renderer'):'Basic compatible renderer'}
@@ -594,7 +1464,7 @@ function renderSafely(dt){try{render(dt)}catch(e){if(gpu){console.warn('3D rende
 
 // Main menu routing, settings, and saved-career summary.
 let menuReturnFocus=null;
-function refreshMainMenu(){let c=career||savedCareer();let b=$('menuCareer');b.querySelector('strong').textContent=c?'Continue career':'Career mode';b.querySelector('small').textContent=c?`${c.name} · ${c.stage==='high'?'High school':c.stage==='college'?'College · Year '+c.year:c.event+' pathway'} · ${c.history?.length||0} matches played`:'Start in high school. Finish on the national stage.';$('menuProfile').textContent=c?.name||'LOCAL PLAYER';$('menuAvatar').textContent=(c?.name?.trim()?.[0]||'P').toUpperCase();$('menuFeatureTitle').textContent=c?'Your road to the title.':'From local ice to national glory.';$('menuFeatureText').textContent=c?`${c.name} — ${c.schoolName||'Your rink'}. Continue your saved career, check the season calendar and build your recruiting reputation.`:'Compete in eight high school events, attract Canadian college scouts, transfer between schools and earn your place at the Brier or Scotties.';}
+function refreshMainMenu(){let c=career||savedCareer();let b=$('menuCareer');b.querySelector('strong').textContent=c?'Continue career':'Career mode';b.querySelector('small').textContent=c?`${c.name} · ${c.stage==='high'?'High school':c.stage==='college'?'College · Year '+c.year:c.event+' pathway'} · ${c.history?.length||0} matches played${rinkStory.unread(c.story)?' · '+rinkStory.unread(c.story)+' new messages':''}`:'Meet your coach, get scouted and chase a national title.';$('menuProfile').textContent=c?.name||'LOCAL PLAYER';$('menuAvatar').textContent=(c?.name?.trim()?.[0]||'P').toUpperCase();$('menuFeatureTitle').textContent=c?'Your road to the '+c.event+'.':'From local ice to national glory.';$('menuFeatureText').textContent=c?`${c.name} · ${c.stage==='high'?c.schoolName:school(c.college)?.name||'Your rink'}. ${c.story?.notes?.length?'Open your team inbox for the latest from your coach and scouts.':'Catch up with your coach and build your recruiting reputation.'}`:'Choose your focus with your coach. Catch a scout’s eye, pick your school and take your team to the Brier or Scotties.';}
 function openMainMenu(){setupOpen=true;clearSweep();$('setup').classList.remove('show');$('mainMenu').classList.add('show');document.body.classList.add('menu-open');$('menuDialog').hidden=true;refreshMainMenu();setCamera(2);requestAnimationFrame(resize);}
 function hideMainMenu(starting=false){$('menuDialog').hidden=true;$('mainMenu').classList.remove('show');document.body.classList.remove('menu-open');if(starting)setCamera(0);requestAnimationFrame(resize);}
 function showMatchSetup(mode){hideMainMenu();setupOpen=true;$('gameMode').value=mode;fillSetup();$('setup').classList.add('show');$('setupBack').focus({preventScroll:true});}

@@ -1865,7 +1865,7 @@ function glazeIce(){
    for(let i=0;i<im.data.length;i+=4){
      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
      im.data[i]=im.data[i+1]=im.data[i+2]=seed&256?255:26;
-     im.data[i+3]=seed>>>28;
+     im.data[i+3]=seed>>>29;
    }
    g.putImageData(im,0,0);pebblePattern=ctx.createPattern(tex,'repeat');
  }
@@ -2437,7 +2437,7 @@ function createGPU(){
  lathe('face',[[0,-.5],[.24,-.49],[.39,-.39],[.47,-.18],[.49,.05],[.48,.27],[.40,.42],[.23,.49],[0,.5]],software?20:40);
  // One fitted scalp surface (not stacked spheres), with a sculpted hairline.
  data=[];let hs=software?24:48,hr=software?10:20;let headProfile=[[0,-.5],[.24,-.49],[.39,-.39],[.47,-.18],[.49,.05],[.48,.27],[.40,.42],[.23,.49],[0,.5]];function scalp(i,j){let a=TAU*j/hs,front=Math.cos(a),end=front>0?.15-.11*(1-front):.04+.23*front,y=lerp(.5,end,i/hr),r=0;for(let k=1;k<headProfile.length;k++){let [r0,y0]=headProfile[k-1],[r1,y1]=headProfile[k];if(y>=y0&&y<=y1){r=lerp(r0,r1,(y-y0)/(y1-y0));break}}let extra=.015*Math.sin(i/hr*PI/2);let p=[(r+extra)*Math.sin(a),y+.012,(r+extra)*Math.cos(a)];return [p,unit([Math.sin(a),Math.max(.05,y*1.8),Math.cos(a)])]}for(let i=0;i<hr;i++)for(let j=0;j<hs;j++){let [a,na]=scalp(i,j),[b,nb]=scalp(i,j+1),[c,nc]=scalp(i+1,j+1),[d,nd]=scalp(i+1,j);tri(a,b,c,na,nb,nc);tri(a,c,d,na,nc,nd)}mesh('haircap',data);
- const rgbCache=new Map();function rgb(s){if(!rgbCache.has(s)){let n=parseInt(s.slice(1),16);rgbCache.set(s,[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255])}return rgbCache.get(s)}
+ const rgbCache=new Map();function rgb(s){if(!rgbCache.has(s)){let hex=s.slice(1);if(hex.length===3)hex=hex.replace(/./g,"$&$&");let n=parseInt(hex,16);rgbCache.set(s,[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255])}return rgbCache.get(s)}
  let batch={},staticBatch={},shellBatch={},roofBatch={},nearStandBatch={},dynamicBatch={},shadowBatch={},poseTransform=null;function add(name,pos,ax,ay,az,col,mat=0){if(poseTransform){let {x,z,cos,sin}=poseTransform;let rot=v=>[v[0]*cos-v[2]*sin,v[1],v[0]*sin+v[2]*cos];let q=rot([pos[0]-x,pos[1],pos[2]-z]);pos=[q[0]+x,q[1],q[2]+z];ax=rot(ax);ay=rot(ay);az=rot(az)}let b=batch[name]||(batch[name]=[]);b.push(...ax,...ay,...az,...pos,...rgb(col),mat)}
  function obj(name,x,y,z,w,h,d,c,m=0,a=0){let u=Math.cos(a),v=Math.sin(a);add(name,[x,y,z],[w*u,0,w*v],[0,h,0],[-d*v,0,d*u],c,m)}
  const box=(x,y,z,w,h,d,c,m=0,a=0)=>obj('cube',x,y,z,w,h,d,c,m,a),ell=(p,w,h,d,c,m=0)=>obj('sphere',...p,w,h,d,c,m),disc=(x,y,z,r,c,m=0)=>obj('disc',x,y,z,r*2,.0015,r*2,c,m);
@@ -2478,12 +2478,14 @@ function createGPU(){
        const x=side*(2.097-.337*(i%4)),z=3.40-.347*Math.floor(i/4);
        const pt=project([x,.12,z]);
        if(!pt||pt[1]>H+46||pt[0]<-48||pt[0]>W+48||pt[1]<-46)continue;
-       const a=.21*side+.12*Math.sin(i*7.3);
+       const a=.23*side+.63*Math.sin(i*7.3+side);
        glimmer(x,z,.14,.39,.46,color.top);shadow(x,z,.52,.51);
        obj('reserve',x,.006,z,.29,.29,.29,'#9c9c98',2,a);
        obj('reserve',x,.124,z,.211,.044,.211,color.top,3,a);
        if(focal/pt[2]<38)continue;
-       box(x,.187,z,.177,.039,.041,color.top,3,a);
+       const handle=dir=>[x+dir*.071*Math.cos(a),.187,z+dir*.071*Math.sin(a)];
+       limb(handle(-1),handle(1),.041,.043,color.top,3);
+       for(const dir of [-1,1])ell(handle(dir),.041,.041,.043,color.top,3);
        for(const dir of [-1,1])box(x+dir*.071*Math.cos(a),.16,z+dir*.071*Math.sin(a),.033,.061,.043,color.dark,3,a);
      }
    }
@@ -2666,9 +2668,10 @@ glimmer(x,z,.14,.40,.51,c.top);shadow(x,z,.53,.53);obj('stone',x,.007,z,2*R,2*R,
 
   // Skip's local +Z points towards the delivering player. Broom coords are inverse-rotated.
  glimmer(x,z+lean,chY,.72,1.04,shirt);
- for(const i of [-1,1])glimmer(x+i*.11,z,.38,.25,.92,dark);
+ for(const i of [-1,1])glimmer(x+i*.11,z,.26,.32,.92,dark);
  if(isSkip)poseTransform={x,z,cos:-1,sin:0};
  shadow(x,z-.08,.94,delivery?2.3:1.29);
+ if(delivery)shadow(x+.11,z-.78,.34,.81);
  shadow(x-.13,z+.29,1.16,delivery?1.7:1.56);let motion=sweepStyle&&active&&!active.removed?clamp(mag(active.vx,active.vz)/2.5,.12,1):.7;let walk=Math.sin(stepPhase+(side>0?PI:0))*motion;
  // Team-specific jersey palette and contrast stripe.
  // Curved jacket silhouette, waist and shoulders. Narrower sleeves and tapered fabric replace blocky joints.
@@ -2680,7 +2683,7 @@ glimmer(x,z,.14,.40,.51,c.top);shadow(x,z,.53,.53);obj('stone',x,.007,z,2*R,2*R,
      limb([x+i*.075*j,chY+.086,z+lean-.06],[x+i*.21*j,chY+.061,z+lean-.053],.033,.036,jerseyTrim,4);
    }
    const hem=(u)=>[x,hipY+u,z+u*lean/(chY-hipY)];
-   limb(hem(.004),hem(.037),.382*j,.25,jerseyTrim,4);
+   limb(hem(.012),hem(.031),.382*j,.25,jerseyTrim,4);
    limb(hem(.04),hem(.05),.383*j,.25,'#dde6ea',4);
  }
  // Realistic head proportions, sculpted face, fitted scalp, individual hair/skin colours.

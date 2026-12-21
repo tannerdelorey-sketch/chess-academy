@@ -1351,9 +1351,6 @@ body>header .header-right button:hover{background:#22415c;border-color:#81d8ec}
 @keyframes speaking{50%{transform:scaleY(1.65) scaleX(.82)}}
 @media(prefers-reduced-motion:reduce){#afterIce *{animation:none!important}}
 @media(max-height:520px) and (orientation:landscape){#afterIce[open]{display:grid;grid-template-columns:40% 60%}#afterIce .filmShot{height:100%;min-height:240px}#afterIce .sceneTop b{font-size:9px;letter-spacing:0}#afterIce .sceneCopy{padding:14px}}
-#careerPanel .careerClimb .tourRoad{display:flex;flex:1 0 100%;gap:4px;flex-wrap:wrap}
-.tourRoad span{flex:1 1 62px;text-align:center;font-size:11px;font-weight:750;color:#b5c6d9;padding:5px;border-top:3px solid #425973;background:#0e2337}
-.tourRoad .done{border-color:#38c7c7;color:#a2ebe5}.tourRoad .now{background:#f5ce76;color:#101c2c;border-color:#ffedb8}
 .careerFilms{margin:7px 0;color:#c7deef;font-size:13px}.careerFilms summary{cursor:pointer;padding:8px 0;font-weight:700}.careerFilms button{display:block;margin:5px 0;text-align:left;width:100%}
 </style></head><body>
 <section id="startupNotice" role="status"><article><h1>ICE <span style="color:#80dff1">LINE</span></h1><p id="startupMessage"><strong>Open in a real browser to play.</strong><br>This game requires JavaScript. If this screen stays visible, your file preview cannot run the game. Open the game in a browser from a normal website, rather than in an attachment preview.</p><p>Career • Quick Match • Championship</p></article></section>
@@ -5231,9 +5228,6 @@ const rinkStory = (() => {
     el.innerHTML='<div><strong>'+esc(careerStage())+' · '+season.filter(g=>g.win).length+'W '+season.filter(g=>!g.win).length+'L</strong> '+esc(detail)+
       (last?'<div>Rematch · '+esc(rivalName(last))+' · Last meeting '+esc(resultOf(last))+'</div>':'')+
       (career.pressGoal?'<div>Promise · '+esc(pledges[career.pressGoal.id][0])+'</div>':latest?.followUp?'<div>'+esc(latest.followUp)+'</div>':'')+'</div>';
-    const road=['School','Year 1','Year 2','Year 3','Provincials',career.event,'Gold'];
-    const level=career.complete&&career.gold?6:career.stage==='high'?0:career.stage==='college'?career.year:career.stage==='qualifier'?4:5;
-    el.insertAdjacentHTML('afterbegin','<div class="tourRoad">'+road.map((name,i)=>'<span class="'+(i<level?'done':i===level?'now':'later')+'">'+(i<level?'✓ ':'')+esc(name)+'</span>').join('')+'</div>');
     const recent=hist.filter(g=>g.chapter).at(-1);
     if(recent){const btn=document.createElement('button');btn.textContent='▶ Last scene';btn.onclick=()=>playChapter(structuredClone(recent.chapter));el.append(btn)}
     $('hub-story').append(el);

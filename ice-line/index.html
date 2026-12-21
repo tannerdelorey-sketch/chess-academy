@@ -1321,6 +1321,40 @@ body>header .header-right button:hover{background:#22415c;border-color:#81d8ec}
 @media(max-width:360px){.mobileTuner label span{font-size:10px}.mobileTuner .fineRow{grid-template-columns:27px minmax(0,1fr) 27px;gap:3px}}
 
 
+</style><style>#afterIce{background:#091729;color:#f5faff;border:1px solid #405571;padding:0;width:min(850px,96vw);max-width:96vw;max-height:95dvh;border-radius:15px;box-shadow:0 22px 80px #000b;overflow:auto;touch-action:pan-y}
+#afterIce::backdrop{background:#020813e8}
+#afterIce button,.careerClimb button,#previewScene{font:700 14px system-ui;padding:11px 16px;border-radius:7px;background:#19334e;color:#ecfbff;border:1px solid #4f7495;cursor:pointer;min-height:44px}
+#afterIce button:hover,#afterIce button:focus-visible,.careerClimb button:hover{background:#285074;outline:2px solid #92e8ff}
+#afterIce .sceneBtns button:first-child{background:#acf2f2;color:#082138}
+#afterIce .filmShot{height:clamp(185px,43dvh,376px);position:relative;overflow:hidden;background:#102034;border-bottom:3px solid #ebbd67}
+#afterIce .sceneSet{position:absolute;width:100%;height:100%;inset:0;animation:camPush 8s ease-out forwards}
+#afterIce .sceneActor{position:absolute;bottom:-4%;height:91%;width:100%;animation:actorIn .45s ease-out;filter:drop-shadow(7px 7px 0 #06132a44)}
+#afterIce .sceneActor .staff-art{display:block;height:100%;width:auto;margin:auto;animation:breathing 3s ease-in-out infinite alternate;transform-origin:center bottom}
+#afterIce .blink,#afterIce .talking{transform-box:fill-box;transform-origin:center;animation:eyelids 4.1s linear infinite}
+#afterIce .talking{animation:speaking .31s ease-in-out 9}
+#afterIce .sceneTop{position:absolute;inset:12px 14px auto;display:flex;align-items:center;justify-content:space-between}
+#afterIce .sceneTop b{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;padding:9px;background:#031123eb;border-left:3px solid #fa596f}
+#afterIce .sceneMic{position:absolute;bottom:-25px;left:calc(50% - 45px);background:#124873;transform:rotate(15deg);font:900 italic 14px system-ui;padding:8px 10px 32px;box-shadow:0 -22px 0 -5px #19222d;border-radius:6px}
+#afterIce .sceneCopy{padding:clamp(16px,3vw,32px);background:linear-gradient(110deg,#10263e,#071425)}
+#afterIce small,.careerClimb strong{font-weight:800;letter-spacing:1px;color:#f3c675;text-transform:uppercase;font-size:11px}
+#afterIce h2{font-size:clamp(19px,3vw,28px);line-height:1.25;margin:9px 0 5px;overflow-wrap:anywhere}
+#afterIce h2 span{font-size:13px;color:#8ddae6;margin-left:6px}
+#afterIce p{font-size:clamp(16px,2vw,20px);line-height:1.45;margin:8px 0 18px;color:#e7f0f9;overflow-wrap:anywhere}
+#afterIce .sceneBtns,.careerClimb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#careerPanel .careerClimb{margin:9px 0;border-left:3px solid #48c9d9;padding:10px 13px;background:#142e48;font-size:13px;line-height:1.55;color:#e3edf6;justify-content:space-between}
+.careerClimb>div{flex:1 1 245px}.careerClimb strong{display:block}
+#previewScene{width:100%;margin:9px 0}
+@keyframes camPush{from{transform:scale(1.01)}to{transform:scale(1.13) translateX(-1%)}}
+@keyframes actorIn{from{transform:translateY(6%) scale(.94);opacity:.4}}
+@keyframes breathing{to{transform:scale(1.025) rotate(-1.2deg)}}
+@keyframes eyelids{0%,38%,42%,100%{transform:scaleY(1)}40%{transform:scaleY(.04)}}
+@keyframes speaking{50%{transform:scaleY(1.65) scaleX(.82)}}
+@media(prefers-reduced-motion:reduce){#afterIce *{animation:none!important}}
+@media(max-height:520px) and (orientation:landscape){#afterIce[open]{display:grid;grid-template-columns:40% 60%}#afterIce .filmShot{height:100%;min-height:240px}#afterIce .sceneTop b{font-size:9px;letter-spacing:0}#afterIce .sceneCopy{padding:14px}}
+#careerPanel .careerClimb .tourRoad{display:flex;flex:1 0 100%;gap:4px;flex-wrap:wrap}
+.tourRoad span{flex:1 1 62px;text-align:center;font-size:11px;font-weight:750;color:#b5c6d9;padding:5px;border-top:3px solid #425973;background:#0e2337}
+.tourRoad .done{border-color:#38c7c7;color:#a2ebe5}.tourRoad .now{background:#f5ce76;color:#101c2c;border-color:#ffedb8}
+.careerFilms{margin:7px 0;color:#c7deef;font-size:13px}.careerFilms summary{cursor:pointer;padding:8px 0;font-weight:700}.careerFilms button{display:block;margin:5px 0;text-align:left;width:100%}
 </style></head><body>
 <section id="startupNotice" role="status"><article><h1>ICE <span style="color:#80dff1">LINE</span></h1><p id="startupMessage"><strong>Open in a real browser to play.</strong><br>This game requires JavaScript. If this screen stays visible, your file preview cannot run the game. Open the game in a browser from a normal website, rather than in an attachment preview.</p><p>Career • Quick Match • Championship</p></article></section>
 <script>window.addEventListener('error',function(e){var box=document.getElementById('startupNotice');if(box&&!box.hidden){document.getElementById('startupMessage').textContent='The game could not start in this viewer. Use a full browser with JavaScript enabled.';}});</script>
@@ -1460,7 +1494,13 @@ if(settled||(phase==='moving'&&active?.delivery===1&&(!live||z>B-4.7||camSmooth?
 
 let stones=[],active=null,phase='ready',team='R',first='R',shot=0,end=1,scores={R:0,Y:0},curl=1,sweep=false,sweepPower=0,sweepTaps=0,stamina=100,clock=0,settle=0,aiDelay=0,aim=-4.4,power=45,guide=[],sound=false, audio=null, lastHit=0, bannerTimer=0, last=performance.now(), frame=0;
 const colors={R:{top:'#ed4d5d',dark:'#a92540',light:'#ff8a94',shirt:'#c82d45'},Y:{top:'#f5c545',dark:'#b18020',light:'#ffe28a',shirt:'#d7a224'}};
-function resize(){const rect=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,mobileMode.matches?1.5:2);W=rect.width;H=rect.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resize).observe(canvas)}else{window.addEventListener('resize',resize)}resize();
+let crisp=true;
+try{crisp=localStorage.getItem('ice-line-resolution')!=='adaptive'}catch{}
+function resolution(){
+ const native=window.devicePixelRatio||1;
+ return crisp?Math.min(Math.max(1.25,native),mobileMode.matches?2:2.5,Math.max(1,Math.sqrt(5000000/Math.max(1,W*H)))):Math.min(native,mobileMode.matches?1.5:2);
+}
+function resize(){const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;dpr=resolution();canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resize).observe(canvas)}else{window.addEventListener('resize',resize)}resize();
 function project(p){const v=sub(p,cam),z=dot(v,viewF);if(z<.12)return null;return [W/2+dot(v,viewR)*focal/z,H/2-dot(v,viewU)*focal/z,z]}
 function polygon(points,fill,stroke,width=1){let clipped=[];for(let i=0;i<points.length;i++){let a=points[i],b=points[(i+1)%points.length],da=dot(sub(a,cam),viewF),db=dot(sub(b,cam),viewF);if(da>=.16)clipped.push(a);if((da>=.16)!==(db>=.16)){let t=(.16-da)/(db-da);clipped.push(a.map((v,j)=>lerp(v,b[j],t)))}}if(clipped.length<3)return;let p=clipped.map(project);if(p.some(x=>!x))return;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
 function line3(points,color,width=1,dash=[]){const p=points.map(project);if(p.some(x=>!x))return;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(v=>ctx.lineTo(v[0],v[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();ctx.setLineDash([])}
@@ -1912,7 +1952,7 @@ function glazeIce(){
    for(let i=0;i<im.data.length;i+=4){
      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
      im.data[i]=im.data[i+1]=im.data[i+2]=seed&256?255:26;
-     im.data[i+3]=seed>>>29;
+     im.data[i+3]=seed>>>30;
    }
    g.putImageData(im,0,0);pebblePattern=ctx.createPattern(tex,'repeat');
  }
@@ -1998,7 +2038,17 @@ function freeGuard(s){return !s.removed&&s.z+R<B&&mag(s.x,s.z-B)>1.83+R&&(s.z-R>
 function guardViolation(before,after,delivering,number,mode){if(mode==='open'||number>5)return null;let protectedStones=before.map((s,i)=>({s,i})).filter(({s})=>s.team!==delivering&&freeGuard(s));if(protectedStones.some(({i})=>after[i].removed))return 'five-rock';if(mode==='championship'&&protectedStones.some(({s,i})=>Math.abs(s.x)<=R&&(Math.abs(after[i].x)>R||!freeGuard(after[i]))))return 'no-tick';return null}
 function endShot(){finishRecording();const violation=guardViolation(prior,stones,team,shot,guardRules);let wait=1.0;if(replay){replay.taps=sweepTaps;replay.violation=violation;}if(violation){for(let i=0;i<prior.length;i++)Object.assign(stones[i],prior[i]);active.removed=true;active.vx=active.vz=0;let title=violation==='five-rock'?'Five-rock rule — protected guard restored':'No-tick rule — centre guard restored';let reason=violation==='five-rock'?`Delivery ${shot}/5: opponents’ guards cannot be removed until delivery 6. The thrown stone is removed.`:`Delivery ${shot}/5: a centre-line guard was moved off the line or out of the guard zone. The thrown stone is removed.`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+title+'. '+reason;setBanner(title,reason);wait=3.5}else{if(active&&!active.removed&&active.z-R<HOG&&!active.contacted){if(replay)replay.violation='hog';active.removed=true;active.vx=active.vz=0;setBanner('Hog line violation','Stone did not fully cross the far hog line.')}else{let removed=prior.filter((s,i)=>!s.removed&&s.team!==team&&stones[i].removed).length;if(removed){reactFans(removed>1?.95:.54);let msg=removed===1?'Takeout — 1 opponent stone removed':`Takeout — ${removed} opponent stones removed`;lastRuling=(team==='R'?'Your shot: ':'CPU shot: ')+msg+'. Removed stones stay out.';setBanner(msg,'Legal takeout. Removed stones stay out.');wait=1.6}else if(active?.removed){setBanner('Stone out of play','It crossed the side or back boundary.')}else{let s=standing();if(s.team===team&&mag(active.x,active.z-B)<.31)reactFans(.60);setBanner(s.team?`${s.team==='R'?'Red':'Yellow'} lying ${s.n}`:'Stone at rest','Next delivery coming up.')}}}phase='settled';aiDelay=wait;clearSweep();refresh();if(replay){replay.ruling=lastRuling||$('banner').innerText.replace(/\n+/g,' · ');replay.final=stones.map(replayStone);lastShotSummary=replay.ruling;}}
 let aiConceded=false;function shouldConcede(lead,completed,total){let left=total-completed;return left>0&&lead>0&&(lead>8*left||(completed>=Math.ceil(total/2)&&lead>=3*left+2))}
-function endRound(){let r=standing();if(r.team)scores[r.team]+=r.n;endHistory.push({end,hammer:first==='R'?'Y':'R',R:r.team==='R'?r.n:0,Y:r.team==='Y'?r.n:0});let tied=scores.R===scores.Y,isLast=end>=ENDS&&!tied;aiConceded=shouldConcede(scores.R-scores.Y,end,ENDS);isLast=isLast||aiConceded; if(end>=ENDS&&tied)extraEnd=true;phase=isLast?'gameover':'end';let title=isLast?(scores.R>scores.Y?'You win!':'Computer wins'):(extraEnd&&tied?'Extra end required':`End ${end} complete`);let details=r.team?`${r.team==='R'?'Red (you)':'Yellow (CPU)'} scored ${r.n} point${r.n===1?'':'s'}.`:'Blank end — no points scored.';$('modalTitle').textContent=title;$('modalText').textContent=`${details}  Score: ${scores.R} – ${scores.Y}. ${isLast?'Play again to start a new match.':'The scoring team delivers first in the next end.'}`;if(isLast&&careerActive&&!tournament)recordCareer();if(isLast&&tournament){recordTournamentMatch();if(careerActive){matchRecorded=false;recordCareer();matchRecorded=true;}title=scores.R>scores.Y?'Match won':'Match lost';$('modalTitle').textContent=title;$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. View your tournament standings and next matchup.`;}if(isLast&&careerActive){$('modalTitle').textContent=scores.R>scores.Y?'Career match won':'Career match lost';$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. `;}if(aiConceded){$('modalTitle').textContent='Opponent concedes';$('modalText').textContent=`${teamShort('Y')} concedes after end ${end}. Final score: ${scores.R} – ${scores.Y}. ${ENDS-end} end(s) remaining. Your win is recorded.`;} $('modalBtn').textContent=isLast?(careerActive?'CAREER HUB':tournament?'EVENT CENTRE':'PLAY AGAIN'):'NEXT END';rinkStory.resultCue();endSummary(r,isLast);$('modal').classList.add('show');if(r.team)first=r.team;refresh();if(isLast||r.n>=2)reactFans(isLast?1:.66);playTone(isLast?520:360,.25,.07)}
+function endRound(){let r=standing();if(r.team)scores[r.team]+=r.n;endHistory.push({end,hammer:first==='R'?'Y':'R',R:r.team==='R'?r.n:0,Y:r.team==='Y'?r.n:0});let tied=scores.R===scores.Y,isLast=end>=ENDS&&!tied;aiConceded=shouldConcede(scores.R-scores.Y,end,ENDS);isLast=isLast||aiConceded; if(end>=ENDS&&tied)extraEnd=true;phase=isLast?'gameover':'end';let title=isLast?(scores.R>scores.Y?'You win!':'Computer wins'):(extraEnd&&tied?'Extra end required':`End ${end} complete`);let details=r.team?`${r.team==='R'?'Red (you)':'Yellow (CPU)'} scored ${r.n} point${r.n===1?'':'s'}.`:'Blank end — no points scored.';$('modalTitle').textContent=title;$('modalText').textContent=`${details}  Score: ${scores.R} – ${scores.Y}. ${isLast?'Play again to start a new match.':'The scoring team delivers first in the next end.'}`;if(isLast&&careerActive&&!tournament)recordCareer();if(isLast&&tournament){recordTournamentMatch();if(careerActive){matchRecorded=false;recordCareer();matchRecorded=true;}title=scores.R>scores.Y?'Match won':'Match lost';$('modalTitle').textContent=title;$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. View your tournament standings and next matchup.`;}if(isLast&&careerActive){$('modalTitle').textContent=scores.R>scores.Y?'Career match won':'Career match lost';$('modalText').textContent=`Final: ${teamShort('R')} ${scores.R} – ${scores.Y} ${teamShort('Y')}. `;}if(aiConceded){$('modalTitle').textContent='Opponent concedes';$('modalText').textContent=`${teamShort('Y')} concedes after end ${end}. Final score: ${scores.R} – ${scores.Y}. ${ENDS-end} end(s) remaining. Your win is recorded.`;} $('modalBtn').textContent=isLast?(careerActive?'CAREER HUB':tournament?'EVENT CENTRE':'PLAY AGAIN'):'NEXT END';rinkStory.resultCue();endSummary(r,isLast);$('modal').classList.add('show');
+ if(isLast&&careerActive){
+   const result=career.history.at(-1);
+   if(result?.followUp)$('modalText').textContent+=' '+result.followUp;
+   if(result?.chapter){
+     const replay=document.createElement('button');replay.textContent='▶ Replay postgame';replay.onclick=()=>rinkStory.playChapter(structuredClone(result.chapter));
+     $('endRecap').append(replay);
+     queueMicrotask(()=>rinkStory.playChapter(result.chapter,true));
+   }
+ }
+ if(r.team)first=r.team;refresh();if(isLast||r.n>=2)reactFans(isLast?1:.66);playTone(isLast?520:360,.25,.07)}
 function startEnd(){resetBooth();tracked=null;trackPath=[];if(end>ENDS){thinking={R:270,Y:270}}lastRuling='';stones=[];active=null;shot=0;team=first;phase=team==='R'?'ready':'aiwait';aiDelay=.9;stamina=100;clearSweep();cam=[0,3.4,-1.6];look=[0,.1,24];setBanner(team==='R'?'Your throw':'Computer is preparing',team==='R'?'Set your line and weight, then deliver.':'Yellow has first stone this end.');$('modal').classList.remove('show');refresh();readyDetail();playOpening()}
 function reset(){beginFixture();syncVenue();aiConceded=false;replay=null;recording=null;lastShotSummary='';$('replayBtn').disabled=true;paused=false;syncPause();end=1;scores={R:0,Y:0};endHistory=[];extraEnd=false;matchRecorded=false;thinking={R:228*ENDS,Y:228*ENDS};shotStats=null;$('shotReadout').textContent='';let lsd=lastStoneDraw();first=lsd.first;lsdInfo=lsd.text;curl=1;let p=planTo(0,B,curl);aim=Math.round(p.a*10)/10;power=p.p;recalc();startEnd();initBackgrounds()}
 function nextTurn(){tracked=null;trackPath=[];if(shot>=2*N){endRound();return}team=team==='R'?'Y':'R';active=null;if(team==='R'){phase='ready';setBanner('Your throw','Set line, weight and curl. Press Space to deliver.')}else{phase='aiwait';aiDelay=.75;setBanner('Computer is preparing','Yellow team is selecting a shot.')}refresh();readyDetail();playOpening()}
@@ -2016,7 +2066,7 @@ function refresh(){setRail();$('scoreR').textContent=scores.R;$('scoreY').textCo
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let frameScale=1,frameMean=17,overBudget=0,underBudget=0,hudAt=0,brushPhase=0,stepPhase=0,brushMix=0;
 function paceRenderer(dt){
-  if(!gpu||gpu.software||paused||phase==='gameover'||phase==='end')return;
+  if(crisp||!gpu||gpu.software||paused||phase==='gameover'||phase==='end')return;
   frameMean+=.08*(Math.min(80,dt*1000)-frameMean);
   overBudget=frameMean>27?overBudget+1:0;
   underBudget=frameMean<18.5?underBudget+1:0;
@@ -2113,7 +2163,7 @@ function updateBackgrounds(dt){for(const b of backgrounds){if(!b.active){b.delay
 function addBackgroundDrawables(b,arr){function add(x,z,draw){let p=project([x,.5,z]);if(p&&p[0]>-180&&p[0]<W+180&&p[1]>-200&&p[1]<H+200)arr.push({depth:dot(sub([x,.7,z],cam),viewF),draw})}for(let s of b.stones){if(s.removed)continue;let q={...s,x:s.x+b.x};add(q.x,q.z,()=>stoneMesh(q))}let a=b.active;if(a&&!a.removed){let shirt=provinceColors[b.teams[a.team==='R'?0:1][0]];for(let i of [-1,1]){let x=b.x+a.x+i*.53,z=a.z+.5+i*.12;add(x,z,()=>person(x,z,a.team,'sweep',clock+i,Math.sin(clock*.8+i)>.0,shirt,-i,b.teams[a.team==='R'?0:1][3].split('|')[i===-1?1:2]||''))}}for(let i of [-1,1]){let x=b.x+i*1.5,z=B+1.1+i*.25,t=i===-1?'R':'Y';add(x,z,()=>person(x,z,t,'ready',clock,false,provinceColors[b.teams[i===-1?0:1][0]]))}}
 function tick(now){let dt=clamp((now-last)/1000,.001,toolMode?.05:.12);last=now;frame++;
 // Keep menus responsive; mobile menu navigation must not compete with arena rendering.
-if(document.hidden||$('mainMenu').classList.contains('show')||careerPanelOpen||$('setup').classList.contains('show')||(mobileMode.matches&&(setupOpen||eventPanelOpen))){requestAnimationFrame(tick);return}
+if(document.hidden||$('afterIce')||$('mainMenu').classList.contains('show')||careerPanelOpen||$('setup').classList.contains('show')||(mobileMode.matches&&(setupOpen||eventPanelOpen))){requestAnimationFrame(tick);return}
 if(toolMode==='replay'){updateReplay(dt);requestAnimationFrame(tick);return}if(toolMode==='plan'){requestAnimationFrame(tick);return}
 if(!paused){if(!setupOpen&&!eventPanelOpen){update(dt);if(phase==='moving'&&active){tracked=trackSubject()}}else if(!eventPanelOpen)updateBackgrounds(dt)}
 // Defer graphics initialization until a match actually opens; throttle costly software rendering.
@@ -2800,18 +2850,19 @@ glimmer(x,z,.14,.40,.51,c.top);shadow(x,z,.53,.53);obj('stone',x,.007,z,2*R,2*R,
  let labels=[];
  let cpuLayer=document.createElement('canvas'), cpuCtx=cpuLayer.getContext('2d',{alpha:true}),cpuImage=null,cpuDepth=null,cpuW=0,cpuH=0;
  function softwareDraw(batch){
- let sw=Math.max(1,Math.round(W)),sh=Math.max(1,Math.round(H));if(cpuW!==sw||cpuH!==sh){cpuW=sw;cpuH=sh;cpuLayer.width=sw;cpuLayer.height=sh;cpuImage=cpuCtx.createImageData(sw,sh);cpuDepth=new Float32Array(sw*sh)}let pix=cpuImage.data;pix.fill(0);cpuDepth.fill(Infinity);
+ const density=crisp?dpr:1;
+ let sw=crisp?canvas.width:Math.max(1,Math.round(W)),sh=crisp?canvas.height:Math.max(1,Math.round(H));if(cpuW!==sw||cpuH!==sh){cpuW=sw;cpuH=sh;cpuLayer.width=sw;cpuLayer.height=sh;cpuImage=cpuCtx.createImageData(sw,sh);cpuDepth=new Float32Array(sw*sh)}let pix=cpuImage.data;pix.fill(0);cpuDepth.fill(Infinity);
  const light=unit([-.55,.91,-.38]),fill=unit([.6,.50,.65]);let near=.11;
  function raster(a,b,c,grain){let x0=a[0],y0=a[1],x1=b[0],y1=b[1],x2=c[0],y2=c[1],area=(x1-x0)*(y2-y0)-(y1-y0)*(x2-x0);if(Math.abs(area)<.008)return;let minX=Math.max(0,Math.floor(Math.min(x0,x1,x2))),maxX=Math.min(sw-1,Math.ceil(Math.max(x0,x1,x2))),minY=Math.max(0,Math.floor(Math.min(y0,y1,y2))),maxY=Math.min(sh-1,Math.ceil(Math.max(y0,y1,y2)));if(maxX<minX||maxY<minY)return;
  let ustep=(y1-y2)/area,vstep=(y2-y0)/area,uy=(x2-x1)/area,vy=(x0-x2)/area,u0=((x1-(minX+.5))*(y2-(minY+.5))-(y1-(minY+.5))*(x2-(minX+.5)))/area,v0=((x2-(minX+.5))*(y0-(minY+.5))-(y2-(minY+.5))*(x0-(minX+.5)))/area;
  let dz1=a[2]-c[2],dz2=b[2]-c[2],dr1=a[3]-c[3],dr2=b[3]-c[3],dg1=a[4]-c[4],dg2=b[4]-c[4],db1=a[5]-c[5],db2=b[5]-c[5];for(let y=minY;y<=maxY;y++){let u=u0+(y-minY)*uy,v=v0+(y-minY)*vy,idx=y*sw+minX;for(let x=minX;x<=maxX;x++,idx++,u+=ustep,v+=vstep){if(u<-.001||v<-.001||u+v>1.001)continue;let z=c[2]+u*dz1+v*dz2;if(z>=cpuDepth[idx])continue;cpuDepth[idx]=z;let k=idx*4,texture=grain?((Math.imul(x+731,73856093)^Math.imul(y+331,19349663))&63)/63*grain-grain*.5:0;pix[k]=c[3]+u*dr1+v*dr2+texture;pix[k+1]=c[4]+u*dg1+v*dg2+texture;pix[k+2]=c[5]+u*db1+v*db2+texture;pix[k+3]=255}}}
  for(let [name,arr] of Object.entries(batch)){let data=meshes[name]?.data,indices=meshes[name]?.indices;if(!data)continue;for(let k=0;k<arr.length;k+=16){let p=[arr[k+9],arr[k+10],arr[k+11]],center=project(p);if(!center)continue;let axes=[[arr[k],arr[k+1],arr[k+2]],[arr[k+3],arr[k+4],arr[k+5]],[arr[k+6],arr[k+7],arr[k+8]]],size=Math.max(...axes.map(a=>Math.hypot(...a)))*focal/center[2];if(size<.6||center[0]<-size||center[0]>W+size||center[1]<-size||center[1]>H+size)continue;let col=arr.slice(k+12,k+15),m=arr[k+15],inv=axes.map(a=>1/Math.max(dot(a,a),.00000001)),V=unit(sub(cam,p)),half=unit(light.map((x,i)=>x+V[i]));
- let vertices=[];function vertex(index){if(vertices[index]!==undefined)return vertices[index];let i=index*6,a=data[i],b=data[i+1],c=data[i+2],n0=data[i+3],n1=data[i+4],n2=data[i+5];let w=[0,1,2].map(j=>p[j]+axes[0][j]*a+axes[1][j]*b+axes[2][j]*c),q=project(w);if(!q){vertices[index]=null;return null}let n=unit([0,1,2].map(j=>axes[0][j]*n0*inv[0]+axes[1][j]*n1*inv[1]+axes[2][j]*n2*inv[2])),d=.38+.55*Math.max(0,dot(n,light))+.22*Math.max(0,dot(n,fill)),hi=Math.pow(Math.max(0,dot(n,half)),m===3?38:m===2?24:10)*(m===3?.38:m===2?.28:.04),out=[q[0],q[1],q[2],...col.map(v=>clamp((v*d+hi)*255,0,255))];vertices[index]=out;return out}
- if(size<5){let xx=Math.round(center[0]),yy=Math.round(center[1]);for(let y=Math.max(0,yy-Math.ceil(size*.3));y<=Math.min(sh-1,yy+Math.ceil(size*.3));y++)for(let x=Math.max(0,xx-Math.ceil(size*.3));x<=Math.min(sw-1,xx+Math.ceil(size*.3));x++){let idx=y*sw+x;if(center[2]<cpuDepth[idx]){cpuDepth[idx]=center[2];pix[idx*4]=col[0]*225;pix[idx*4+1]=col[1]*225;pix[idx*4+2]=col[2]*225;pix[idx*4+3]=255}}continue}
- for(let i=0;i<indices.length;i+=3){let a=vertex(indices[i]),b=vertex(indices[i+1]),c=vertex(indices[i+2]);if(a&&b&&c)raster(a,b,c,m===2?49:m===4?8:0)}
- }}cpuCtx.putImageData(cpuImage,0,0);ctx.drawImage(cpuLayer,0,0,W,H);
+ let vertices=[];function vertex(index){if(vertices[index]!==undefined)return vertices[index];let i=index*6,a=data[i],b=data[i+1],c=data[i+2],n0=data[i+3],n1=data[i+4],n2=data[i+5];let w=[0,1,2].map(j=>p[j]+axes[0][j]*a+axes[1][j]*b+axes[2][j]*c),q=project(w);if(!q){vertices[index]=null;return null}let n=unit([0,1,2].map(j=>axes[0][j]*n0*inv[0]+axes[1][j]*n1*inv[1]+axes[2][j]*n2*inv[2])),d=.38+.55*Math.max(0,dot(n,light))+.22*Math.max(0,dot(n,fill)),hi=Math.pow(Math.max(0,dot(n,half)),m===3?38:m===2?24:10)*(m===3?.38:m===2?.28:.04),out=[q[0]*density,q[1]*density,q[2],...col.map(v=>clamp((v*d+hi)*255,0,255))];vertices[index]=out;return out}
+ if(size*density<5){size*=density;let xx=Math.round(center[0]*density),yy=Math.round(center[1]*density);for(let y=Math.max(0,yy-Math.ceil(size*.3));y<=Math.min(sh-1,yy+Math.ceil(size*.3));y++)for(let x=Math.max(0,xx-Math.ceil(size*.3));x<=Math.min(sw-1,xx+Math.ceil(size*.3));x++){let idx=y*sw+x;if(center[2]<cpuDepth[idx]){cpuDepth[idx]=center[2];pix[idx*4]=col[0]*225;pix[idx*4+1]=col[1]*225;pix[idx*4+2]=col[2]*225;pix[idx*4+3]=255}}continue}
+ for(let i=0;i<indices.length;i+=3){let a=vertex(indices[i]),b=vertex(indices[i+1]),c=vertex(indices[i+2]);if(a&&b&&c)raster(a,b,c,m===2?25:m===4?4:0)}
+ }}cpuCtx.putImageData(cpuImage,0,0);if(crisp){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cpuLayer,0,0);ctx.restore()}else ctx.drawImage(cpuLayer,0,0,W,H);
  }
- function render(){if(software){iceSheet()}else{if(builtVenue!==rinkCacheKey()){builtVenue=rinkCacheKey();buildArena();}let dpr3=Math.min(window.devicePixelRatio||1,mobileMode.matches?1.5:1.75)*frameScale,w=Math.round(W*dpr3),h=Math.round(H*dpr3);if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}gl.viewport(0,0,w,h);gl.clearColor(.035,.082,.137,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);gl.useProgram(prog);gl.uniform3fv(uniforms.eye,cam);gl.uniform3fv(uniforms.right,viewR);gl.uniform3fv(uniforms.up,viewU);gl.uniform3fv(uniforms.forward,viewF);gl.uniform2f(uniforms.zoom,2*focal/W,2*focal/H);
+ function render(){if(software){iceSheet()}else{if(builtVenue!==rinkCacheKey()){builtVenue=rinkCacheKey();buildArena();}let dpr3=crisp?dpr:Math.min(window.devicePixelRatio||1,mobileMode.matches?1.5:1.75)*frameScale,w=Math.round(W*dpr3),h=Math.round(H*dpr3);if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}gl.viewport(0,0,w,h);gl.clearColor(.035,.082,.137,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);gl.useProgram(prog);gl.uniform3fv(uniforms.eye,cam);gl.uniform3fv(uniforms.right,viewR);gl.uniform3fv(uniforms.up,viewU);gl.uniform3fv(uniforms.forward,viewF);gl.uniform2f(uniforms.zoom,2*focal/W,2*focal/H);
  gl.uniform2f(uniforms.crowdMotion,reduceMotion.matches?0:clock,crowdLift());
  gl.uniform1i(uniforms.scorePanel,0);streamScore();applyStencils();
  }labels=[];batch=dynamicBatch={};shadowBatch={};
@@ -2885,7 +2936,7 @@ let sk=skipPose();body(sk.x,sk.z,team,'skip',false,null,sk.dir,sk.name,sk.broom)
       const px=clamp(focal*l.size/v[2],5.3,14),wide=clamp(.36*focal/v[2],30,104);
       ctx.save();ctx.font='900 '+px+'px Arial';ctx.textAlign='center';
       const w=Math.min(wide,ctx.measureText(l.text).width)+5;
-      ctx.shadowColor='#001429';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+      ctx.shadowColor='#001429';ctx.shadowBlur=0;ctx.shadowOffsetY=1;
       ctx.fillStyle=l.color;ctx.fillText(l.text,v[0],v[1],wide);ctx.restore();
     }
    }}
@@ -3710,6 +3761,7 @@ const rinkStory = (() => {
     if(scene) copy+=' '+scenes[scene].question;
     // The coach gets the first word on return. New scout mail stays unread until opened.
     afterResult(r,stat);
+    buildChapter(r);
     scoutMail(r,stat);
     note(headline,copy,{event,result:resultOf(r),follow,scene,goals:career.window?null:
       scene?Object.keys(scenes[scene]).filter(key=>goals[key]):options(stat)});
@@ -4946,7 +4998,7 @@ const rinkStory = (() => {
        ${sections.map(id=>`<section id="hub-${id}" aria-label="${titles[panels.indexOf(id)]}" hidden></section>`).join('')}`;
     body.replaceChildren(profile,hub,controls);
     styleJourney(profile,action,high,games);
-    $('hub-story').append(action);
+    $('hub-story').append(action);progressStrip();
     $('hub-story').insertAdjacentHTML('beforeend','<div id="storyTicker"></div>');
     const inbox=document.createElement('div');inbox.id='teamInbox';$('hub-story').append(inbox);
     const season=$('hub-season');
@@ -4979,6 +5031,224 @@ const rinkStory = (() => {
     showView(view);
   }
 
+  // Store a small script with the match so a replay never changes career state.
+  const pledges=[
+    ['Score two in an end','second',r=>r.ends.some(e=>e.R>=2)],
+    ['Hold them to singles','vice',r=>r.ends.every(e=>e.Y<=1)],
+    ['Win the opening end','lead',r=>r.ends[0]?.R>0],
+    ['Score in the last end','vice',r=>r.ends.at(-1)?.R>0],
+    ['Earn 75% on a skip shot','lead',r=>r.grades.some(g=>g.personal&&g.grade>=75)],
+    ['Keep a clean sheet','second',r=>r.pa===0]
+  ];
+  function buildChapter(r){
+    const games=career.history, n=games.length, prev=games.slice(0,-1);
+    const old=prev.filter(g=>rivalKey(g)===rivalKey(r)), prior=old.at(-1);
+    const same=prev.filter(g=>g.stage===r.stage&&g.year===r.year);
+    const debut=!same.length, pro=r.stage==='national', schoolGame=r.stage==='high';
+    const veteran=formerSchool(r), rivalry=r.phase==='rival'||veteran||!!prior;
+    const big=stakes(r)||r.extra||r.turnaround>=2||career.window||r.stage==='qualifier'||r.phase==='knockout'||(pro&&tight(r));
+    const firstWin=r.win&&!same.some(g=>g.win);
+    const recordCrowd=r.attendance>Math.max(0,...prev.map(g=>g.attendance||0));
+    const promise=career.pressGoal;
+    if(promise&&promise.game<n){
+      const [label,role,test]=pledges[promise.id];
+      const success=test(r);
+      r.followUp=(success?'Kept your word':'Fell short')+' · '+label+' · '+shift(role,success?5:-1,label);
+      if(success)career.keptCalls=(career.keptCalls||0)+1;
+      delete career.pressGoal;
+    }
+    
+    const recent=prev.at(-1)?.chapter;
+    const milestone=schoolGame&&['district','schoolProv'].includes(r.phase)&&!prev.some(g=>g.phase===r.phase)||
+      r.stage==='college'&&r.phase==='collegeNational'&&!same.some(g=>g.phase===r.phase);
+    const nextClub=career.window==='recruit';
+    const senior=r.stage==='college'&&r.year===3;
+    const bigShot=r.grades.filter(g=>g.personal).sort((a,b)=>b.grade-a.grade)[0];
+    if(!(milestone||debut||firstWin||big||r.phase==='rival'||veteran||(!recent&&(tight(r)||rivalry||recordCrowd))))return;
+    const opp=rivalName(r),last=r.ends.at(-1), club=teamState().club;
+    const team=stageTeam(),kit={coat:provinceColors[team[0]],accent:teamAccent(team)};
+    const voice=Object.values(circle())[(n+career.year)%3];
+    const us={face:voice.face,name:voice.name,job:positions[voice.role],...kit};
+    const them={...captain(r),name:opp,job:'Opposing skip'};
+    const media={face:2,name:'Maya Chen',job:'The Draw · Rinkside'};
+    const you={face:career.event==='Scotties'?6:7,name:career.name,job:'Skip',...kit};
+    const score=r.pf+'–'+r.pa;
+    const title=career.gold&&career.complete?'National champions':career.window==='national'?'National berth secured':career.window==='recruit'?'Recruiting opens':career.window==='transfer'?'Decision day':career.window==='qualify'?'Three seasons in':career.window==='retry'?'Another run':career.complete?'The final handshake':r.extra?'Extra end':r.turnaround>=2?(r.win?'Comeback win':'The lead slips away'):r.phase==='rival'?'Rivalry Cup':milestone?r.event:debut?careerStage()+' debut':firstWin?'First win this season':prior?'The rematch':recordCrowd?'Biggest crowd yet':r.event||'Final draw';
+    const ending=last?.R?'We put up '+last.R+' in the last end.':last?.Y?'They took '+last.Y+' in the last end.':'We blanked the last end.';
+    let beats=[];
+    function scene(place,actor,line,answers){
+      beats.push({place,actor,line,answers});
+    }
+    const home=career.schoolName||'our old school';
+    const arc=career.window;
+    const call=prev.filter(g=>g.chapter?.quote).at(-1)?.chapter;
+    const goal=r.followUp?.split(' · ')[0];
+    const memory=goal?(goal==='Kept your word'?'You promised us “':'Remember that promise? “')+r.followUp.split(' · ')[1]+'.” '+(goal==='Kept your word'?'You delivered.':'Let’s keep working on it. '):'';
+    const challenge=prior?.chapter?.beats.find(b=>b.place==='Tunnel')?.chosen;
+    if(rivalry||r.extra){
+      let line=veteran?'I almost passed you our broom out of habit. How does it feel playing against your old team?':
+        challenge===1?'You asked for the rematch. '+(r.win?'Now I’m the one who wants another shot.':'Was that the game you had in mind?'):
+        challenge===0?'You came over to shake hands after that '+prior.pf+'–'+prior.pa+' game. My lead still talks about it. How did our ice read look today?':
+        prior?'Last time it was '+prior.pf+'–'+prior.pa+' on your card. '+(prior.win!==r.win?'We traded places tonight.':'Same winner again. ')+ ' What changed out there?':
+        r.extra?'I could hear the brush heads all the way down the sheet in that extra end. Were you as nervous as I was?':
+        r.win?'Enjoy the cup. I’m putting a photo of it on our locker door.':'We’re taking the cup home. I’ll leave the scorecard on your bench.';
+      scene('Tunnel',them,line,[
+        ['Show respect',r.win?'You made us earn every point. Good curling.':'You read that ice better than we did. Good curling.'],
+        ['Call for a rematch',r.win?'Bring that same lineup next time. We’ll be ready.':'Keep the scorecard. I want a new one next time.']
+      ]);
+    }
+    if(!pro||debut||arc){
+      const leadChoice=prev.filter(g=>g.chapter?.beats.some(b=>b.place==='Scouting suite'&&b.chosen!=null)).at(-1)?.chapter.beats.find(b=>b.place==='Scouting suite')?.chosen;
+      const line=arc==='recruit'?'That’s it for these school jackets. If a college calls tonight, what are you going to tell them?':
+       arc==='transfer'?'The transfer window is open. Before you answer anybody, what do you want from next year?':
+       arc==='qualify'?'Three college seasons and now it comes down to two provincial games. How do we prepare?':
+       arc==='national'?'We’re going to the '+career.event+'! Who gets the first call?':
+       arc==='retry'?'We missed the berth. I still have the practice key. What should we work on?':
+       arc==='complete'?(career.gold?'We’ve got the gold medal. Remember the first time we had to ask for practice ice?':'Our run ends here. What are we taking back home?'):
+       memory|| (milestone?'The scouts are in the stands for this one. Which part of our game would you want them to watch again?':
+       debut&&r.stage==='qualifier'?'We’re wearing provincial colours now. Two wins get us to the '+career.event+'. Which shot do we practise before the next draw?':
+       debut&&r.stage==='college'&&career.year===1&&leadChoice!=null?(leadChoice?'Our coach said you plan two rocks ahead. What do we work on first?':'Our coach said you’re good at getting a team through a miss. How do we reset?'):
+       debut?(schoolGame?'Coach handed you the last two stones. How do you want us calling weight?':pro?'I could barely hear you over the crowd. Remember how quiet it was at '+home+'?':senior?'Last year of eligibility. What do you want the rookies to learn from us?':career.year===2?'Second year. They’ve got a season of film on you now. What do we change?':'New colours, new front end. We’re still learning your calls. What should we work on?'):
+       r.turnaround>=2?'That '+r.turnaround+'-point lead changed hands. Where did you feel the game turn?':
+       firstWin?'First win together this season. What goes in the notebook?':ending+' '+(r.win?'What should we keep doing?':'Where do we start at practice?'));
+      const talks=[
+        [['Back the sweepers','Give me a number before the hog. I trust your read.'],['Rehearse the finish','Set that last end up again. Let’s try the guard this time.']],
+        [['Work on draws','Leave the button open after practice. I want ten draws from each side.'],['Let the vice call','You take the house in practice tomorrow. I want to hear your calls.']],
+        [['Read the ice','Let’s mark the fast paths before our next warmup.'],['Stick together','Nobody heads to the bus alone. We’ll talk it through on the ride.']],
+        [['Study the film','Start the film at the first end. I want to see when the ice changed.'],['Practise takeouts','Set a pair up on the four-foot. We’ll work on the angles.']]
+      ];
+      scene('Locker room',us,line,arc==='national'||arc==='complete'?[
+        ['Call home','My first call goes to '+home+'. That’s where this started.'],
+        ['Stay with the team','Give me five minutes here with the four of us. I want to remember this room.']
+      ]:arc==='recruit'||arc==='transfer'?[
+        ['Talk about opportunity','I want a rink where I can throw the last two and make the calls.'],
+        ['Ask about the team','I want to meet the front end before I sign anything.']
+      ]:talks[prev.filter(g=>g.chapter?.beats.some(b=>b.place==='Locker room')).length%talks.length]);
+    }
+    if(schoolGame&&(milestone||nextClub||r.phase==='schoolMedal')){
+      const scout={face:4,name:'Recruiting desk',job:'Collegiate scout'};
+      scene('Scouting suite',scout,bigShot?'I marked your '+bigShot.grade+'% '+shotNames[bigShot.kind]+' on my sheet. What do you want a coach to see beyond the numbers?':'What should I tell a coach who has only seen tonight’s score?',[
+        ['Leadership','Watch how the four of us reset after a miss. We don’t leave anyone on their own.'],
+        ['Shot selection','Watch the stones we choose to leave in play. We plan around our last two.']
+      ]);
+    }
+    if(pro||arc==='national'||r.phase==='collegeMedal'){
+      const line=career.gold&&career.complete?'National gold. What would you tell the kid who first walked into '+home+'?':
+       arc==='national'?'You’re through to the '+career.event+'. What will people learn about your rink?':
+       r.stage==='college'?'That closes your college season. Which lesson are you taking with you?':
+       debut?'You started at '+home+'. Today you played in front of '+numberInStands(r.attendance)+' fans. When did it sink in?':
+       call&&n%3===0?'After facing '+call.opponent+' you said, “'+call.quote+'” Does that still hold tonight?':
+       r.extra?'It took an extra end to settle this one. What could you hear out there?':
+       r.turnaround>=2?'A '+r.turnaround+'-point lead disappeared. What do you say to your team after that?':
+       'A '+score+' '+(r.win?'win':'loss')+' against '+opp+'. Which moment stays with you?';
+      const quoted=call?.quote;
+      const onAir=quoted?.startsWith('The front')||quoted?.startsWith('My teammates');
+      scene('Press room',media,line,career.gold&&career.complete?[
+        ['Thank the club','Save that first broom. Someday you’ll take it back there with a medal.'],
+        ['Encourage a rookie','Ask to throw the last stone. You’re going to miss a few, but keep asking.']
+      ]:debut&&pro?[
+        ['The walk out','When I heard our province announced, I looked up and saw the crowd on its feet.'],
+        ['The first call','Right after the first call. I heard my lead answer and suddenly we were home again.']
+      ]:onAir?[
+        ['Remember home','I can still see that first sheet at '+home+'. Everything we learned there came with us.'],
+        ['Talk preparation','We practise the uncomfortable shots first. Then the last end feels familiar.']
+      ]:[
+        ['Credit the team',r.win?'The front end gave me options. You don’t win this alone.':'My teammates kept giving me a chance. That means a lot.'],
+        ['Speak as skip',r.win?'I’m proud we stuck to our calls when the ice changed.':'I own the last two rocks. I’ll be the first one back at practice.']
+      ]);
+    }
+    const ids=[0,1,2,3,4,5].filter(id=>!prev.slice(-2).some(g=>g.chapter?.goal===id));
+    const choices=ids.slice(n%ids.length).concat(ids.slice(0,n%ids.length)).slice(0,2);
+    r.chapter={title,opponent:opp,score,venue:r.venue,win:r.win,beats,you,club,choices:arc?[]:choices,number:n};
+  }
+  function backdrop(place){
+    const press=place==='Press room',room=place==='Locker room';
+    const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+    return '<svg class="sceneSet" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+      '<defs><linearGradient id="roomLight" x2="0" y2="1"><stop stop-color="#407291"/><stop offset="1" stop-color="#081526"/></linearGradient><radialGradient id="falloff"><stop stop-color="#0c1730" stop-opacity="0"/><stop offset="1" stop-color="#050f21" stop-opacity=".68"/></radialGradient></defs><rect width="960" height="420" fill="url(#roomLight)"/>'+
+      (press?repeat(42,i=>'<g transform="translate('+(i%7*158-55+Math.floor(i/7)%2*70)+','+(Math.floor(i/7)*82-8)+')" fill="#abd6e9"><circle r="15" fill="none" stroke="#b1d3e4" stroke-width="4"/><circle r="6" fill="#e75468"/><text x="24" y="7" font-size="20" font-style="italic" font-weight="900">ICE LINE</text></g>'):
+      room?repeat(8,i=>'<g transform="translate('+i*120+',0)"><rect x="3" y="23" width="114" height="360" fill="#a37654"/><rect x="10" y="36" width="100" height="264" fill="#402f30"/><rect x="10" y="91" width="100" height="6" fill="#ebb478"/><rect x="31" y="56" width="57" height="32" rx="11" fill="#1d3452"/><path d="M19 158L48 140L59 152L72 140L101 158L96 193L85 190V268H34V190L24 194Z" fill="'+(i%2?'#223f5b':'#e5e8ed')+'"/><text x="60" y="216" text-anchor="middle" font-weight="900" font-size="36" fill="#739eb9">'+(i*7+2)+'</text><path d="M0 305H120V324H0Z" fill="#deb180"/></g>'):
+      repeat(8,i=>'<g transform="translate(480 198) scale('+Math.pow(.77,i)+')"><rect x="-505" y="-216" width="1010" height="530" fill="#132f43" stroke="#436278" stroke-width="30"/><path d="M-420 -182H420" stroke="#c6fbff" stroke-width="9"/><path d="M-465 61H465" stroke="#c13a51" stroke-width="23"/></g>')+'<rect x="411" y="155" width="138" height="100" fill="#d4eff4"/>')+
+      '<rect width="960" height="420" fill="url(#falloff)"/></svg>';
+  }
+  function playChapter(c,live=false){
+    if(!c?.beats?.length||$('afterIce'))return;
+    const d=document.createElement('dialog'),back=document.activeElement;
+    d.id='afterIce';d.setAttribute('aria-label','After the ice · '+c.title);
+    document.body.append(d);
+    const close=()=>{d.close();d.remove();if(back?.isConnected)back.focus({preventScroll:true})};
+    d.oncancel=e=>{e.preventDefault();close()};
+    const write=()=>{if(live)saveCareer()};
+    let i=0;
+    function draw(reply=false){
+      const b=c.beats[i],goal=!b;
+      if(goal&&(!live||!c.choices.length)){close();return}
+      const actor=goal?c.you:reply?c.you:b.actor;
+      const place=goal?'Locker room':b.place;
+      const text=goal?'What can the team count on next game? Keep your word for +5 trust. Miss it and you lose 1.':reply?b.answers[b.chosen??0][1]:b.line;
+      const options=goal?c.choices.map(id=>pledges[id][0]+' · '+positions[pledges[id][1]]):reply||b.chosen!=null?[]:b.answers.map(a=>a[0]);
+      const face=portrait(actor).replace('fill="#261e26"','class="blink" fill="#261e26"').replace('stroke="#5d2825"','class="talking" stroke="#5d2825"');
+      d.innerHTML='<div class="filmShot">'+backdrop(place)+'<div class="sceneActor">'+face+'</div>'+
+        (place==='Press room'?'<div class="sceneMic">ICE LINE</div>':'')+
+        '<div class="sceneTop"><b>'+esc(place)+' &nbsp; / &nbsp; '+(i+1)+' of '+(c.beats.length+(live&&c.choices.length?1:0))+'</b><button id="leaveScene">Skip</button></div></div>'+
+        '<div class="sceneCopy"><small>'+esc(c.title)+' &nbsp; · &nbsp; '+(c.win?'W ':'L ')+esc(c.score)+' &nbsp; · &nbsp; '+esc(c.venue)+'</small><h2>'+esc(goal?'Next game':actor.name)+' <span>'+esc(goal?'Team promise':reply&&b.place==='Locker room'&&c.feedback?c.feedback:actor.job)+'</span></h2><p>'+esc(text)+'</p><div class="sceneBtns">'+
+        (options.length?options.map((label,k)=>'<button data-answer="'+k+'">'+esc(label)+'</button>').join(''):'<button id="nextScene">'+(reply&&i===c.beats.length-1&&(!live||!c.choices.length)?'Finish':'Continue')+' →</button>')+'</div></div>';
+      $('leaveScene').onclick=close;
+      for(const el of d.querySelectorAll('[data-answer]'))el.onclick=()=>{
+        const k=Number(el.dataset.answer);
+        if(goal){
+          c.goal=c.choices[k];career.pressGoal={id:c.goal,game:career.history.length};
+          write();close();return;
+        }
+        b.chosen=k;
+        if(live&&b.place==='Locker room'&&c.club===teamState().club){
+          const role=Object.keys(positions).find(key=>positions[key]===b.actor.job)||'vice';
+          c.feedback=shift(role,2,'Postgame conversation');
+        }
+        if(b.place==='Press room')c.quote=b.answers[k][1];
+        write();draw(true);
+      };
+      if($('nextScene'))$('nextScene').onclick=()=>{if(reply){i++;draw()}else draw(true)};
+      d.scrollTop=0;
+      if(d.open)d.querySelector('.sceneBtns button').focus({preventScroll:true});
+    }
+    draw();d.showModal();d.querySelector('.sceneBtns button').focus({preventScroll:true});
+  }
+  function scenePreview(){
+    playChapter({title:'National semifinal · Preview',score:'6–5',win:true,venue:'Maple Crown Centre',choices:[],
+      you:{face:7,coat:'#16618c',name:'You',job:'Skip'},beats:[
+      {place:'Tunnel',actor:{face:5,coat:'#99263d',name:'North Ridge',job:'Opposing skip'},line:'Three meetings this year and two extra ends. What’s it going to take to get a quiet game against you?',answers:[['Laugh it off','A shorter schedule, probably. Good curling.'],['Challenge them','Bring your best draw next season. I’ll be waiting.']]},
+      {place:'Locker room',actor:{face:3,name:'Jamie',job:'Vice',coat:'#16618c'},line:'That last draw had another foot in it until you called us off. Could you see the button from the hack?',answers:[['Credit Jamie','I saw your broom. That was all I needed.'],['Trust the ice','We had that same line in the fourth. I knew it would run.']]},
+      {place:'Press room',actor:{face:2,name:'Maya Chen',job:'The Draw · Rinkside'},line:'You’re one win away from gold. What’s the first thing you’ll do tonight?',answers:[['Call home','My old coach is still awake. I promised I’d call.'],['Study the final','I want one more look at tomorrow’s opponent.']]}]});
+  }
+  function progressStrip(){
+    const hist=career.history,latest=hist.at(-1),season=hist.filter(g=>g.stage===career.stage&&g.year===career.year);
+    const next=nextRink(),last=next&&hist.filter(g=>rivalKey(g)===rivalKey(next)).at(-1);
+    const offers=career.window==='recruit'?'Choose your first college':career.window==='transfer'?'Stay or transfer for year '+(career.year+1):career.window==='qualify'?'Enter provincial qualifying':career.window==='national'?'Next stop · '+career.event:career.window==='retry'?'Regroup for provincials':null;
+    const detail=career.complete?(career.gold?'National gold':career.nationalStatus):offers||
+      (career.stage==='high'?(hsEventNow()?.desc||'Build your scouting film'):career.stage==='college'?'Season '+career.year+' of 3 · '+(career.year===3?'Provincial qualifying is next':'Earn your next offer'):career.stage==='qualifier'?career.season.filter(g=>g.win).length+' / 2 wins for a national berth':career.event+' · '+season.filter(g=>g.win).length+' wins on national ice');
+    const el=document.createElement('div');el.className='careerClimb';
+    el.innerHTML='<div><strong>'+esc(careerStage())+' · '+season.filter(g=>g.win).length+'W '+season.filter(g=>!g.win).length+'L</strong> '+esc(detail)+
+      (last?'<div>Rematch · '+esc(rivalName(last))+' · Last meeting '+esc(resultOf(last))+'</div>':'')+
+      (career.pressGoal?'<div>Promise · '+esc(pledges[career.pressGoal.id][0])+'</div>':latest?.followUp?'<div>'+esc(latest.followUp)+'</div>':'')+'</div>';
+    const road=['School','Year 1','Year 2','Year 3','Provincials',career.event,'Gold'];
+    const level=career.complete&&career.gold?6:career.stage==='high'?0:career.stage==='college'?career.year:career.stage==='qualifier'?4:5;
+    el.insertAdjacentHTML('afterbegin','<div class="tourRoad">'+road.map((name,i)=>'<span class="'+(i<level?'done':i===level?'now':'later')+'">'+(i<level?'✓ ':'')+esc(name)+'</span>').join('')+'</div>');
+    const recent=hist.filter(g=>g.chapter).at(-1);
+    if(recent){const btn=document.createElement('button');btn.textContent='▶ Last scene';btn.onclick=()=>playChapter(structuredClone(recent.chapter));el.append(btn)}
+    $('hub-story').append(el);
+    const gallery=document.createElement('details');gallery.className='careerFilms';
+    const peak=Math.max(0,...hist.map(g=>g.attendance||0));
+    gallery.innerHTML='<summary>Career film room · '+hist.filter(g=>g.chapter).length+' scenes</summary><p>'+hist.length+' matches · '+(career.keptCalls||0)+' promises kept · Biggest crowd '+numberInStands(peak)+'</p>';
+    for(const g of hist.slice().reverse()){
+      if(!g.chapter)continue;
+      const b=document.createElement('button');b.textContent='▶ '+g.chapter.title+' · '+g.chapter.opponent+' · '+resultOf(g);
+      b.onclick=()=>playChapter(structuredClone(g.chapter));gallery.append(b);
+    }
+    if(recent)$('hub-story').append(gallery);
+
+  }
+
   function resultCue() {
     const el=$('storyCue');
     el.hidden=true;
@@ -4995,7 +5265,7 @@ const rinkStory = (() => {
     el.hidden=false;
     $('modalBtn').textContent='CAREER HUB · READ MESSAGES';
   }
-  return {drawHub,advance,finish,visit,unread,freshView,resultCue,menuCard};
+  return {scenePreview,playChapter,drawHub,advance,finish,visit,unread,freshView,resultCue,menuCard};
 })();
 
 
@@ -5015,7 +5285,9 @@ function hideMainMenu(starting=false){$('menuDialog').hidden=true;$('mainMenu').
 function showMatchSetup(mode){hideMainMenu();setupOpen=true;$('gameMode').value=mode;fillSetup();$('setup').classList.add('show');$('setupBack').focus({preventScroll:true});}
 function menuSettingsSave(){try{localStorage.setItem('ice-line-menu-settings-v1',JSON.stringify({difficulty:$('difficulty').value,ends:$('endsSelect').value,rules:$('rulesSelect').value,pace:$('pace').value,sound}))}catch(e){}}
 function loadMenuSettings(){try{let x=JSON.parse(localStorage.getItem('ice-line-menu-settings-v1')||'null');if(!x)return;for(let [k,id] of [['difficulty','difficulty'],['ends','endsSelect'],['rules','rulesSelect'],['pace','pace']])if([...$(id).options].some(o=>o.value===x[k]))$(id).value=x[k];SIM=Number($('pace').value);sound=!!x.sound;$('soundBtn').textContent='Sound: '+(sound?'On':'Off');}catch(e){}}
-function menuDialog(kind){menuReturnFocus=document.activeElement;let settings=kind==='settings';$('menuDialogTitle').textContent=settings?'Game settings':'How to play';if(settings){let setting=(id,label,src,note='')=>`<label class="menu-setting"><span>${label}${note?`<small>${note}</small>`:''}</span><select id="${id}">${$(src).innerHTML}</select></label>`;$('menuDialogContent').innerHTML=setting('menuDifficulty','Difficulty','difficulty','Quick match / championship')+setting('menuEnds','Match length','endsSelect','Career has its own match lengths')+setting('menuRules','Guard protection','rulesSelect','Non-career matches')+setting('menuPace','Game speed','pace','All modes')+`<label class="menu-setting"><span>Sound effects</span><input id="menuSound" type="checkbox" ${sound?'checked':''}></label>`;for(let [a,b] of [['menuDifficulty','difficulty'],['menuEnds','endsSelect'],['menuRules','rulesSelect'],['menuPace','pace']]){$(a).value=$(b).value;$(a).onchange=()=>{$(b).value=$(a).value;if(b==='pace')SIM=Number($(b).value);menuSettingsSave();};}$('menuSound').onchange=()=>{sound=$('menuSound').checked;$('soundBtn').textContent='Sound: '+(sound?'On':'Off');menuSettingsSave();};}else{$('menuDialogContent').innerHTML=`<p class="note" style="margin-bottom:18px">Aim at the skip’s broom, choose the weight and handle, then deliver. Tap Space repeatedly to increase sweeping power. Closest stones in the house score at the end.</p><div class="keys"><kbd>A / D</kbd><span>Aim left / right</span><kbd>W / S</kbd><span>Adjust delivery weight</span><kbd>Shift + arrows</kbd><span>Fine aim and weight adjustment</span><kbd>Q / E</kbd><span>Choose curl direction</span><kbd>Space</kbd><span>Throw stone</span><kbd>Tap Space</kbd><span>Sweep rapidly (holding does not count)</span><kbd>C</kbd><span>Cycle camera angle</span><kbd>V</kbd><span>First person / previous view</span><kbd>T</kbd><span>Tactical shot planner (assisted modes)</span><kbd>R</kbd><span>Browse recorded shots</span><kbd>F</kbd><span>Wide view</span><kbd>P</kbd><span>Pause / resume</span></div><p class="note" style="margin-top:18px">On a phone, tap Quick Match or Career, choose a team, and tap Take the Ice. Use − and + for fine adjustments. Tap Throw Stone, then tap repeatedly to sweep. During your turn, open a replay of your own shot to reuse its setup. Career AI improves as you progress.</p>`;}$('menuDialog').hidden=false;$('menuDialogClose').focus({preventScroll:true});}
+function menuDialog(kind){menuReturnFocus=document.activeElement;let settings=kind==='settings';$('menuDialogTitle').textContent=settings?'Game settings':'How to play';if(settings){let setting=(id,label,src,note='')=>`<label class="menu-setting"><span>${label}${note?`<small>${note}</small>`:''}</span><select id="${id}">${$(src).innerHTML}</select></label>`;$('menuDialogContent').innerHTML=setting('menuDifficulty','Difficulty','difficulty','Quick match / championship')+setting('menuEnds','Match length','endsSelect','Career has its own match lengths')+setting('menuRules','Guard protection','rulesSelect','Non-career matches')+setting('menuPace','Game speed','pace','All modes')+`<label class="menu-setting"><span>Rink graphics</span><select id="qualityMode"><option value="crisp">Crisp</option><option value="adaptive">Adaptive</option></select></label><label class="menu-setting"><span>Sound effects</span><input id="menuSound" type="checkbox" ${sound?'checked':''}></label>`;for(let [a,b] of [['menuDifficulty','difficulty'],['menuEnds','endsSelect'],['menuRules','rulesSelect'],['menuPace','pace']]){$(a).value=$(b).value;$(a).onchange=()=>{$(b).value=$(a).value;if(b==='pace')SIM=Number($(b).value);menuSettingsSave();};}$('qualityMode').value=crisp?'crisp':'adaptive';
+ $('qualityMode').onchange=()=>{crisp=$('qualityMode').value==='crisp';frameScale=1;resize();try{localStorage.setItem('ice-line-resolution',$('qualityMode').value)}catch{}};
+ $('menuSound').onchange=()=>{sound=$('menuSound').checked;$('soundBtn').textContent='Sound: '+(sound?'On':'Off');menuSettingsSave();};}else{$('menuDialogContent').innerHTML=`<p class="note" style="margin-bottom:18px">Aim at the skip’s broom, choose the weight and handle, then deliver. Tap Space repeatedly to increase sweeping power. Closest stones in the house score at the end.</p><div class="keys"><kbd>A / D</kbd><span>Aim left / right</span><kbd>W / S</kbd><span>Adjust delivery weight</span><kbd>Shift + arrows</kbd><span>Fine aim and weight adjustment</span><kbd>Q / E</kbd><span>Choose curl direction</span><kbd>Space</kbd><span>Throw stone</span><kbd>Tap Space</kbd><span>Sweep rapidly (holding does not count)</span><kbd>C</kbd><span>Cycle camera angle</span><kbd>V</kbd><span>First person / previous view</span><kbd>T</kbd><span>Tactical shot planner (assisted modes)</span><kbd>R</kbd><span>Browse recorded shots</span><kbd>F</kbd><span>Wide view</span><kbd>P</kbd><span>Pause / resume</span></div><p class="note" style="margin-top:18px">On a phone, tap Quick Match or Career, choose a team, and tap Take the Ice. Use − and + for fine adjustments. Tap Throw Stone, then tap repeatedly to sweep. During your turn, open a replay of your own shot to reuse its setup. Career AI improves as you progress.</p><button id="previewScene">▶ Preview career cutscenes</button>`;$('previewScene').onclick=rinkStory.scenePreview;}$('menuDialog').hidden=false;$('menuDialogClose').focus({preventScroll:true});}
 function closeMenuDialog(){$('menuDialog').hidden=true;menuReturnFocus?.focus({preventScroll:true});}
 $('menuCareer').onclick=()=>{openCareer()};$('menuQuick').onclick=()=>showMatchSetup('single');$('menuNational').onclick=()=>showMatchSetup('tournament');$('menuSettings').onclick=()=>menuDialog('settings');$('menuControls').onclick=()=>menuDialog('controls');$('menuDialogClose').onclick=closeMenuDialog;$('setupBack').onclick=openMainMenu;
 window.addEventListener('keydown',e=>{if(careerPanelOpen||eventPanelOpen)return;if($('setup').classList.contains('show')&&e.key==='Escape'){e.preventDefault();openMainMenu();return}if(!$('mainMenu').classList.contains('show'))return;if(!$('menuDialog').hidden){if(e.key==='Escape'){e.preventDefault();closeMenuDialog()}return}let items=[...document.querySelectorAll('.menu-entry')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let i=items.indexOf(document.activeElement);items[i<0?(e.key==='ArrowDown'?0:items.length-1):(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus({preventScroll:true});}else if(e.key==='Enter'&&!items.includes(document.activeElement)&&document.activeElement===document.body){e.preventDefault();items[0].click()}});
@@ -5678,6 +5950,11 @@ $('reuseShot').onclick=()=>{
 
 
 
+window.addEventListener('keydown',e=>{
+ if(!$('afterIce'))return;
+ e.stopImmediatePropagation();
+ if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault();
+},true);
 installRail();
 
 

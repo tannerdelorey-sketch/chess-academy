@@ -1495,9 +1495,9 @@ let crisp=true;
 try{crisp=localStorage.getItem('ice-line-resolution')!=='adaptive'}catch{}
 function resolution(){
  const native=window.devicePixelRatio||1;
- return crisp?Math.min(Math.max(1.25,native),mobileMode.matches?2:2.5,Math.max(1,Math.sqrt(5000000/Math.max(1,W*H)))):Math.min(native,mobileMode.matches?1.5:2);
+ return crisp?Math.min(Math.max(2,native),mobileMode.matches?2.5:3,Math.max(1,Math.sqrt((mobileMode.matches?4500000:8400000)/Math.max(1,W*H)))):Math.min(native,mobileMode.matches?1.5:2);
 }
-function resize(){const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;dpr=resolution();canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resize).observe(canvas)}else{window.addEventListener('resize',resize)}resize();
+function resize(){const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;dpr=resolution();canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resize).observe(canvas)}window.addEventListener('resize',resize);resize();
 function project(p){const v=sub(p,cam),z=dot(v,viewF);if(z<.12)return null;return [W/2+dot(v,viewR)*focal/z,H/2-dot(v,viewU)*focal/z,z]}
 function polygon(points,fill,stroke,width=1){let clipped=[];for(let i=0;i<points.length;i++){let a=points[i],b=points[(i+1)%points.length],da=dot(sub(a,cam),viewF),db=dot(sub(b,cam),viewF);if(da>=.16)clipped.push(a);if((da>=.16)!==(db>=.16)){let t=(.16-da)/(db-da);clipped.push(a.map((v,j)=>lerp(v,b[j],t)))}}if(clipped.length<3)return;let p=clipped.map(project);if(p.some(x=>!x))return;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
 function line3(points,color,width=1,dash=[]){const p=points.map(project);if(p.some(x=>!x))return;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(v=>ctx.lineTo(v[0],v[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();ctx.setLineDash([])}
@@ -2138,7 +2138,7 @@ if(gpu)gpu.render();else iceSheet();venueSignage();
 if(!cutaway&&cameraMode!==1){
  ctx.save();
  const lens=ctx.createRadialGradient(W*.5,H*.51,H*.19,W*.5,H*.51,Math.hypot(W,H)*.54);
- lens.addColorStop(0,'#07172700');lens.addColorStop(.68,'#08182a0a');lens.addColorStop(1,'#04112150');
+ lens.addColorStop(0,'#07172700');lens.addColorStop(.68,'#08182a0a');lens.addColorStop(1,'#04112118');
  ctx.fillStyle=lens;ctx.fillRect(0,0,W,H);ctx.restore();
 }
 drawSweepIce();
@@ -2253,10 +2253,12 @@ function createGPU(){
  void main(){float m=tint.a;vec3 base=tint.rgb;vec3 N=normalize(normal),V=normalize(eye-world);float rough=.56;float spec=.12;float emiss=0.;
  if(m>8.5&&m<9.5){float r=length(local.xz)*2.;float a=exp(-r*r*3.6)*.50*(1.-smoothstep(.72,1.,r));frag=m>9.1?vec4(base,a*.42):vec4(.045,.084,.135,a*.78);return;}
  if(m>.5&&m<1.5){ // pebbled, skated ice, light reflections
-  vec2 p=world.xz;float grain=noise(vec3(p*110.,0.));float pebble=noise(vec3(p*65.,2.));float lines=noise(vec3(p.x*40.,p.y*.52,1.));float sc=pow(max(0.,lines-.39),4.)*1.3;
+  vec2 p=world.xz;float footprint=length(fwidth(p));
+  float grain=mix(.5,noise(vec3(p*110.,0.)),1.-smoothstep(.002,.012,footprint));
+  float pebble=mix(.5,noise(vec3(p*65.,2.)),1.-smoothstep(.004,.021,footprint));float lines=noise(vec3(p.x*40.,p.y*.52,1.));float sc=pow(max(0.,lines-.39),4.)*1.3;
   float across=abs(mod(p.x+2.575,5.15)-2.575);
   float flood=.5+.5*cos((p.y-5.4)*.8976);
-  base*=.82+grain*.071+pebble*.055-sc*.62+.072*flood-.124*smoothstep(1.89,2.39,across);
+  base*=.82+grain*.071+pebble*.055-sc*.25+.072*flood-.124*smoothstep(1.89,2.39,across);
   base=mix(base,vec3(.68,.8,.86),.055);
   if(world.y<.003&&N.y>.5){
     float sx=abs(mod(p.x+2.575,5.15)-2.575),e=min(p.y,45.72-p.y);
@@ -2268,7 +2270,10 @@ function createGPU(){
   N=normalize(N+vec3((grain-.5)*.045,0.,(pebble-.5)*.045));rough=.32;spec=.14;
   vec3 R=reflect(-V,N);vec2 hit=world.xz+R.xz*(8.1-world.y)/max(.16,R.y);float lx=abs(mod(hit.x+2.575,5.15)-2.575),lz=abs(mod(hit.y+3.5,7.)-3.5);float lamp=exp(-pow(lx/1.18,4.)-pow(lz/.46,2.));float fres=pow(1.-max(0.,dot(N,V)),3.);base=mix(base,vec3(.47,.61,.72),.13*fres);base+=vec3(.24,.28,.33)*lamp*(.38+.62*fres);}
  else if(m>1.5&&m<2.5){ // mottled polished granite; texture in model coordinates
-  float small=noise(local*vec3(205.,130.,205.));float big=noise(local*vec3(39.,30.,39.));float speck=step(.66,small)*.34-step(small,.34)*.30;float veins=noise(local*18.);base*=.56+.42*big+.28*veins+speck;
+  float small=noise(local*vec3(205.,130.,205.));float big=noise(local*vec3(39.,30.,39.));float speck=step(.66,small)*.34-step(small,.34)*.30;float veins=noise(local*18.);
+  float widthPx=length(fwidth(local));
+  base*=.91+(.42*(big-.5)+.28*(veins-.5))*(1.-smoothstep(.012,.055,widthPx))
+    +speck*(1.-smoothstep(.002,.009,widthPx));
   if(local.y>.153&&local.y<.198)base=mix(base,vec3(.78,.805,.82),.68);
   // Narrow polished running edge and overhead strip lights on granite.
   float belt=1.-smoothstep(.008,.025,abs(local.y-.25));
@@ -2344,10 +2349,10 @@ function createGPU(){
  else if(m>24.5&&m<32.5){
    float tile=round(m)-25.;
    vec2 uv=(vec2(local.x,-local.z)+.5+vec2(mod(tile,2.),floor(tile*.5)))*vec2(.5,.25);
-   vec4 ink=texture(underIce,uv,-1.1);
+   vec4 ink=texture(underIce,uv,-.35);
    if(ink.a<.07)discard;
    float grain=hash(floor(world*200.));
-   vec3 printed=mix(vec3(.912,.952,.963),ink.rgb,(.78+.07*grain)*ink.a);
+   vec3 printed=mix(vec3(.912,.952,.963),ink.rgb,(.93+.015*grain)*ink.a);
    frag=vec4(printed+vec3(.034)*pow(1.-abs(V.y),2.),1.);return;
  }
  else if(m>21.95){
@@ -2405,8 +2410,58 @@ function createGPU(){
    rgb+=vec3(.055,.071,.09)*max(0.,dot(N,normalize(vec3(.5,.6,.8))));
    rgb*=.77+.23*smoothstep(0.,.13,world.y);
  }
- float fog=smoothstep(19.,76.,length(eye-world))*.19;rgb=mix(rgb,vec3(.22,.32,.43),fog);frag=vec4(clamp(rgb,0.,1.),1.);}`;
+ float fog=smoothstep(37.,83.,length(eye-world))*.055;rgb=mix(rgb,vec3(.22,.32,.43),fog);frag=vec4(clamp(rgb,0.,1.),1.);}`;
  let prog=null,uniforms={};if(!software){prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);uniforms=Object.fromEntries(['eye','right','up','forward','zoom','crowdMotion','scorePanel','underIce'].map(k=>[k,gl.getUniformLocation(prog,k)]))}
+
+ // Sharpen the resolved rink only. Keep the HUD and player labels at canvas resolution.
+ const detailVS=`#version 300 es
+ void main(){
+   vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);
+   gl_Position=vec4(p,0.,1.);
+ }`;
+ const detailFS=`#version 300 es
+ precision highp float;
+ uniform sampler2D frame;
+ uniform float radius;
+ out vec4 color;
+ void main(){
+   vec2 stepUV=1./vec2(textureSize(frame,0));
+   vec2 uv=gl_FragCoord.xy*stepUV;
+   vec2 dx=vec2(stepUV.x*radius,0.),dy=vec2(0.,stepUV.y*radius);
+   vec3 c=texture(frame,uv).rgb;
+   vec3 around=.25*(texture(frame,uv+dx).rgb+texture(frame,uv-dx).rgb+
+                     texture(frame,uv+dy).rgb+texture(frame,uv-dy).rgb);
+   float edge=dot(c-around,vec3(.2126,.7152,.0722));
+   float lift=clamp(edge*.85,-.055,.055)*smoothstep(.004,.024,abs(edge));
+   color=vec4((c-.5)*1.035+.5+lift,1.);
+ }`;
+ let detail=null;
+ function sharpen(){
+   if(!crisp)return;
+   if(!detail){
+     const program=gl.createProgram();
+     gl.attachShader(program,shader(gl.VERTEX_SHADER,detailVS));
+     gl.attachShader(program,shader(gl.FRAGMENT_SHADER,detailFS));
+     gl.linkProgram(program);
+     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+     detail={program,tex:gl.createTexture(),radius:gl.getUniformLocation(program,'radius')};
+     gl.useProgram(program);gl.uniform1i(gl.getUniformLocation(program,'frame'),2);
+   }
+   const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,detail.tex);
+   if(detail.w!==w||detail.h!==h){
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null);
+     detail.w=w;detail.h=h;
+   }
+   gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h);
+   gl.useProgram(detail.program);gl.uniform1f(detail.radius,Math.max(1,dpr*.82));
+   gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST);
+   gl.drawArrays(gl.TRIANGLES,0,3);
+   gl.activeTexture(gl.TEXTURE0);
+ }
 
  // Position/normal pairs are immutable. Reuse their index buffer across scenery and live instances.
  const meshes={}, stands=new Map(),fixedBatches=new Map();
@@ -2565,6 +2620,8 @@ function createGPU(){
  function shadow(x,z,w,d){let prev=batch;batch=shadowBatch;obj('disc',x,.031,z,w,.001,d,'#263c50',9);batch=prev}
 
 
+ const aniso=gl?.getExtension('EXT_texture_filter_anisotropic');
+ const maxAniso=aniso?Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
  const painted=software?null:gl.createTexture();
  let printed='';
  function applyStencils(){
@@ -2577,6 +2634,7 @@ function createGPU(){
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,maxAniso);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);
    gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);
  }
@@ -2606,9 +2664,9 @@ function createGPU(){
 
  // Draw a scoreboard into a small texture only when the score, teams, or end changes.
  const sign=document.createElement('canvas');
- sign.width=1024;sign.height=330;
+ sign.width=2048;sign.height=660;
  const ink=sign.getContext('2d',{alpha:false}),panelMap=software?null:gl.createTexture();
- let signKey='';
+ ink.scale(2,2);let signKey='';
  function streamScore(){
    const v=venue();
    const teams=[teamShort('R'),teamShort('Y')];
@@ -2642,6 +2700,7 @@ function createGPU(){
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,maxAniso);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sign);
    gl.generateMipmap(gl.TEXTURE_2D);
  }
@@ -2856,7 +2915,7 @@ glimmer(x,z,.14,.40,.51,c.top);shadow(x,z,.53,.53);obj('stone',x,.007,z,2*R,2*R,
  for(let [name,arr] of Object.entries(batch)){let data=meshes[name]?.data,indices=meshes[name]?.indices;if(!data)continue;for(let k=0;k<arr.length;k+=16){let p=[arr[k+9],arr[k+10],arr[k+11]],center=project(p);if(!center)continue;let axes=[[arr[k],arr[k+1],arr[k+2]],[arr[k+3],arr[k+4],arr[k+5]],[arr[k+6],arr[k+7],arr[k+8]]],size=Math.max(...axes.map(a=>Math.hypot(...a)))*focal/center[2];if(size<.6||center[0]<-size||center[0]>W+size||center[1]<-size||center[1]>H+size)continue;let col=arr.slice(k+12,k+15),m=arr[k+15],inv=axes.map(a=>1/Math.max(dot(a,a),.00000001)),V=unit(sub(cam,p)),half=unit(light.map((x,i)=>x+V[i]));
  let vertices=[];function vertex(index){if(vertices[index]!==undefined)return vertices[index];let i=index*6,a=data[i],b=data[i+1],c=data[i+2],n0=data[i+3],n1=data[i+4],n2=data[i+5];let w=[0,1,2].map(j=>p[j]+axes[0][j]*a+axes[1][j]*b+axes[2][j]*c),q=project(w);if(!q){vertices[index]=null;return null}let n=unit([0,1,2].map(j=>axes[0][j]*n0*inv[0]+axes[1][j]*n1*inv[1]+axes[2][j]*n2*inv[2])),d=.38+.55*Math.max(0,dot(n,light))+.22*Math.max(0,dot(n,fill)),hi=Math.pow(Math.max(0,dot(n,half)),m===3?38:m===2?24:10)*(m===3?.38:m===2?.28:.04),out=[q[0]*density,q[1]*density,q[2],...col.map(v=>clamp((v*d+hi)*255,0,255))];vertices[index]=out;return out}
  if(size*density<5){size*=density;let xx=Math.round(center[0]*density),yy=Math.round(center[1]*density);for(let y=Math.max(0,yy-Math.ceil(size*.3));y<=Math.min(sh-1,yy+Math.ceil(size*.3));y++)for(let x=Math.max(0,xx-Math.ceil(size*.3));x<=Math.min(sw-1,xx+Math.ceil(size*.3));x++){let idx=y*sw+x;if(center[2]<cpuDepth[idx]){cpuDepth[idx]=center[2];pix[idx*4]=col[0]*225;pix[idx*4+1]=col[1]*225;pix[idx*4+2]=col[2]*225;pix[idx*4+3]=255}}continue}
- for(let i=0;i<indices.length;i+=3){let a=vertex(indices[i]),b=vertex(indices[i+1]),c=vertex(indices[i+2]);if(a&&b&&c)raster(a,b,c,m===2?25:m===4?4:0)}
+ for(let i=0;i<indices.length;i+=3){let a=vertex(indices[i]),b=vertex(indices[i+1]),c=vertex(indices[i+2]);if(a&&b&&c)raster(a,b,c,m===2?9:0)}
  }}cpuCtx.putImageData(cpuImage,0,0);if(crisp){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cpuLayer,0,0);ctx.restore()}else ctx.drawImage(cpuLayer,0,0,W,H);
  }
  function render(){if(software){iceSheet()}else{if(builtVenue!==rinkCacheKey()){builtVenue=rinkCacheKey();buildArena();}let dpr3=crisp?dpr:Math.min(window.devicePixelRatio||1,mobileMode.matches?1.5:1.75)*frameScale,w=Math.round(W*dpr3),h=Math.round(H*dpr3);if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}gl.viewport(0,0,w,h);gl.clearColor(.035,.082,.137,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);gl.useProgram(prog);gl.uniform3fv(uniforms.eye,cam);gl.uniform3fv(uniforms.right,viewR);gl.uniform3fv(uniforms.up,viewU);gl.uniform3fv(uniforms.forward,viewF);gl.uniform2f(uniforms.zoom,2*focal/W,2*focal/H);
@@ -2927,7 +2986,7 @@ let sk=skipPose();body(sk.x,sk.z,team,'skip',false,null,sk.dir,sk.name,sk.broom)
  ctx.save();ctx.transform(q[0]-p[0],q[1]-p[1],r[0]-p[0],r[1]-p[1],p[0],p[1]);
  const grad=ctx.createRadialGradient(0,0,0,0,0,1);
  grad.addColorStop(0,'rgba('+ink+','+(glow?.21:.45)+')');grad.addColorStop(.48,'rgba('+ink+','+(glow?.11:.19)+')');grad.addColorStop(1,'rgba('+ink+',0)');
- ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore();}softwareDraw(dynamicBatch)}else{drawBatch(staticBatch);drawFans();if(cutaway||cam[2]>-.8)drawBatch(nearStandBatch);if(!cutaway){drawBatch(shellBatch);drawBatch(roofBatch)}drawBatch(dynamicBatch);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawBatch(shadowBatch);gl.depthMask(true);gl.disable(gl.BLEND);ctx.clearRect(0,0,W,H)}for(let l of labels){if(cutaway&&(l.p[2]>60||l.p[1]>1.0))continue;let v=project(l.p);if(v&&v[0]>0&&v[0]<W&&v[1]>0&&v[1]<H&&focal*l.size/v[2]>(l.jersey?3.55:4.5)){
+ ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore();}softwareDraw(dynamicBatch)}else{drawBatch(staticBatch);drawFans();if(cutaway||cam[2]>-.8)drawBatch(nearStandBatch);if(!cutaway){drawBatch(shellBatch);drawBatch(roofBatch)}drawBatch(dynamicBatch);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawBatch(shadowBatch);gl.depthMask(true);gl.disable(gl.BLEND);sharpen();ctx.clearRect(0,0,W,H)}for(let l of labels){if(cutaway&&(l.p[2]>60||l.p[1]>1.0))continue;let v=project(l.p);if(v&&v[0]>0&&v[0]<W&&v[1]>0&&v[1]<H&&focal*l.size/v[2]>(l.jersey?3.55:4.5)){
     if(!l.jersey)label3(l.text,l.p,l.size,l.color);
     else{
       const px=clamp(focal*l.size/v[2],5.3,14),wide=clamp(.36*focal/v[2],30,104);
@@ -5826,7 +5885,7 @@ function coachHighlight(r){
 
 // The ice crew paints a small set of stencils once per event. Both renderers share the artwork.
 const stencilSheet=document.createElement('canvas');
-stencilSheet.width=stencilSheet.height=1024;
+stencilSheet.width=stencilSheet.height=2048;
 let stencilID='';
 function iceStencils(){
   const v=venue(),key=rinkCacheKey()+'|'+eventName+'|'+careerActive;
@@ -5843,7 +5902,7 @@ function iceStencils(){
     for(const [scale,color] of [[1,c],[.77,'#f9ffff'],[.55,red],[.29,'#f9ffff'],[.13,navy]])disk(x,y,r*scale,color);
   }
   function tile(i,work){ink.save();ink.translate(i%2*512,Math.floor(i/2)*256);work();ink.restore()}
-  ink.clearRect(0,0,1024,1024);
+  ink.setTransform(2,0,0,2,0,0);ink.clearRect(0,0,1024,1024);
   const stage=v.level<7?'School tour':v.level<11?'Varsity tour':v.level<13?'Provincial series':eventName;
   tile(0,()=>{
     iconHouse(94,124,77,base);ink.save();ink.translate(92,124);ink.rotate(-.76);
@@ -5897,7 +5956,7 @@ function printIce2D(){
     const origin=project([x,.01,z]),a=project([x-w/2,.01,z]),b=project([x,.01,z+h/2]);
     if(!a||!b||!origin||origin[2]<1.2||W+100<origin[0]||origin[0]<-100||H+80<origin[1]||origin[1]<-80)return;
     ctx.save();ctx.transform((origin[0]-a[0])/256,(origin[1]-a[1])/256,(origin[0]-b[0])/128,(origin[1]-b[1])/128,...origin.slice(0,2));
-    ctx.drawImage(art,i%2*512,Math.floor(i/2)*256,512,256,-256,-128,512,256);
+    ctx.drawImage(art,i%2*1024,Math.floor(i/2)*512,1024,512,-256,-128,512,256);
     ctx.restore();
   });
   ctx.restore();

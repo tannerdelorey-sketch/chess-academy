@@ -51,6 +51,30 @@ link(nodes[6],nodes[12]);link(nodes[8],nodes[14]);link(nodes[10],nodes[16])
 ;[2,0,8,4,10,11,14,16,17,19,1,3,5,6,7,9,12,13,15,18].forEach((n,i)=>{
  let a=nodes[n],h=[PI,-2.2,1.18,2.42,-1.6,-.86,1.4,-.58,.37,.75,-2.62,2.54,-1.39,-.89,2.33,1.37,.84,2.35,-.72,.55][i],b=node(a.x+sin(h)*155,a.z+cos(h)*155);link(a,b,false,true);b.entry=a;b.h=h;yards.push(b)
 })
+// Keep the original 20 pickup IDs stable for saved runs.
+farms.push('Crowfoot','Wild Rose','Badlands','Meadowlark','Dry Creek','Milk River','Chinook','Sandstone','Red Rock','Prairie Sky','Timberline','Jack Pine','Cold Lake','Beaver Hill','Tamarack','Peace River','Moose Lake','Blue Hills','Snowberry','Northern Lights')
+crops.push('Rye','Peas','Wheat','Barley','Canola','Flax','Oats','Wheat','Rye','Barley','Canola','Peas','Barley','Flax','Wheat','Oats','Canola','Rye','Peas','Wheat')
+for(let side of [-1,1]){
+ let lastRow=nodes.slice(side<0?0:15,side<0?5:20)
+ for(let row=0;row<2;row++){
+ let nextRow=[]
+ for(let col=0;col<5;col++){
+ let x=(col-2)*540+Math.sin(col*6.8+row+side)*41,z=(side<0?0:1530)+side*(620+row*565)+Math.cos(col*2+side)*45
+ let n=node(x,z);nextRow.push(n)
+ if(col)link(nextRow[col-1],n,row===1)
+ if(row||col===1||col===3)link(lastRow[col],n,col===1||col===3)
+ let h=(side<0?PI:0)+(col%2?-.82:.86),yard=node(x+sin(h)*185,z+cos(h)*185)
+ link(n,yard,false,true);yard.entry=n;yard.h=h;yards.push(yard)
+ }
+ lastRow=nextRow
+ }
+}
+let zone=0,mapZone=0
+const districts=['All','Central','South','North'],district=i=>i<20?1:i<30?2:3
+function areaButtons(which){
+ return '<div class=choices>'+districts.map((name,i)=>'<button class="'+((which?mapZone:zone)===i?'on':'')+'" onclick="'+(which?'changeMap('+i+')':'zone='+i+';offers(quote)')+'">'+name+'</button>').join('')+'</div>'
+}
+function changeMap(i){mapZone=i;$('areas').innerHTML=areaButtons(true);map($('big'))}
 let pos={x:0,z:0}
 function spawn(){let a=yards[origin];pos.x=a.x;pos.z=a.z;angle=tr=a.h+PI;v=steer=0}
 spawn()
@@ -128,7 +152,7 @@ function shed(x,z,w,l,h,color){
 function world(){
  base();flat(0,-.18,800,9000,9000,'#99a848')
  const field=['#c4ac4e','#cb933a','#91a344','#e7c043','#7e9a48','#e5b255','#a6ad53']
- for(let i=-8;i<=7;i++)for(let j=-4;j<12;j++){
+ for(let i=-8;i<=7;i++)for(let j=-8;j<15;j++){
  let x=i*240,z=j*240,c=field[floor(rnd()*field.length)]
  flat(x,-.13,z,237,237,c)
  for(let k=-106;k<=110;k+=16)flat(x+k,-.115,z,3,234,'#bfa34d')
@@ -154,7 +178,7 @@ function world(){
  }
  if(!e.spur){box(8,0,26,.14,3,.14,silver);box(8,1.35,26,1.5,1.6,.13,e.paved?'#1e7c61':yellow)}
  }
- for(let i=0;i<320;i++){let x=rnd()*3060-1510,z=rnd()*2240-350
+ for(let i=0;i<500;i++){let x=rnd()*3060-1510,z=rnd()*4660-1550
  if(nearest({x,z}).d<58)continue
  for(let j=0;j<4;j++)trees(x+rnd()*19,z+rnd()*20,.65+rnd()*.85)}
  for(let [i,a] of yards.entries()){
@@ -166,13 +190,15 @@ function world(){
  }
  box(21,0,-18,2,4,4,'#55893e');box(21,3,-18,2.4,2,2,'#385961')
  for(let s of [-1,1])tube(21+s*1.3-.4,1.3,-18,1.3,.8,black,1.3,true)
+ if(i>=30){for(let k=-4;k<=4;k++){tube(k*6,0,29,3,10+cos(k)*2,'#285842',0,false,6)}}
+ if(i>=20&&i<30){for(let k=0;k<3;k++){box(13+k*4,0,24,3,3,3,'#b67f3a');box(13+k*4,1,24,3.1,.18,3.1,'#efd887')}}
  if(i%3===0)for(let j=0;j<5;j++)tube(-34+3*j,1.3,-25,1.28,2.85,'#dfb04a',1.28,true)
  if(i%3===1){box(29,0,-26,8,18,8,'#ab4434');box(29,18,-26,9,1,9,'#39454a');box(29,13,-21.8,8,.75,.3,white)}
  if(i%3===2)for(let j=0;j<4;j++)tube(-33+6*j,0,-25,2.3,5,'#428b9a')
  for(let x=-40;x<44;x+=6){base(a.x,a.z,a.h);let p=pt(x,0,36);trees(p[0],p[2],1+rnd())}
  }
  base()
- for(let i=0;i<18;i++){let x=i*175-1480,z=i%2?-340:1920;tube(x,0,z,3,62,white,1);box(x,60,z,3,3,6,white)}
+ for(let i=0;i<18;i++){let x=i*175-1480,z=i%2?-1590:3130;tube(x,0,z,3,62,white,1);box(x,60,z,3,3,6,white)}
 }
 let program,loc,buff,dyn,stat
 if(gl){
@@ -330,7 +356,7 @@ function render(){
  backdrop()
  data=[];base()
  for(let i=0;i<18;i++){
- let x=i*175-1480,z=(i%2?-340:1920)+3
+ let x=i*175-1480,z=(i%2?-1590:3130)+3
  for(let j=0;j<3;j++){let a=elapsed*.65+j*PI*2/3+i
  face(white,1,pt(x-2*cos(a),62+2*sin(a),z),pt(x+2*cos(a),62-2*sin(a),z),pt(x+27*sin(a),62+27*cos(a),z))}
  }
@@ -357,10 +383,10 @@ function render(){
 }
 let near=nearest(pos)
 function map(el,drive=false){
- let c=el.getContext('2d'),w=el.width,h=el.height,full=el.id==='big',scale=drive?min(w,h)/90:full?min(w/3030,h/2250):.52
+ let c=el.getContext('2d'),w=el.width,h=el.height,full=el.id==='big',scale=drive?min(w,h)/90:full?min(w/3030,h/(mapZone?mapZone===1?2260:1650:4620)):.52
  c.fillStyle='#243f3c';c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);c.scale(scale,-scale)
  if(drive)c.rotate(angle)
- c.translate(full?0:-pos.x,full?-770:-pos.z)
+ c.translate(full?0:-pos.x,full?-[765,765,-960,2520][mapZone]:-pos.z)
  function line(a,b,width,col){c.beginPath();c.moveTo(a.x,a.z);c.lineTo(b.x,b.z);c.lineWidth=width;c.strokeStyle=col;c.stroke()}
  function dot(a,r,col){c.fillStyle=col;c.beginPath();c.arc(a.x,a.z,r,0,7);c.fill()}
  if(drive){
@@ -372,7 +398,7 @@ function map(el,drive=false){
  for(let i=1;i<path.length;i++)line(path[i-1],path[i],drive?.5:8,'#5de4fb')
  for(let [i,a] of yards.entries()){
  dot(a,drive?14:i===target?31:17,i===target?yellow:white)
- if(full){c.save();c.translate(a.x,a.z);c.scale(1,-1);c.fillStyle=white;c.font='bold 47px Arial';c.textAlign='center';c.fillText(farms[i],0,-37);c.restore()}
+ if(full&&(mapZone?district(i)===mapZone:i===target||i===origin)){c.save();c.translate(a.x,a.z);c.scale(1,-1);c.fillStyle=i===target?yellow:white;c.font=mapZone?'bold 43px Arial':'bold 78px Arial';c.textAlign='center';c.lineWidth=9;c.strokeStyle='#203633';c.strokeText(farms[i],0,-42);c.fillText(farms[i],0,-42);c.restore()}
  }
  if(!full&&!drive){let a=yards[target],dx=a.x-pos.x,dz=a.z-pos.z,k=max(1,abs(dx)/440,abs(dz)/250)
  dot({x:pos.x+dx/k,z:pos.z+dz/k},17,yellow)}
@@ -384,8 +410,8 @@ function map(el,drive=false){
 }
 function resetKeys(){keys={}}
 function openPanel(content){resetKeys();panel.innerHTML='<div class="row between"><small>Prairie Haul　/　AB</small><button onclick="panel.close()">Close ×</button></div>'+content;panel.showModal()}
-function showMap(){
- openPanel('<h2>County map</h2><canvas id=big width=1160 height=850></canvas><small>Blue route　•　Gold delivery　•　Grey highway　•　Tan gravel</small><p>'+count+' deliveries completed · '+money(earnedTotal)+' earned</p><button onclick="recover();panel.close()">Back to road</button> <button class=gold onclick="panel.close()">Drive</button>');map($('big'))
+function showMap(){mapZone=0;
+ openPanel('<h2>County map · 40 farms</h2><div id=areas>'+areaButtons(true)+'</div><canvas id=big width=1160 height=850></canvas><small>Blue route　•　Gold delivery　•　Grey highway　•　Tan gravel</small><p>'+count+' deliveries completed · '+money(earnedTotal)+' earned</p><button onclick="recover();panel.close()">Back to road</button> <button class=gold onclick="panel.close()">Drive</button>');map($('big'))
 }
 function help(){openPanel('<h2>Driving school</h2><p>Use Loads (L) while parked at pickup to change cargo or route. Follow the blue arrows to the gold circle. Stop the cab inside for two seconds to unload. Pick your next farm or keep driving to explore.</p><p><b>W / ↑</b> Accelerate<br><b>S / ↓</b> Brake, then reverse<br><b>A D / ← →</b> Steer<br><b>Space</b> Hold brake<br><b>C</b> Camera　<b>M</b> Map　<b>G</b> Garage<br><b>R</b> Recover on nearest road</p><p>Slower on gravel, slower still in fields. Ease off before turning with a full trailer.</p><small>Fictional Alberta county • Progress saves at each delivery and garage visit. Reload at your last pickup.</small>')}
 function garage(){page=0;resetKeys();document.body.classList.add('garage');shop.showModal();options()}
@@ -415,12 +441,12 @@ function routes(){
 }
 function jobs(after=false){
  if(!after&&(dist(pos,yards[origin])>17||abs(v)>.5)){say('Park at '+farms[origin]+' or finish this haul to switch loads');return}
- dispatching=true;quote=cargo;if(!after)receipt=''
+ zone=0;dispatching=true;quote=cargo;if(!after)receipt=''
  openPanel('<div id=offers></div>');offers(quote)
 }
 function offers(k){
  quote=k
- $('offers').innerHTML='<h2>'+(receipt||farms[origin]+' dispatch')+'</h2><p>Choose a load and destination at '+farms[origin]+'. Close to keep the current route.</p><div class=choices>'+freight.map((a,i)=>'<button class="'+(k===i?'on':'')+'" onclick="offers('+i+')">'+goods(i)+'</button>').join('')+'</div><h3>'+amount(k)+' · '+freight[k][1]+' · '+round((freight[k][2]-1)*100)+'% cargo bonus</h3>'+routes().map(a=>'<button class="job '+(a.i===target?'on':'')+'" onclick="startJob('+a.i+')"><span>'+farms[a.i]+'<small>'+(a.d/1000).toFixed(2)+' km'+(a.i===target?' · Current route':'')+'</small></span><b style="color:inherit">'+money(pay(k,a.d))+'</b></button>').join('')
+ $('offers').innerHTML='<h2>'+(receipt||farms[origin]+' dispatch')+'</h2><p>Choose a load and destination at '+farms[origin]+'. Close to keep the current route.</p><div class=choices>'+freight.map((a,i)=>'<button class="'+(k===i?'on':'')+'" onclick="offers('+i+')">'+goods(i)+'</button>').join('')+'</div><h3>'+amount(k)+' · '+freight[k][1]+' · '+round((freight[k][2]-1)*100)+'% cargo bonus</h3>'+areaButtons(false)+routes().filter(a=>!zone||district(a.i)===zone).map(a=>'<button class="job '+(a.i===target?'on':'')+'" onclick="startJob('+a.i+')"><span>'+farms[a.i]+'<small>'+districts[district(a.i)]+' · '+(a.d/1000).toFixed(2)+' km'+(a.i===target?' · Current route':'')+'</small></span><b style="color:inherit">'+money(pay(k,a.d))+'</b></button>').join('')
 }
 function startJob(i){target=i;cargo=quote;ticket();panel.close()}
 panel.onclose=()=>{if(dispatching)spawn();dispatching=false}
@@ -451,7 +477,7 @@ function drive(dt){
  angle+=steer*dt*v*.145*(1+.12*levels[3])/(1+abs(v)*.13)
  let dx=sin(angle)*v*dt,dz=cos(angle)*v*dt
  pos.x+=dx;pos.z+=dz
- if(obstacles.some(a=>dist(pos,a)<a.r+1.6)||abs(pos.x)>1440||pos.z< -294||pos.z>1840){
+ if(obstacles.some(a=>dist(pos,a)<a.r+1.6)||abs(pos.x)>1440||pos.z< -1510||pos.z>3040){
  pos.x-=dx;pos.z-=dz;v=0;if(notice<=0)say('Reverse or press R to recover')
  }
  tr+=sin(angle-tr)*v*dt/8;tr=angle-clamp(wrap(angle-tr),-1.18,1.18);roll+=v*dt/.57
@@ -470,7 +496,7 @@ function drive(dt){
  }
  $('tip').hidden=!tip;$('tip').textContent=tip;$('km').textContent=remaining>1000?(remaining/1000).toFixed(2)+' km':round(remaining)+' m'
  $('speed').textContent=round(abs(v)*3.6);$('gear').textContent=v<-.1?'R':v<.1?'N':'D'+(1+floor(v/3));$('meter').style.width=abs(v)*3+'%'
- $('road').textContent=off?'Off road':paved?(abs(cos(near.e.h))>.7?'Hwy 21':'Hwy 13'):near.e.spur?'Farm access':'Gravel road'
+ $('road').textContent=off?'Off road':paved?(abs(cos(near.e.h))>.7?(near.e.a.id>=40||near.e.b.id>=40?'Hwy 36':'Hwy 21'):(near.e.a.id>=40?'Range highway':'Hwy 13')):near.e.spur?'Farm access':'Gravel road'
 }
 let last=0
 function frame(t){

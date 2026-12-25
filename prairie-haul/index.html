@@ -20,7 +20,7 @@ dialog{padding:22px;width:min(450px,94vw);max-height:92dvh;background:#10272dfc;
 @media(max-height:510px){#mini{width:104px}#task{top:53px}#speedbox .track,#task small{display:none}#tip{bottom:83px}#note{top:16%}footer{margin-bottom:62px}}
 .tabs{margin:16px 0}.tabs button{flex:1}.part{border-top:1px solid #ffffff29;padding:12px 0;color:#cbdbdc;font-size:13px}.part b{color:white;font-size:16px}.part button{padding:7px;margin-top:9px;width:100%}#shop .choices button{padding:8px}#shop .paint{padding:0}.loads{color:#77ecff}
 @media(max-width:480px){.tools button,.cash{padding:7px 5px;font-size:11px}.tools .cash b{font-size:11px}.tools .cash small{display:none}}
-</style>
+.manifest{margin-top:10px}.manifest button{flex:1}#offers h3{margin:10px 0}#offers .choices button{padding:7px 10px}</style>
 <canvas id=sky></canvas><canvas id=view></canvas>
 <div id=ui><header><div class=brand><svg viewBox="0 0 70 48"><path fill="#ffbd43" d="M2 40 29 4H44L17 40ZM23 40 47 9 69 40H54L46 28 37 40Z"/></svg><div>PRAIRIE HAUL<small>Alberta • Canada</small></div></div>
 <div class=tools><div class="cash glass"><small>Balance</small><b id=cash></b></div><button class=loads onclick="jobs()">Loads</button><button onclick="camera()">View</button><button onclick="showMap()">Map</button><button class=gold onclick="garage()">Garage</button><button onclick="help()">?</button></div></header>
@@ -39,7 +39,7 @@ try{saved=JSON.parse(localStorage.prairieHaul1||'{}')}catch{}
 let rig={bar:0,lights:0,stack:0,deck:0,brand:0,style:1,rim:0,color:'#c93524',trim:1,...saved.rig},balance=saved.balance||0,count=saved.count||0,origin=saved.origin??0,target=saved.target??2
 const brands=['Peterbilt','Kenworth','Freightliner','Mack','Volvo'],styles=['Day cab','Sleeper','High roof'],rims=['Chrome','Midnight','Brass','Painted'],paints=['#c93524','#ee7923','#ffc228','#1c885f','#087f99','#2451b5','#864eb4','#e54685','#f8f6e9','#20232d']
 const farms=['Willow Creek','Prairie Rose','Twin Pines','Red Barn','Buffalo Lake','Fox Hollow','Aspen Ridge','Clearwater','Coulee View','North Star','Iron Gate','Bison Hill','Coyote Run','Elk Valley','Sunset Acres','Lone Spruce','Saddle Lake','Pine Coulee','Winding Creek','Birch Flat'],crops=['Wheat','Canola','Barley','Oats','Flax','Rye','Wheat','Peas','Barley','Canola','Oats','Wheat','Rye','Flax','Wheat','Peas','Canola','Barley','Oats','Rye']
-let nodes=[],roads=[],yards=[],obstacles=[],points=[],path=[],angle=0,tr=0,v=0,steer=0,mode=0,elapsed=0,keys={},loadTime=0,notice=0,stuck=0,turnHold=0
+let nodes=[],roads=[],yards=[],obstacles=[],points=[],path=[],tails=[0,0],angle=0,tr=0,v=0,steer=0,mode=0,elapsed=0,keys={},loadTime=0,notice=0,stuck=0,turnHold=0
 function node(x,z){let a={x,z,edges:[],id:nodes.length};nodes.push(a);return a}
 function link(a,b,paved=false,spur=false){let e={a,b,paved,spur,d:dist(a,b),h:atan2(b.x-a.x,b.z-a.z),w:paved?14:11};roads.push(e);a.edges.push([b,e]);b.edges.push([a,e]);return e}
 for(let j=0;j<4;j++)for(let i=0;i<5;i++){
@@ -76,7 +76,7 @@ function areaButtons(which){
 }
 function changeMap(i){mapZone=i;$('areas').innerHTML=areaButtons(true);map($('big'))}
 let pos={x:0,z:0}
-function spawn(){let a=yards[origin];pos.x=a.x;pos.z=a.z;angle=tr=a.h+PI;v=steer=0}
+function spawn(){let a=yards[origin];pos.x=a.x;pos.z=a.z;angle=tr=a.h+PI;tails.fill(angle);v=steer=0}
 spawn()
 function route(goal){
  for(let n of nodes){n.cost=Infinity;n.next=null}
@@ -100,6 +100,14 @@ const freight=[
  ['Milk','Dairy tanker',1.25,20000,'L'],['Water','Water tanker',1.08,22000,'L'],['Tractors','Lowboy',1.45,2,'units'],
  ['Seed bags','Pallet deck',1.16,16,'pallets'],['Potatoes','Produce bins',1.12,12,'bins'],['Fertilizer','Bulk bags',1.22,20,'bags']]
 let cargo=saved.cargo??0,levels=saved.levels||[0,0,0,0,0],earnedTotal=saved.earnedTotal??balance,page=0,quote=0,receipt='',dispatching=false
+let extras=saved.extras||[],draftLoads=[],slot=0
+function manifest(){return [cargo,...extras]}
+function totalPay(loads,d){return loads.reduce((sum,item)=>sum+pay(item,d),0)}
+function trailerCount(n){
+ while(draftLoads.length<n)draftLoads.push(draftLoads[0])
+ draftLoads.length=n;selectSlot(n-1)
+}
+function selectSlot(i){slot=i;offers(draftLoads[i])}
 const parts=[['Turbo',850,'+20% acceleration and +7 km/h highway speed'],['All-terrain tires',650,'+9 km/h on gravel and +7 km/h off road'],['Air brakes',550,'+30% braking force'],['Steering rack',750,'+12% tighter turns and quicker response'],['Freight contracts',1050,'+12% payout on every delivery']]
 function price(i){return parts[i][1]*[1,2,4][levels[i]]}
 function buy(i){
@@ -110,9 +118,9 @@ function buy(i){
 function goods(i){return i?freight[i][0]:crops[origin]}
 function amount(i){return (freight[i][3]+(i?0:origin%7)).toLocaleString('en-CA')+' '+freight[i][4]}
 function pay(i=cargo,d=yards[origin].cost){return round((250+round(d*.67/25)*25)*freight[i][2]*(1+.12*levels[4])/5)*5}
-function save(){try{localStorage.prairieHaul1=JSON.stringify({rig,balance,count,origin,target,cargo,levels,earnedTotal})}catch{}}
+function save(){try{localStorage.prairieHaul1=JSON.stringify({rig,balance,count,origin,target,cargo,extras,levels,earnedTotal})}catch{}}
 function ticket(){
- route(yards[target]);guide();$('cash').textContent=money(balance);$('label').textContent='Delivery '+String(count+1).padStart(2,'0')+'  /  '+freight[cargo][1];$('dest').textContent=farms[target]+' Farm';$('cargo').textContent=amount(cargo)+' '+goods(cargo)+' from '+farms[origin];$('reward').textContent='+'+money(pay());save()
+ route(yards[target]);guide();$('cash').textContent=money(balance);$('label').textContent='Delivery '+String(count+1).padStart(2,'0')+'  /  '+ (extras.length?manifest().length+' trailers':freight[cargo][1]);$('dest').textContent=farms[target]+' Farm';$('cargo').textContent=extras.length?manifest().map(goods).join(' + '):amount(cargo)+' '+goods(cargo)+' from '+farms[origin];$('reward').textContent='+'+money(totalPay(manifest(),yards[origin].cost));save()
 }
 ticket()
 function say(msg){$('note').hidden=false;$('note').textContent=msg;notice=3}
@@ -190,12 +198,12 @@ function world(){
  }
  box(21,0,-18,2,4,4,'#55893e');box(21,3,-18,2.4,2,2,'#385961')
  for(let s of [-1,1])tube(21+s*1.3-.4,1.3,-18,1.3,.8,black,1.3,true)
- if(i>=30){for(let k=-4;k<=4;k++){tube(k*6,0,29,3,10+cos(k)*2,'#285842',0,false,6)}}
+ if(i>=30){for(let k=-4;k<=4;k++){if(abs(k)<2)continue;tube(k*6,0,29,3,10+cos(k)*2,'#285842',0,false,6)}}
  if(i>=20&&i<30){for(let k=0;k<3;k++){box(13+k*4,0,24,3,3,3,'#b67f3a');box(13+k*4,1,24,3.1,.18,3.1,'#efd887')}}
  if(i%3===0)for(let j=0;j<5;j++)tube(-34+3*j,1.3,-25,1.28,2.85,'#dfb04a',1.28,true)
  if(i%3===1){box(29,0,-26,8,18,8,'#ab4434');box(29,18,-26,9,1,9,'#39454a');box(29,13,-21.8,8,.75,.3,white)}
  if(i%3===2)for(let j=0;j<4;j++)tube(-33+6*j,0,-25,2.3,5,'#428b9a')
- for(let x=-40;x<44;x+=6){base(a.x,a.z,a.h);let p=pt(x,0,36);trees(p[0],p[2],1+rnd())}
+ for(let x=-40;x<44;x+=6){if(abs(x)<9)continue;base(a.x,a.z,a.h);let p=pt(x,0,36);trees(p[0],p[2],1+rnd())}
  }
  base()
  for(let i=0;i<18;i++){let x=i*175-1480,z=i%2?-1590:3130;tube(x,0,z,3,62,white,1);box(x,60,z,3,3,6,white)}
@@ -260,7 +268,16 @@ if(rig.lights){
  box(0,3.61,1.22,2.45,.14,.32,black)
  for(let i=-3;i<=3;i++)box(i*.35,3.75,1.26,.26,.19,.26,[white,white,yellow,'#50eaff'][rig.lights])
 }
-let h=pt(0,0,-1.85);base(h[0],h[2],tr)
+let h=pt(0,0,-1.85)
+ for(let [i,kind] of manifest().entries()){
+ base(h[0],h[2],i?tails[i-1]:tr)
+ trailer(kind,c,i)
+ if(i<extras.length)box(0,.94,-11.92,.35,.25,2.56,black)
+ h=pt(0,0,-13)
+ }
+}
+function trailer(cargo,c,index){
+ if(index){box(0,1,-.55,2.12,.23,1.6,black);for(let side of [-1,1])wheel(side*1.14,-.55,.5)}
  flat(0,.088,-5.2,3.12,11.7,'#544a3a');box(0,1.07,-5.22,2.44,.44,11.2,black)
  let deck=['#c6c6b8',c,black,'#265946',yellow][rig.deck]
  box(0,1.48,-5.22,2.72,.16,11.23,deck)
@@ -293,7 +310,7 @@ let h=pt(0,0,-1.85);base(h[0],h[2],tr)
  box(0,2.69,-10.62,2.4,.29,.1,deck)
  }else if(cargo===5){
  for(let z of [-3,-8.4]){
- box(0,1.94,z,1.29,1.17,3.72,'#458e37');box(0,3.1,z-.7,1.63,1.36,1.68,glass)
+ box(0,1.94,z,1.29,1.17,3.72,'#458e37');box(0,3.1,z-.7,1.63,1.36,1.68,'#1a3646')
  box(0,4.46,z-.7,1.88,.14,1.95,'#5cad48')
  for(let s of [-1,1])for(let k of [-1,1]){
  let R=k<0?.93:.63
@@ -346,10 +363,12 @@ function camera(){mode=(mode+1)%4;say(['Chase','Cab roof','Roadside','Wide chase
 function render(){
  let garageMode=shop.open,narrow=innerWidth<=620,look=garageMode?angle+2.44+sin(elapsed*.34)*.46:mode===2?angle+1.14:angle
  yaw=look;pitch=garageMode?.16:mode===1?.11:mode===2?.21:mode===3?.5:.34
- let back=garageMode?max(page===1?21:16,13*H/W):[23,-1.35,19,31][mode],offset=garageMode?0:mode===0?3.3:0
+ let extra=extras.length
+ let back=garageMode?max(page===1?21:16,13*H/W):[23+extra*16,-1.35,19+extra*9,31+extra*16][mode],offset=garageMode?0:mode===0?(innerWidth<620?1.4:3.3)+extra*.6:0
  let shift=garageMode&&!narrow?.18*W/F*back:0
  camX=pos.x-sin(look)*back+cos(look)*(offset+shift);camZ=pos.z-cos(look)*back-sin(look)*(offset+shift)
- camY=garageMode?5:mode===1?4.54:mode===2?6.7:mode===3?18:10
+ camY=garageMode?5:mode===1?4.54:mode===2?6.7+extra*2:mode===3?18+extra*5:10+extra*2.5
+ if(!garageMode&&mode===2){camX-=sin(angle)*(5+extra*6.5);camZ-=cos(angle)*(5+extra*6.5)}
  if(garageMode&&page===1){camX-=sin(angle)*4;camZ-=cos(angle)*4}
  if(garageMode&&narrow)pitch=.405
  if(!gl){map(sky,true);return}
@@ -383,7 +402,7 @@ function render(){
 }
 let near=nearest(pos)
 function map(el,drive=false){
- let c=el.getContext('2d'),w=el.width,h=el.height,full=el.id==='big',scale=drive?min(w,h)/90:full?min(w/3030,h/(mapZone?mapZone===1?2260:1650:4620)):.52
+ let c=el.getContext('2d'),w=el.width,h=el.height,full=el.id==='big',scale=drive?min(w,h)/(90+25*extras.length):full?min(w/3030,h/(mapZone?mapZone===1?2260:1650:4620)):.52
  c.fillStyle='#243f3c';c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);c.scale(scale,-scale)
  if(drive)c.rotate(angle)
  c.translate(full?0:-pos.x,full?-[765,765,-960,2520][mapZone]:-pos.z)
@@ -403,7 +422,7 @@ function map(el,drive=false){
  if(!full&&!drive){let a=yards[target],dx=a.x-pos.x,dz=a.z-pos.z,k=max(1,abs(dx)/440,abs(dz)/250)
  dot({x:pos.x+dx/k,z:pos.z+dz/k},17,yellow)}
  c.translate(pos.x,pos.z)
- if(drive){c.save();c.rotate(-tr);c.fillStyle=white;c.fillRect(-1.4,-12,2.8,10);c.restore();c.rotate(-angle);c.fillStyle=rig.color;c.fillRect(-1.4,-2,2.8,6);c.fillStyle=black;c.fillRect(-1.25,1.2,2.5,.55)}
+ if(drive){c.save();c.translate(-1.85*sin(angle),-1.85*cos(angle));for(let a of [tr,...tails.slice(0,extras.length)]){c.save();c.rotate(-a);c.fillStyle=white;c.fillRect(-1.4,-11,2.8,11);c.restore();c.translate(-13*sin(a),-13*cos(a))}c.restore();c.rotate(-angle);c.fillStyle=rig.color;c.fillRect(-1.4,-2,2.8,6);c.fillStyle=black;c.fillRect(-1.25,1.2,2.5,.55)}
  else{c.rotate(-angle);c.beginPath();c.moveTo(0,39);c.lineTo(25,-27);c.lineTo(0,-15);c.lineTo(-25,-27);c.closePath();c.fillStyle='#fff';c.fill();c.strokeStyle='#11242b';c.lineWidth=6;c.stroke()}
  c.restore()
  if(!drive){c.fillStyle=white;c.font='bold 23px Arial';c.fillText('N ↑',16,32)}
@@ -413,7 +432,7 @@ function openPanel(content){resetKeys();panel.innerHTML='<div class="row between
 function showMap(){mapZone=0;
  openPanel('<h2>County map · 40 farms</h2><div id=areas>'+areaButtons(true)+'</div><canvas id=big width=1160 height=850></canvas><small>Blue route　•　Gold delivery　•　Grey highway　•　Tan gravel</small><p>'+count+' deliveries completed · '+money(earnedTotal)+' earned</p><button onclick="recover();panel.close()">Back to road</button> <button class=gold onclick="panel.close()">Drive</button>');map($('big'))
 }
-function help(){openPanel('<h2>Driving school</h2><p>Use Loads (L) while parked at pickup to change cargo or route. Follow the blue arrows to the gold circle. Stop the cab inside for two seconds to unload. Pick your next farm or keep driving to explore.</p><p><b>W / ↑</b> Accelerate<br><b>S / ↓</b> Brake, then reverse<br><b>A D / ← →</b> Steer<br><b>Space</b> Hold brake<br><b>C</b> Camera　<b>M</b> Map　<b>G</b> Garage<br><b>R</b> Recover on nearest road</p><p>Slower on gravel, slower still in fields. Ease off before turning with a full trailer.</p><small>Fictional Alberta county • Progress saves at each delivery and garage visit. Reload at your last pickup.</small>')}
+function help(){openPanel('<h2>Driving school</h2><p>Use Loads (L) at pickup to choose up to three trailers. Select each trailer to change its load. The payout combines all loads. Allow more room to brake and turn. Follow the blue arrows to the gold circle. Stop the cab inside for two seconds to unload. Pick your next farm or keep driving to explore.</p><p><b>W / ↑</b> Accelerate<br><b>S / ↓</b> Brake, then reverse<br><b>A D / ← →</b> Steer<br><b>Space</b> Hold brake<br><b>C</b> Camera　<b>M</b> Map　<b>G</b> Garage<br><b>R</b> Recover on nearest road</p><p>Slower on gravel, slower still in fields. Ease off before turning with a full trailer.</p><small>Fictional Alberta county • Progress saves at each delivery and garage visit. Reload at your last pickup.</small>')}
 function garage(){page=0;resetKeys();document.body.classList.add('garage');shop.showModal();options()}
 shop.onclose=()=>{document.body.classList.remove('garage');save()}
 function choose(k,i){rig[k]=i;options()}
@@ -430,8 +449,8 @@ function options(){
  shop.scrollTop=scroll
 }
 function deliver(){
- let earned=pay();balance+=earned;earnedTotal+=earned;count++;origin=target;v=loadTime=0
- receipt=goods(cargo)+' delivered · +'+money(earned)
+ let earned=totalPay(manifest(),yards[origin].cost),description=manifest().map(goods).join(' + ');balance+=earned;earnedTotal+=earned;count++;origin=target;v=loadTime=0
+ receipt=description+' delivered · +'+money(earned)
  let choices=routes();target=choices[1].i;cargo=(cargo+1)%freight.length
  ticket();jobs(true)
 }
@@ -441,19 +460,19 @@ function routes(){
 }
 function jobs(after=false){
  if(!after&&(dist(pos,yards[origin])>17||abs(v)>.5)){say('Park at '+farms[origin]+' or finish this haul to switch loads');return}
- zone=0;dispatching=true;quote=cargo;if(!after)receipt=''
+ zone=0;dispatching=true;quote=cargo;slot=0;draftLoads=manifest();if(!after)receipt=''
  openPanel('<div id=offers></div>');offers(quote)
 }
 function offers(k){
- quote=k
- $('offers').innerHTML='<h2>'+(receipt||farms[origin]+' dispatch')+'</h2><p>Choose a load and destination at '+farms[origin]+'. Close to keep the current route.</p><div class=choices>'+freight.map((a,i)=>'<button class="'+(k===i?'on':'')+'" onclick="offers('+i+')">'+goods(i)+'</button>').join('')+'</div><h3>'+amount(k)+' · '+freight[k][1]+' · '+round((freight[k][2]-1)*100)+'% cargo bonus</h3>'+areaButtons(false)+routes().filter(a=>!zone||district(a.i)===zone).map(a=>'<button class="job '+(a.i===target?'on':'')+'" onclick="startJob('+a.i+')"><span>'+farms[a.i]+'<small>'+districts[district(a.i)]+' · '+(a.d/1000).toFixed(2)+' km'+(a.i===target?' · Current route':'')+'</small></span><b style="color:inherit">'+money(pay(k,a.d))+'</b></button>').join('')
+ quote=k;draftLoads[slot]=k
+ $('offers').innerHTML='<h2>'+(receipt||farms[origin]+' dispatch')+'</h2><p>Pick your trailers, set each load, then choose one delivery farm.</p><div class=choices>'+['Single','Double','Triple'].map((name,j)=>'<button class="'+(draftLoads.length===j+1?'on':'')+'" onclick="trailerCount('+(j+1)+')">'+name+'</button>').join('')+'</div><div class="choices manifest">'+draftLoads.map((item,i)=>'<button class="'+(slot===i?'on':'')+'" onclick="selectSlot('+i+')">'+(i+1)+' · '+goods(item)+'</button>').join('')+'</div><h3>Trailer '+(slot+1)+' cargo</h3><div class=choices>'+freight.map((a,i)=>'<button class="'+(k===i?'on':'')+'" onclick="offers('+i+')">'+goods(i)+'</button>').join('')+'</div><h3>'+amount(k)+' · '+freight[k][1]+' · '+round((freight[k][2]-1)*100)+'% cargo bonus</h3>'+areaButtons(false)+routes().filter(a=>!zone||district(a.i)===zone).map(a=>'<button class="job '+(a.i===target?'on':'')+'" onclick="startJob('+a.i+')"><span>'+farms[a.i]+'<small>'+districts[district(a.i)]+' · '+(a.d/1000).toFixed(2)+' km'+(a.i===target?' · Current route':'')+'</small></span><b style="color:inherit">'+money(totalPay(draftLoads,a.d))+'</b></button>').join('')
 }
-function startJob(i){target=i;cargo=quote;ticket();panel.close()}
+function startJob(i){target=i;cargo=draftLoads[0];extras=draftLoads.slice(1);ticket();panel.close()}
 panel.onclose=()=>{if(dispatching)spawn();dispatching=false}
 function refreshShop(n){page=n;options();shop.scrollTop=0}
 function recover(){
  let n=nearest(pos),h=n.e.h
- pos.x=n.x;pos.z=n.z;angle=tr=h+(cos(angle-h)<0?PI:0);v=steer=0;say('Back on the road')
+ pos.x=n.x;pos.z=n.z;angle=tr=h+(cos(angle-h)<0?PI:0);tails.fill(angle);v=steer=0;say('Back on the road')
 }
 function key(k){return ({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'})[k]||k}
 onkeydown=e=>{
@@ -469,8 +488,9 @@ for(let b of document.querySelectorAll('[data-key]')){
 }
 function drive(dt){
  near=nearest(pos);let off=near.d>near.e.w*.5+1,paved=!off&&near.e.paved,limit=off?8+2*levels[1]:paved?33+2*levels[0]:21+2.5*levels[1],axis=(keys.d?1:0)-(keys.a?1:0),pedal=(keys.w?1:0)-(keys.s?1:0)
- if(keys[' ']||!pedal)v-=Math.sign(v)*min(abs(v),dt*(keys[' ']?14*(1+.3*levels[2]):1.36))
- else v+=dt*pedal*(v*pedal<0?10*(1+.3*levels[2]):pedal<0?3:5.2*(1+.2*levels[0])-abs(v)*.075)
+ let mass=1+extras.length*.35
+ if(keys[' ']||!pedal)v-=Math.sign(v)*min(abs(v),dt*(keys[' ']?14*(1+.3*levels[2])/mass:1.36))
+ else v+=dt*pedal/mass*(v*pedal<0?10*(1+.3*levels[2]):pedal<0?3:5.2*(1+.2*levels[0])-abs(v)*.075)
  if(v>limit)v=max(limit,v-9*dt)
  v=clamp(v,-7,33+2*levels[0])
  steer+=(axis-steer)*min(1,dt*(7+2*levels[3]))
@@ -480,10 +500,15 @@ function drive(dt){
  if(obstacles.some(a=>dist(pos,a)<a.r+1.6)||abs(pos.x)>1440||pos.z< -1510||pos.z>3040){
  pos.x-=dx;pos.z-=dz;v=0;if(notice<=0)say('Reverse or press R to recover')
  }
- tr+=sin(angle-tr)*v*dt/8;tr=angle-clamp(wrap(angle-tr),-1.18,1.18);roll+=v*dt/.57
+ tr+=sin(angle-tr)*v*dt/8;tr=angle-clamp(wrap(angle-tr),-1.18,1.18);let lead=tr
+ for(let i=0;i<extras.length;i++){
+ let a=tails[i]+sin(lead-tails[i])*v*dt/10
+ tails[i]=lead-clamp(wrap(lead-a),-1.05,1.05);lead=tails[i]
+ }
+ roll+=v*dt/.57
  if(notice>0&& (notice-=dt)<=0)$('note').hidden=true
  let remaining=guide(),d=dist(pos,yards[target]),tip=''
- if(d<14){if(abs(v)<.5){loadTime+=dt;tip='Unloading '+goods(cargo)+'  ·  '+floor(loadTime*50)+'%';if(loadTime>=2){deliver();return}}else{loadTime=0;tip='Stop here to unload'}}
+ if(d<14){if(abs(v)<.5){loadTime+=dt;tip='Unloading '+(extras.length?manifest().length+' trailers':goods(cargo))+'  ·  '+floor(loadTime*50)+'%';if(loadTime>=2){deliver();return}}else{loadTime=0;tip='Stop here to unload'}}
  else{
  loadTime=0
  let i=1;while(i<path.length-1&&dist(pos,path[i])<15)i++

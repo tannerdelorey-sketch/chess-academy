@@ -20,7 +20,8 @@ dialog{padding:22px;width:min(450px,94vw);max-height:92dvh;background:#10272dfc;
 @media(max-height:510px){#mini{width:104px}#task{top:53px}#speedbox .track,#task small{display:none}#tip{bottom:83px}#note{top:16%}footer{margin-bottom:62px}}
 .tabs{margin:16px 0}.tabs button{flex:1}.part{border-top:1px solid #ffffff29;padding:12px 0;color:#cbdbdc;font-size:13px}.part b{color:white;font-size:16px}.part button{padding:7px;margin-top:9px;width:100%}#shop .choices button{padding:8px}#shop .paint{padding:0}.loads{color:#77ecff}
 @media(max-width:480px){.tools button,.cash{padding:7px 5px;font-size:11px}.tools .cash b{font-size:11px}.tools .cash small{display:none}}
-.manifest{margin-top:10px}.manifest button{flex:1}#offers h3{margin:10px 0}#offers .choices button{padding:7px 10px}</style>
+.manifest{margin-top:10px}.manifest button{flex:1}#offers h3{margin:10px 0}#offers .choices button{padding:7px 10px}.stats{display:flex;justify-content:space-between;padding:12px 8px;background:#24434a;border-radius:10px;margin-bottom:14px;font-size:11px}.stats b{color:#ffc15a;font-size:19px}.stats small{font-size:10px;letter-spacing:.5px}#speedbox #road{font-size:10px;letter-spacing:1px}@media(max-width:850px){#speedbox #road{max-width:120px;font-size:9px}}@media(max-width:1000px){.stats{flex-wrap:wrap;gap:8px}}
+</style>
 <canvas id=sky></canvas><canvas id=view></canvas>
 <div id=ui><header><div class=brand><svg viewBox="0 0 70 48"><path fill="#ffbd43" d="M2 40 29 4H44L17 40ZM23 40 47 9 69 40H54L46 28 37 40Z"/></svg><div>PRAIRIE HAUL<small>Alberta • Canada</small></div></div>
 <div class=tools><div class="cash glass"><small>Balance</small><b id=cash></b></div><button class=loads onclick="jobs()">Loads</button><button onclick="camera()">View</button><button onclick="showMap()">Map</button><button class=gold onclick="garage()">Garage</button><button onclick="help()">?</button></div></header>
@@ -108,8 +109,16 @@ function trailerCount(n){
  draftLoads.length=n;selectSlot(n-1)
 }
 function selectSlot(i){slot=i;offers(draftLoads[i])}
-const parts=[['Turbo',850,'+20% acceleration and +7 km/h highway speed'],['All-terrain tires',650,'+9 km/h on gravel and +7 km/h off road'],['Air brakes',550,'+30% braking force'],['Steering rack',750,'+12% tighter turns and quicker response'],['Freight contracts',1050,'+12% payout on every delivery']]
-function price(i){return parts[i][1]*[1,2,4][levels[i]]}
+const parts=[['Turbo',850,'+20% acceleration and +7.2 km/h highway speed'],['All-terrain tires',650,'+9 km/h on gravel and +7 km/h off road'],['Air brakes',550,'+30% braking force'],['Steering rack',750,'+12% tighter turns and quicker response'],['Freight contracts',1050,'+12% payout on every delivery'],['Overdrive gearbox',1250,'+5.4 km/h on highways'],['Diesel tuning',950,'+6% base acceleration, including with trailers'],['Gravel suspension',800,'+2.88 km/h on gravel'],['Aero kit',1500,'+2.88 km/h on highways and 2% less drag']]
+const caps=[25,25,3,3,3,25,25,25,25]
+levels=caps.map((cap,i)=>clamp(floor(levels[i]||0),0,cap))
+function price(i){let n=levels[i];return n>=caps[i]?0:round(parts[i][1]*(n<3?[1,2,4][n]:4+(n-2)*.72)/25)*25}
+function highway(){return 33+2*min(3,levels[0])+max(0,levels[0]-3)+1.5*levels[5]+.8*levels[8]}
+function gravel(){return 21+2.5*min(3,levels[1])+.5*max(0,levels[1]-3)+.8*levels[7]}
+function power(){return 1+.2*min(3,levels[0])+.04*max(0,levels[0]-3)+.06*levels[6]}
+function stats(){
+ return '<div class=stats><div><small>Highway</small><b>'+round(highway()*3.6)+'</b> km/h</div><div><small>Gravel</small><b>'+round(gravel()*3.6)+'</b> km/h</div><div><small>Launch</small><b>+'+round((power()-1)*100)+'%</b></div></div>'
+}
 function buy(i){
  let cost=price(i)
  if(!cost||balance<cost)return
@@ -440,9 +449,11 @@ function options(){
  let scroll=shop.scrollTop
  let group=(k,n,arr)=>'<h3>'+n+'</h3><div class=choices>'+arr.map((a,i)=>'<button class="'+(rig[k]===i?'on':'')+'" onclick="choose(\''+k+'\','+i+')">'+a+'</button>').join('')+'</div>'
  let tabs='<div class="row between"><div><small>Garage balance</small><b style="color:#ffc15a">'+money(balance)+'</b></div><button class=gold onclick="shop.close()">Drive →</button></div><div class="choices tabs">'+['Truck','Parts','Upgrades'].map((a,i)=>'<button class="'+(page===i?'on':'')+'" onclick="refreshShop('+i+')">'+a+'</button>').join('')+'</div>'
- if(page===2)shop.innerHTML=tabs+'<small>Permanent upgrades · All trucks</small>'+parts.map(([name,cost,desc],i)=>{
+ if(page===2)shop.innerHTML=tabs+stats()+'<small>Speed upgrades · Level 25 max</small>'+[0,5,6,7,8,1,2,3,4].map(i=>{let [name,cost,desc]=parts[i]
  let n=levels[i],p=price(i)
- return '<div class=part><div class="row between"><b>'+name+'</b><small>'+n+' / 3</small></div><div class=track><div style="height:100%;width:'+n*100/3+'%;background:#ffc15a"></div></div><div>'+desc+' per level</div><button class=gold '+(!p||p>balance?'disabled':'')+' onclick="buy('+i+')">'+(!p?'Fully upgraded':p>balance?money(p)+' · Need '+money(p-balance):'Install · '+money(p))+'</button></div>'
+ if(n>=3&&i===0)desc='+4% base acceleration and +3.6 km/h on highways'
+ if(n>=3&&i===1)desc='+1.8 km/h on gravel and +1.44 km/h off road'
+ return (i===2?'<h3>Other upgrades · Level 3 max</h3>':'')+'<div class=part><div class="row between"><b>'+name+'</b><small>'+n+' / '+caps[i]+'</small></div><div class=track><div style="height:100%;width:'+n*100/caps[i]+'%;background:#ffc15a"></div></div><div>'+desc+' per level</div><button class=gold '+(!p||p>balance?'disabled':'')+' onclick="buy('+i+')">'+(!p?'Fully upgraded':p>balance?money(p)+' · Need '+money(p-balance):'Install · '+money(p))+'</button></div>'
  }).join('')
  else if(page===1)shop.innerHTML=tabs+group('bar','Bull bar',['None','Chrome','Black','Gold'])+group('lights','Roof lights',['None','White','Amber','Ice'])+group('stack','Exhaust',['Stock','Tall chrome','Tall black','Hidden'])+group('deck','Trailer finish',['Silver','Match cab','Black','Forest','Gold'])+'<p><small>Cosmetic parts are free</small></p>'
  else shop.innerHTML=tabs+group('brand','Brand',brands)+group('style','Cab style',styles)+'<h3>Paint</h3><div class=choices>'+paints.map((p,i)=>'<button title="'+p+'" class="paint '+(rig.color===p?'on':'')+'" style="background:'+p+'" onclick="choose(\'color\',paints['+i+'])"></button>').join('')+'<input aria-label="Custom paint" type=color value="'+rig.color+'" oninput="rig.color=this.value"></div>'+group('rim','Rims',rims)+group('trim','Stripe',['Gold','Ivory','Black'])+'<p><small>Free styling • Stylized models</small></p>'
@@ -487,14 +498,14 @@ for(let b of document.querySelectorAll('[data-key]')){
  b.onlostpointercapture=()=>{keys[b.dataset.key]=false;b.classList.remove('pressed')}
 }
 function drive(dt){
- near=nearest(pos);let off=near.d>near.e.w*.5+1,paved=!off&&near.e.paved,limit=off?8+2*levels[1]:paved?33+2*levels[0]:21+2.5*levels[1],axis=(keys.d?1:0)-(keys.a?1:0),pedal=(keys.w?1:0)-(keys.s?1:0)
+ near=nearest(pos);let off=near.d>near.e.w*.5+1,paved=!off&&near.e.paved,limit=off?8+2*min(3,levels[1])+.4*max(0,levels[1]-3):paved?highway():gravel(),axis=(keys.d?1:0)-(keys.a?1:0),pedal=(keys.w?1:0)-(keys.s?1:0)
  let mass=1+extras.length*.35
  if(keys[' ']||!pedal)v-=Math.sign(v)*min(abs(v),dt*(keys[' ']?14*(1+.3*levels[2])/mass:1.36))
- else v+=dt*pedal/mass*(v*pedal<0?10*(1+.3*levels[2]):pedal<0?3:5.2*(1+.2*levels[0])-abs(v)*.075)
- if(v>limit)v=max(limit,v-9*dt)
- v=clamp(v,-7,33+2*levels[0])
+ else if(pedal<0||v<limit)v+=dt*pedal/mass*(v*pedal<0?10*(1+.3*levels[2]):pedal<0?3:5.2*power()-abs(v)*.075*(1-.02*levels[8]))
+ if(v>limit)v=max(limit,v-(22+(v-limit)*.46)*dt)
+ v=clamp(v,-7,highway())
  steer+=(axis-steer)*min(1,dt*(7+2*levels[3]))
- angle+=steer*dt*v*.145*(1+.12*levels[3])/(1+abs(v)*.13)
+ angle+=steer*dt*v*.145*(1+.12*levels[3])/(1+abs(v)*.13+max(0,abs(v)-42)*.12)
  let dx=sin(angle)*v*dt,dz=cos(angle)*v*dt
  pos.x+=dx;pos.z+=dz
  if(obstacles.some(a=>dist(pos,a)<a.r+1.6)||abs(pos.x)>1440||pos.z< -1510||pos.z>3040){
@@ -520,8 +531,10 @@ function drive(dt){
  else if(count===0&&dist(pos,yards[origin])<18)tip='Follow the arrows or pick Loads to change cargo'
  }
  $('tip').hidden=!tip;$('tip').textContent=tip;$('km').textContent=remaining>1000?(remaining/1000).toFixed(2)+' km':round(remaining)+' m'
- $('speed').textContent=round(abs(v)*3.6);$('gear').textContent=v<-.1?'R':v<.1?'N':'D'+(1+floor(v/3));$('meter').style.width=abs(v)*3+'%'
+ $('speed').textContent=round(abs(v)*3.6);$('gear').textContent=v<-.1?'R':v<.1?'N':'D'+min(18,1+floor(v/3.9));$('meter').style.width=min(100,abs(v)*100/limit)+'%'
+ $('meter').style.background=v>limit+.1?'#ff735c':'#ffc056'
  $('road').textContent=off?'Off road':paved?(abs(cos(near.e.h))>.7?(near.e.a.id>=40||near.e.b.id>=40?'Hwy 36':'Hwy 21'):(near.e.a.id>=40?'Range highway':'Hwy 13')):near.e.spur?'Farm access':'Gravel road'
+ $('road').textContent+=' · '+round(limit*3.6)+' km/h'
 }
 let last=0
 function frame(t){
